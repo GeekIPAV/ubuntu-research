@@ -22,12 +22,22 @@ export default function AcademiaMission() {
 
         <div className="space-y-10">
           <section>
+            <h2 className="font-display text-xl font-semibold text-foreground mb-3">Filosofia Ubuntu</h2>
+            <p className="text-foreground/90 leading-relaxed">
+              A filosofia Ubuntu assenta no princípio da interdependência: <em>"Eu só posso ser pessoa
+              através de outras pessoas."</em> Esta visão reconhece que a nossa humanidade se constrói
+              na relação com os outros e que o bem-estar individual está indissociavelmente ligado
+              ao bem-estar coletivo.
+            </p>
+          </section>
+
+          <section>
             <h2 className="font-display text-xl font-semibold text-foreground mb-3">Missão</h2>
             <p className="text-foreground/90 leading-relaxed">
-              Desenvolver competências pessoais e sociais em jovens e educadores, promovendo uma
-              liderança servidora e ética, capaz de gerar impacto positivo nas comunidades. Através
-              de uma metodologia própria, inspirada na filosofia Ubuntu, procuramos formar cidadãos
-              conscientes, empáticos e comprometidos com o bem comum.
+              Acompanhar, facilitar, enriquecer e consolidar o desenvolvimento de cada participante
+              enquanto líder ao serviço da comunidade, promovendo competências humanas e técnicas
+              relevantes para o seu percurso de vida. Capacitar jovens com elevado potencial de
+              liderança, provenientes de meios desafiantes ou que neles queiram trabalhar.
             </p>
           </section>
 
@@ -35,30 +45,30 @@ export default function AcademiaMission() {
             <h2 className="font-display text-xl font-semibold text-foreground mb-3">Visão</h2>
             <p className="text-foreground/90 leading-relaxed">
               Ser uma referência global na formação de líderes com consciência social, contribuindo
-              para comunidades mais justas, solidárias e sustentáveis. Acreditamos que cada jovem
-              tem o potencial de ser um agente de mudança positiva no mundo.
+              para comunidades mais justas, solidárias e sustentáveis. Fortalecer a esperança e a
+              motivação para intervir na sociedade e transformar a realidade.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-xl font-semibold text-foreground mb-3">Objetivos Estratégicos</h2>
+            <h2 className="font-display text-xl font-semibold text-foreground mb-3">Objetivos</h2>
             <div className="grid gap-4">
               {[
                 {
-                  title: "Formação de Líderes",
-                  desc: "Capacitar jovens com ferramentas de autoconhecimento, comunicação e resolução de conflitos.",
+                  title: "Competências Socioemocionais",
+                  desc: "Desenvolver autoconhecimento, autoconfiança, resiliência, empatia e sentido de serviço.",
                 },
                 {
-                  title: "Transformação Educativa",
-                  desc: "Apoiar escolas e educadores na implementação de práticas pedagógicas centradas no aluno.",
+                  title: "Sucesso Educativo",
+                  desc: "Promover o sucesso educativo através do desenvolvimento das competências e atitudes Ubuntu.",
                 },
                 {
-                  title: "Investigação Científica",
-                  desc: "Produzir e disseminar conhecimento sobre liderança, educação e desenvolvimento social.",
+                  title: "Cidadania Ativa",
+                  desc: "Promover a educação para a cidadania, baseada numa ética do cuidado e na resolução de conflitos.",
                 },
                 {
-                  title: "Impacto Comunitário",
-                  desc: "Promover projetos de intervenção social liderados por jovens nas suas comunidades.",
+                  title: "Construir Pontes",
+                  desc: "Estimular uma cultura de gestão e resolução de conflitos baseada na capacidade de construir pontes entre pessoas e comunidades.",
                 },
               ].map((item) => (
                 <div
@@ -72,6 +82,15 @@ export default function AcademiaMission() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section>
+            <h2 className="font-display text-xl font-semibold text-foreground mb-3">Promotor — IPAV</h2>
+            <p className="text-foreground/90 leading-relaxed">
+              A ALU é promovida pelo <strong>IPAV — Instituto Padre António Vieira</strong>, uma
+              instituição dedicada à promoção do desenvolvimento humano integral e ao serviço
+              das comunidades mais vulneráveis.
+            </p>
           </section>
         </div>
       </motion.div>

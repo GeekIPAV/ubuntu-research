@@ -14,18 +14,18 @@ const phases = [
   },
   {
     number: "03",
-    title: "Conhecer o Outro",
-    desc: "A empatia é cultivada através do reconhecimento da dignidade e do valor do outro. O jovem aprende a escutar ativamente e a valorizar a diversidade.",
+    title: "Resiliência",
+    desc: "O participante aprende a lidar com a adversidade, a recuperar de situações difíceis e a transformar desafios em oportunidades de crescimento pessoal.",
   },
   {
     number: "04",
-    title: "Confiar no Outro",
-    desc: "Relações de confiança são construídas através da cooperação, da vulnerabilidade partilhada e do respeito mútuo.",
+    title: "Empatia",
+    desc: "A empatia é cultivada através do reconhecimento da dignidade e do valor do outro. O jovem aprende a escutar ativamente e a valorizar a diversidade de perspetivas.",
   },
   {
     number: "05",
-    title: "Servir o Outro",
-    desc: "O líder Ubuntu assume a responsabilidade de servir a sua comunidade, desenvolvendo e implementando projetos de impacto social positivo.",
+    title: "Serviço",
+    desc: "O líder Ubuntu assume a responsabilidade de servir a sua comunidade, desenvolvendo e implementando projetos de impacto social positivo como culminar do seu percurso.",
   },
 ];
 
@@ -48,10 +48,16 @@ export default function AcademiaMethodology() {
           Metodologia Ubuntu
         </h1>
 
-        <p className="text-lg text-foreground/90 leading-relaxed mb-10">
-          A metodologia Ubuntu é um percurso de desenvolvimento pessoal e social estruturado em cinco
-          fases progressivas. Cada fase constrói sobre a anterior, conduzindo o jovem desde o
-          autoconhecimento até ao serviço à comunidade.
+        <p className="text-lg text-foreground/90 leading-relaxed mb-4">
+          A metodologia Ubuntu é um percurso de desenvolvimento de competências socioemocionais
+          estruturado em cinco pilares progressivos. Cada pilar constrói sobre o anterior,
+          conduzindo o jovem desde o autoconhecimento até ao serviço à comunidade.
+        </p>
+
+        <p className="text-foreground/80 leading-relaxed mb-10">
+          A metodologia tem impactos importantes no incremento de competências socioemocionais,
+          fundamentais no sucesso educativo. O programa é inovador e testado em diversos contextos
+          nacionais e internacionais, nos vários ciclos formativos: básico, secundário e superior.
         </p>
 
         <div className="space-y-6">

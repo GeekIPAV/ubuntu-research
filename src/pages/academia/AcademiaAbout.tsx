@@ -23,38 +23,55 @@ export default function AcademiaAbout() {
 
         <div className="prose prose-neutral max-w-none space-y-6 text-foreground/90">
           <p className="text-lg leading-relaxed">
-            A <strong>Academia de Líderes Ubuntu</strong> é um programa de desenvolvimento de competências
-            pessoais e sociais inspirado na filosofia africana Ubuntu — "Eu sou porque nós somos". Criada
-            em Portugal, a Academia promove uma liderança servidora, ética e orientada para o bem comum.
+            A <strong>Academia de Líderes Ubuntu (ALU)</strong> é um programa de educação não-formal
+            promovido pelo <strong>IPAV — Instituto Padre António Vieira</strong>, inspirado no conceito
+            de educação para a interdependência — Ubuntu, <em>"Eu só posso ser pessoa através de outras pessoas."</em>
           </p>
 
           <p>
-            Desde a sua fundação, a Academia tem vindo a trabalhar com jovens, educadores e comunidades,
-            fomentando valores como a empatia, a cooperação, a responsabilidade social e a cidadania ativa.
-            O programa é reconhecido como uma boa prática educativa a nível nacional e internacional.
+            O programa de capacitação é focado no desenvolvimento de cinco competências:
+            autoconhecimento, autoconfiança e resiliência, empatia e serviço. Enquanto se concentra
+            nesses cinco pilares, a ALU promove habilidades como trabalho em equipa, pensamento
+            crítico e autorreflexivo, comunicação e resolução de problemas, encorajando e nutrindo
+            o empoderamento pessoal dos participantes.
           </p>
 
-          <div className="grid sm:grid-cols-2 gap-4 not-prose my-8">
-            {[
-              { label: "Jovens impactados", value: "30 000+" },
-              { label: "Escolas parceiras", value: "500+" },
-              { label: "Países com implementação", value: "5" },
-              { label: "Anos de atividade", value: "10+" },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-xl border border-border bg-card p-5 text-center"
-              >
-                <div className="font-display text-2xl font-semibold text-primary">{stat.value}</div>
-                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-              </div>
-            ))}
+          <p>
+            A ALU é um projeto orientado para a capacitação de jovens com elevado potencial de liderança,
+            provenientes de meios desafiantes ou que neles queiram trabalhar. Pretende-se acompanhar,
+            facilitar, enriquecer e consolidar o desenvolvimento de cada participante enquanto líder
+            ao serviço da comunidade, promovendo competências humanas e técnicas relevantes para o seu
+            percurso de vida.
+          </p>
+
+          <div className="not-prose my-8">
+            <h3 className="font-display text-lg font-semibold text-foreground mb-4">A ALU é:</h3>
+            <div className="grid gap-3">
+              {[
+                "Um programa que desenvolve as competências socioemocionais e relacionais",
+                "Um projeto que promove o sucesso educativo, através do desenvolvimento das competências e atitudes Ubuntu",
+                "Uma intervenção que promove a educação para a cidadania, baseada numa ética do cuidado",
+                "Uma cultura de gestão e resolução de conflitos estimulada pela capacidade de construir pontes",
+                "Programa de educação não formal, inovador, testado em diversos contextos nacionais e internacionais",
+              ].map((item, i) => (
+                <div
+                  key={i}
+                  className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">
+                    {i + 1}
+                  </span>
+                  <p className="text-sm text-foreground/90">{item}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           <p>
-            A Academia integra-se numa visão holística da educação, procurando formar líderes que sejam
-            agentes de transformação social positiva nas suas comunidades. O trabalho é sustentado por
-            investigação científica publicada na Revista Ubuntu.
+            A ALU é um projeto que valoriza a contribuição de cada pessoa, abraça a riqueza da diversidade,
+            reconhece e respeita o valor de cada nova perspetiva. Reconhecendo o desejo compartilhado de
+            construir um mundo melhor, fortalece a esperança e a motivação para intervir na sociedade e
+            transformar a realidade.
           </p>
         </div>
 
