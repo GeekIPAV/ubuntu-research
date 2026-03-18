@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { articles } from "@/data/articles";
-import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Target, FlaskConical, AlertTriangle, Lightbulb } from "lucide-react";
 import { useI18n } from "@/hooks/use-i18n";
 
 const ArticlePage = () => {
@@ -52,6 +52,7 @@ const ArticlePage = () => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-10"
         >
+          {/* Header */}
           <header>
             <div className="flex items-center gap-3 mb-4 flex-wrap">
               <span className="text-label">n.º {article.issue} · {article.year}</span>
@@ -64,9 +65,43 @@ const ArticlePage = () => {
               {article.title}
             </h1>
             <p className="text-lg text-muted-foreground mt-3 leading-relaxed">{article.subtitle}</p>
-            <p className="text-sm text-muted-foreground mt-4">{article.authors.join(", ")}</p>
+            <p className="text-base text-foreground mt-4 font-medium">{article.authors.join(", ")}</p>
+            {article.affiliations.length > 0 && (
+              <p className="text-sm text-muted-foreground mt-1 italic">{article.affiliations.join(" · ")}</p>
+            )}
           </header>
 
+          {/* Abstract */}
+          <section className="surface-elevated border border-border rounded-[12px] p-6 sm:p-8">
+            <h2 className="text-label mb-4">{t("detail.abstract")}</h2>
+            <p className="text-foreground leading-relaxed">{article.abstract}</p>
+          </section>
+
+          {/* Objectives */}
+          {article.objectives.length > 0 && (
+            <section>
+              <div className="flex items-center gap-2 mb-4">
+                <Target className="w-4 h-4 text-primary" />
+                <h2 className="text-label">{t("detail.objectives")}</h2>
+              </div>
+              <ul className="space-y-2">
+                {article.objectives.map((obj, i) => (
+                  <motion.li
+                    key={i}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.1 + i * 0.08, duration: 0.4 }}
+                    className="flex gap-3 items-start"
+                  >
+                    <span className="text-primary mt-1 shrink-0 font-bold">→</span>
+                    <p className="text-foreground leading-relaxed">{obj}</p>
+                  </motion.li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <MetricBox label={t("detail.methodology")} value={article.methodology} />
             <MetricBox label={t("detail.sample")} value={article.sampleType} />
@@ -74,8 +109,36 @@ const ArticlePage = () => {
             <MetricBox label={t("detail.impactArea")} value={article.impactArea} />
           </div>
 
+          {/* Methodology Detail */}
+          <section>
+            <div className="flex items-center gap-2 mb-4">
+              <FlaskConical className="w-4 h-4 text-primary" />
+              <h2 className="text-label">{t("detail.methodologyDetail")}</h2>
+            </div>
+            <p className="text-foreground leading-relaxed">{article.methodologyDetail}</p>
+          </section>
+
+          {/* Sample Detail */}
+          <section>
+            <h2 className="text-label mb-3">{t("detail.sampleDetail")}</h2>
+            <p className="text-muted-foreground leading-relaxed">{article.sampleDetail}</p>
+          </section>
+
+          {/* Instruments */}
+          {article.instruments.length > 0 && (
+            <section>
+              <h2 className="text-label mb-3">{t("detail.instruments")}</h2>
+              <div className="flex flex-wrap gap-2">
+                {article.instruments.map((inst, i) => (
+                  <span key={i} className="metric-tag">{inst}</span>
+                ))}
+              </div>
+            </section>
+          )}
+
           <div className="border-t border-border" />
 
+          {/* Key Findings */}
           <section>
             <div className="flex items-center gap-2 mb-6">
               <BookOpen className="w-4 h-4 text-primary" />
@@ -101,6 +164,13 @@ const ArticlePage = () => {
             </div>
           </section>
 
+          {/* Detailed Results */}
+          <section>
+            <h2 className="text-label mb-4">{t("detail.mainResults")}</h2>
+            <p className="text-foreground leading-relaxed">{article.mainResults}</p>
+          </section>
+
+          {/* Conclusion */}
           <motion.section
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -113,6 +183,25 @@ const ArticlePage = () => {
             </p>
           </motion.section>
 
+          {/* Limitations & Recommendations */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <section className="bg-surface-sunken rounded-[12px] p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <AlertTriangle className="w-3.5 h-3.5 text-muted-foreground" />
+                <h2 className="text-label">{t("detail.limitations")}</h2>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">{article.limitations}</p>
+            </section>
+            <section className="bg-surface-sunken rounded-[12px] p-5">
+              <div className="flex items-center gap-2 mb-3">
+                <Lightbulb className="w-3.5 h-3.5 text-primary" />
+                <h2 className="text-label">{t("detail.recommendations")}</h2>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">{article.recommendations}</p>
+            </section>
+          </div>
+
+          {/* Keywords */}
           <section>
             <h2 className="text-label mb-3">{t("detail.keywords")}</h2>
             <div className="flex flex-wrap gap-2">
@@ -136,12 +225,14 @@ const ArticlePage = () => {
             </section>
           )}
 
+          {/* Source */}
           <div className="text-xs text-muted-foreground border-t border-border pt-4">
             <span className="text-label block mb-1">{t("detail.source")}</span>
             Ubuntu: Revista de Ciências Sociais e Humanas, n.º {article.issue}, {article.year}, pp. {article.pages}. 
             Conselho Científico da Academia de Líderes Ubuntu. ISSN: 2975-9072.
           </div>
 
+          {/* Navigation */}
           <nav className="border-t border-border pt-6 flex items-center justify-between gap-4">
             {prevArticle ? (
               <Link
