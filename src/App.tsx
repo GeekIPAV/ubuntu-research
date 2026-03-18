@@ -15,8 +15,8 @@ import AdminIssuesTable from "./pages/admin/AdminIssuesTable";
 import AcademiaAbout from "./pages/academia/AcademiaAbout";
 import AcademiaMission from "./pages/academia/AcademiaMission";
 import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
-import AcademiaTeam from "./pages/academia/AcademiaTeam";
 import AcademiaValues from "./pages/academia/AcademiaValues";
+import AcademiaRecognition from "./pages/academia/AcademiaRecognition";
 
 const queryClient = new QueryClient();
 
@@ -34,8 +34,8 @@ const App = () => (
               <Route path="/academia" element={<AcademiaAbout />} />
               <Route path="/academia/missao" element={<AcademiaMission />} />
               <Route path="/academia/metodologia" element={<AcademiaMethodology />} />
-              <Route path="/academia/equipa" element={<AcademiaTeam />} />
               <Route path="/academia/valores" element={<AcademiaValues />} />
+              <Route path="/academia/reconhecimento" element={<AcademiaRecognition />} />
             </Route>
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminHome />} />
