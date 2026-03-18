@@ -21,58 +21,100 @@ export default function AcademiaAbout() {
           Sobre a Academia
         </h1>
 
-        <div className="prose prose-neutral max-w-none space-y-6 text-foreground/90">
+        <div className="space-y-6 text-foreground/90">
           <p className="text-lg leading-relaxed">
-            A <strong>Academia de Líderes Ubuntu (ALU)</strong> é um programa de educação não-formal
-            promovido pelo <strong>IPAV — Instituto Padre António Vieira</strong>, inspirado no conceito
-            de educação para a interdependência — Ubuntu, <em>"Eu só posso ser pessoa através de outras pessoas."</em>
+            A <strong>Academia de Líderes Ubuntu</strong> é um projeto de educação não-formal,
+            desenvolvido pelo <strong>Instituto Padre António Vieira (IPAV)</strong>, que visa o
+            <strong> desenvolvimento de competências socioemocionais</strong>, com uma forte base
+            experiencial e relacional.
           </p>
 
           <p>
-            O programa de capacitação é focado no desenvolvimento de cinco competências:
-            autoconhecimento, autoconfiança e resiliência, empatia e serviço. Enquanto se concentra
-            nesses cinco pilares, a ALU promove habilidades como trabalho em equipa, pensamento
-            crítico e autorreflexivo, comunicação e resolução de problemas, encorajando e nutrindo
-            o empoderamento pessoal dos participantes.
+            Tem como espaço privilegiado de atuação a escola e o seu universo educativo, envolvendo
+            crianças, jovens, educadores e a comunidade educativa. Contribui para a descoberta do
+            sentido e propósito das crianças, jovens e dos seus educadores e, por meio disso, para
+            a capacitação de novas lideranças ao serviço da comunidade.
           </p>
 
-          <p>
-            A ALU é um projeto orientado para a capacitação de jovens com elevado potencial de liderança,
-            provenientes de meios desafiantes ou que neles queiram trabalhar. Pretende-se acompanhar,
-            facilitar, enriquecer e consolidar o desenvolvimento de cada participante enquanto líder
-            ao serviço da comunidade, promovendo competências humanas e técnicas relevantes para o seu
-            percurso de vida.
-          </p>
-
+          {/* Públicos-alvo */}
           <div className="not-prose my-8">
-            <h3 className="font-display text-lg font-semibold text-foreground mb-4">A ALU é:</h3>
-            <div className="grid gap-3">
+            <h2 className="font-display text-xl font-semibold text-foreground mb-2">Para quem?</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              A ALU destina-se a vários públicos e idades. A abordagem é modelar e facilmente adaptável.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-3">
               {[
-                "Um programa que desenvolve as competências socioemocionais e relacionais",
-                "Um projeto que promove o sucesso educativo, através do desenvolvimento das competências e atitudes Ubuntu",
-                "Uma intervenção que promove a educação para a cidadania, baseada numa ética do cuidado",
-                "Uma cultura de gestão e resolução de conflitos estimulada pela capacidade de construir pontes",
-                "Programa de educação não formal, inovador, testado em diversos contextos nacionais e internacionais",
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold">
-                    {i + 1}
-                  </span>
-                  <p className="text-sm text-foreground/90">{item}</p>
+                { label: "Crianças do 1.º Ciclo", desc: "Atividades adaptadas ao desenvolvimento infantil" },
+                { label: "Jovens do 3.º Ciclo e Secundário", desc: "Programa completo de liderança Ubuntu" },
+                { label: "Educadores", desc: "Formação creditada na metodologia Ubuntu" },
+                { label: "Outros públicos", desc: "Adultos, adultos privados de liberdade, jovens e adultos multidesafiados" },
+              ].map((item) => (
+                <div key={item.label} className="rounded-xl border border-border bg-card p-4">
+                  <h4 className="font-display text-sm font-semibold text-foreground mb-1">{item.label}</h4>
+                  <p className="text-xs text-muted-foreground">{item.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <p>
-            A ALU é um projeto que valoriza a contribuição de cada pessoa, abraça a riqueza da diversidade,
-            reconhece e respeita o valor de cada nova perspetiva. Reconhecendo o desejo compartilhado de
-            construir um mundo melhor, fortalece a esperança e a motivação para intervir na sociedade e
-            transformar a realidade.
-          </p>
+          {/* Eixos nas Escolas */}
+          <div className="not-prose my-8">
+            <h2 className="font-display text-xl font-semibold text-foreground mb-4">
+              Eixos de capacitação nas Escolas Ubuntu
+            </h2>
+            <div className="grid gap-4">
+              {[
+                {
+                  num: "1",
+                  title: "Capacitação de Educadores",
+                  desc: "Módulos de capacitação na metodologia Ubuntu para educadores (professores, psicólogos, assistentes sociais, assistentes operacionais). A capacitação é acreditada para o 1.º Ciclo, 3.º Ciclo e Secundário.",
+                },
+                {
+                  num: "2",
+                  title: "Semana Ubuntu",
+                  desc: "Cinco dias intensivos, dinamizados pelos educadores capacitados com apoio da equipa do IPAV. Os educadores têm acesso ao manual do educador.",
+                },
+                {
+                  num: "3",
+                  title: "Clubes Ubuntu",
+                  desc: "Criado após a Semana Ubuntu para manter a dinâmica da experiência vivida. O Clube tem apoio técnico da equipa IPAV e acesso a um manual com atividades propostas, mantendo o espírito Ubuntu na escola e na comunidade.",
+                },
+              ].map((item) => (
+                <div key={item.num} className="flex gap-5 rounded-xl border border-border bg-card p-5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-display text-lg font-bold">
+                    {item.num}
+                  </div>
+                  <div>
+                    <h3 className="font-display text-sm font-semibold text-foreground mb-1">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Conselho Científico */}
+          <div className="not-prose my-8">
+            <h2 className="font-display text-xl font-semibold text-foreground mb-2">Conselho Científico</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              A Academia de Líderes Ubuntu é monitorizada por uma equipa de Conselho Científico.
+            </p>
+            <div className="grid sm:grid-cols-3 gap-3">
+              {[
+                { name: "José Luís Gonçalves", inst: "Escola Superior de Educação de Paula Frassinetti" },
+                { name: "Madalena Alarcão", inst: "Faculdade de Psicologia e Ciências de Educação da Universidade de Coimbra" },
+                { name: "Susana Fonseca", inst: "ISCTE-UL" },
+              ].map((m) => (
+                <div key={m.name} className="rounded-xl border border-border bg-card p-4 text-center">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-display text-sm font-bold mx-auto mb-3">
+                    {m.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
+                  </div>
+                  <h4 className="font-display text-sm font-semibold text-foreground">{m.name}</h4>
+                  <p className="text-xs text-muted-foreground mt-1">{m.inst}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-3">
