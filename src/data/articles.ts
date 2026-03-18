@@ -14,6 +14,7 @@ export interface Article {
   tags: string[];
   impactArea: string;
   resultType: "positive" | "exploratory" | "reflective";
+  references: string[];
 }
 
 export const articles: Article[] = [
