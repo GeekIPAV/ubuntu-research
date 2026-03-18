@@ -8,6 +8,8 @@ import {
   Library,
   Globe,
   BarChart3,
+  Users,
+  FlaskConical,
   Settings,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
@@ -39,6 +41,8 @@ const academiaItems = [
   { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
   { title: "Global Network", url: "/academia/rede", icon: Globe },
   { title: "Recursos", url: "/academia/recursos", icon: Library },
+  { title: "Equipa", url: "/academia/equipa", icon: Users },
+  { title: "Conselho Científico", url: "/academia/conselho-cientifico", icon: FlaskConical },
 ];
 
 export function PublicSidebar() {
