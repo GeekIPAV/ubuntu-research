@@ -6,8 +6,11 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { I18nProvider } from "@/hooks/use-i18n";
 import Index from "./pages/Index.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
-import AdminArticles from "./pages/AdminArticles.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import { AdminLayout } from "./components/admin/AdminLayout";
+import AdminHome from "./pages/admin/AdminHome";
+import AdminArticlesTable from "./pages/admin/AdminArticlesTable";
+import AdminIssuesTable from "./pages/admin/AdminIssuesTable";
 
 const queryClient = new QueryClient();
 
@@ -21,7 +24,11 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/artigo/:id" element={<ArticlePage />} />
-            <Route path="/admin" element={<AdminArticles />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminHome />} />
+              <Route path="articles" element={<AdminArticlesTable />} />
+              <Route path="issues" element={<AdminIssuesTable />} />
+            </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
