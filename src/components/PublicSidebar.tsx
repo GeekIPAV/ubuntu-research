@@ -85,7 +85,7 @@ export function PublicSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarGroup defaultOpen>
+        <SidebarGroup>
           <SidebarGroupLabel>Academia de Líderes Ubuntu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>

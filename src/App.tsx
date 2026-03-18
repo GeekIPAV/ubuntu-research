@@ -4,13 +4,19 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { I18nProvider } from "@/hooks/use-i18n";
+import { PublicLayout } from "@/components/PublicLayout";
+import { AdminLayout } from "./components/admin/AdminLayout";
 import Index from "./pages/Index.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import { AdminLayout } from "./components/admin/AdminLayout";
 import AdminHome from "./pages/admin/AdminHome";
 import AdminArticlesTable from "./pages/admin/AdminArticlesTable";
 import AdminIssuesTable from "./pages/admin/AdminIssuesTable";
+import AcademiaAbout from "./pages/academia/AcademiaAbout";
+import AcademiaMission from "./pages/academia/AcademiaMission";
+import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
+import AcademiaTeam from "./pages/academia/AcademiaTeam";
+import AcademiaValues from "./pages/academia/AcademiaValues";
 
 const queryClient = new QueryClient();
 
@@ -22,8 +28,15 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/artigo/:id" element={<ArticlePage />} />
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<Index />} />
+              <Route path="/artigo/:id" element={<ArticlePage />} />
+              <Route path="/academia" element={<AcademiaAbout />} />
+              <Route path="/academia/missao" element={<AcademiaMission />} />
+              <Route path="/academia/metodologia" element={<AcademiaMethodology />} />
+              <Route path="/academia/equipa" element={<AcademiaTeam />} />
+              <Route path="/academia/valores" element={<AcademiaValues />} />
+            </Route>
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminHome />} />
               <Route path="articles" element={<AdminArticlesTable />} />
