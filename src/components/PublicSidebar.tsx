@@ -5,6 +5,7 @@ import {
   Compass,
   Heart,
   Award,
+  Library,
   Settings,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
