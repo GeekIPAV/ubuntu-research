@@ -5,9 +5,10 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleDetail } from "@/components/ArticleDetail";
 import { FilterBar, type Filters, emptyFilters } from "@/components/FilterBar";
 import { useI18n } from "@/hooks/use-i18n";
+import { tx } from "@/lib/i18n-helpers";
 
 const Index = () => {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [selectedId, setSelectedId] = useState<number | null>(articles[0]?.id ?? null);
   const [filters, setFilters] = useState<Filters>({ ...emptyFilters });
 
@@ -16,20 +17,20 @@ const Index = () => {
       if (filters.issue && a.issue !== filters.issue) return false;
       if (filters.resultType && a.resultType !== filters.resultType) return false;
       if (filters.language && a.language !== filters.language) return false;
-      if (filters.methodology && a.methodology !== filters.methodology) return false;
-      if (filters.sampleType && a.sampleType !== filters.sampleType) return false;
+      if (filters.methodology && tx(a.methodology, lang) !== filters.methodology) return false;
+      if (filters.sampleType && tx(a.sampleType, lang) !== filters.sampleType) return false;
       if (filters.author && !a.authors.includes(filters.author)) return false;
-      if (filters.impactArea && a.impactArea !== filters.impactArea) return false;
+      if (filters.impactArea && tx(a.impactArea, lang) !== filters.impactArea) return false;
       if (filters.search) {
         const q = filters.search.toLowerCase();
         const haystack = [
-          a.title,
-          a.subtitle,
+          tx(a.title, lang),
+          tx(a.subtitle, lang),
           ...a.authors,
-          ...a.tags,
-          a.impactArea,
-          a.methodology,
-          a.sampleType,
+          ...a.tags.map((tag) => tx(tag, lang)),
+          tx(a.impactArea, lang),
+          tx(a.methodology, lang),
+          tx(a.sampleType, lang),
         ]
           .join(" ")
           .toLowerCase();
@@ -37,7 +38,7 @@ const Index = () => {
       }
       return true;
     });
-  }, [filters]);
+  }, [filters, lang]);
 
   const selectedArticle =
     filteredArticles.find((a) => a.id === selectedId) ??

@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { Article } from "@/data/articles";
 import { useI18n } from "@/hooks/use-i18n";
+import { tx } from "@/lib/i18n-helpers";
 
 interface ArticleCardProps {
   article: Article;
@@ -11,7 +12,7 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article, index, isSelected, onClick }: ArticleCardProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const resultTypeColor: Record<Article["resultType"], string> = {
     positive: "text-metric-positive",
@@ -40,18 +41,18 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
       </div>
 
       <h3 className="font-display text-lg font-medium text-foreground leading-snug mt-1">
-        {article.title}
+        {tx(article.title, lang)}
       </h3>
       <p className="text-sm text-muted-foreground mt-1 leading-relaxed line-clamp-2">
-        {article.subtitle}
+        {tx(article.subtitle, lang)}
       </p>
       <p className="text-xs text-muted-foreground mt-2">
         {article.authors.join(", ")}
       </p>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
-        {article.tags.slice(0, 3).map((tag) => (
-          <span key={tag} className="metric-tag">{tag}</span>
+        {article.tags.slice(0, 3).map((tag, i) => (
+          <span key={i} className="metric-tag">{tx(tag, lang)}</span>
         ))}
       </div>
 
@@ -60,7 +61,7 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
           <div className="flex flex-col">
             <span className="text-label">{t("detail.methodology")}</span>
             <span className="font-mono-data text-xs font-medium text-foreground mt-0.5 line-clamp-1">
-              {article.methodology}
+              {tx(article.methodology, lang)}
             </span>
           </div>
           <div className="flex flex-col">
