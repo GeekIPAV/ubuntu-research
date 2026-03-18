@@ -20,6 +20,8 @@ import AcademiaRecognition from "./pages/academia/AcademiaRecognition";
 import AcademiaResources from "./pages/academia/AcademiaResources";
 import AcademiaNetwork from "./pages/academia/AcademiaNetwork";
 import AcademiaImpact from "./pages/academia/AcademiaImpact";
+import AcademiaTeam from "./pages/academia/AcademiaTeam";
+import AcademiaScientificCouncil from "./pages/academia/AcademiaScientificCouncil";
 import ResetPassword from "./pages/ResetPassword";
 
 const queryClient = new QueryClient();
