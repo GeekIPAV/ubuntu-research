@@ -39,7 +39,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -10 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="space-y-8"
+        className="space-y-6"
       >
         {/* Header */}
         <div>
@@ -57,9 +57,14 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
           <p className="text-base text-muted-foreground mt-2 leading-relaxed max-w-[65ch]">
             {article.subtitle}
           </p>
-          <p className="text-sm text-muted-foreground mt-3">
+          <p className="text-sm text-foreground mt-3 font-medium">
             {article.authors.join(", ")}
           </p>
+          {article.affiliations.length > 0 && (
+            <p className="text-xs text-muted-foreground mt-1 italic">
+              {article.affiliations.join(" · ")}
+            </p>
+          )}
           <Link
             to={`/artigo/${article.id}`}
             className="inline-block mt-3 text-xs text-primary hover:underline font-medium"
@@ -68,15 +73,60 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
           </Link>
         </div>
 
+        {/* Abstract */}
+        <div className="bg-surface-sunken rounded-[8px] p-4">
+          <h3 className="text-label mb-2">{t("detail.abstract")}</h3>
+          <p className="text-sm text-foreground leading-relaxed">{article.abstract}</p>
+        </div>
+
+        {/* Objectives */}
+        {article.objectives.length > 0 && (
+          <div>
+            <h3 className="text-label mb-3">{t("detail.objectives")}</h3>
+            <ul className="space-y-1.5">
+              {article.objectives.map((obj, i) => (
+                <li key={i} className="flex gap-2 items-start text-sm text-foreground leading-relaxed">
+                  <span className="text-primary mt-1 shrink-0">•</span>
+                  {obj}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* Metrics row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <MetricBox label={t("detail.methodology")} value={article.methodology} />
           <MetricBox label={t("detail.sample")} value={article.sampleType} />
           <MetricBox label={t("detail.pages")} value={article.pages} mono />
           <MetricBox label={t("detail.impactArea")} value={article.impactArea} />
         </div>
 
-        {/* Core Findings */}
+        {/* Methodology Detail */}
+        <div>
+          <h3 className="text-label mb-2">{t("detail.methodologyDetail")}</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">{article.methodologyDetail}</p>
+        </div>
+
+        {/* Sample Detail */}
+        <div>
+          <h3 className="text-label mb-2">{t("detail.sampleDetail")}</h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">{article.sampleDetail}</p>
+        </div>
+
+        {/* Instruments */}
+        {article.instruments.length > 0 && (
+          <div>
+            <h3 className="text-label mb-2">{t("detail.instruments")}</h3>
+            <div className="flex flex-wrap gap-2">
+              {article.instruments.map((inst, i) => (
+                <span key={i} className="metric-tag text-xs">{inst}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Key Findings */}
         <div>
           <h3 className="text-label mb-4">{t("detail.keyFindings")}</h3>
           <div className="space-y-3">
@@ -99,6 +149,12 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
           </div>
         </div>
 
+        {/* Detailed Results */}
+        <div>
+          <h3 className="text-label mb-2">{t("detail.mainResults")}</h3>
+          <p className="text-sm text-foreground leading-relaxed">{article.mainResults}</p>
+        </div>
+
         {/* Conclusion */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -111,6 +167,18 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
             "{article.conclusion}"
           </p>
         </motion.div>
+
+        {/* Limitations & Recommendations */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="bg-surface-sunken rounded-[8px] p-4">
+            <h3 className="text-label mb-2">{t("detail.limitations")}</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">{article.limitations}</p>
+          </div>
+          <div className="bg-surface-sunken rounded-[8px] p-4">
+            <h3 className="text-label mb-2">{t("detail.recommendations")}</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">{article.recommendations}</p>
+          </div>
+        </div>
 
         {/* Tags */}
         <div>
