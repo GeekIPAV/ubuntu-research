@@ -34,6 +34,7 @@ const academiaItems = [
   { title: "Metodologia Ubuntu", url: "/academia/metodologia", icon: Compass },
   { title: "Valores", url: "/academia/valores", icon: Heart },
   { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
+  { title: "Recursos", url: "/academia/recursos", icon: Library },
 ];
 
 export function PublicSidebar() {
