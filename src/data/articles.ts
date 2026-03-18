@@ -14,6 +14,7 @@ export interface Article {
   tags: string[];
   impactArea: string;
   resultType: "positive" | "exploratory" | "reflective";
+  references: string[];
 }
 
 export const articles: Article[] = [
@@ -39,6 +40,15 @@ export const articles: Article[] = [
     tags: ["SEL", "Implementação", "Consultoria", "Alinhamento Internacional"],
     impactArea: "Política Educativa",
     resultType: "positive",
+    references: [
+      "CASEL (2022). Retrieved from https://casel.org/core-competencies.",
+      "Chernyshenko, O., Kankaraš, M., & Drasgow, F. (2018). Social and Emotional Skills for Student Success and Well-being. OECD Education Working Paper No. 173, Paris: OECD.",
+      "Fullan, M. & Gallagher, M.J. (2020). The Devil is in the Details: System solutions for equity, excellence, and student well-being. Corwin Press.",
+      "Karanga (2022). Retrieved from https://karangaglobal.org.",
+      "Kautz, T., Heckman, J., Diris, R., ter Weel, B., & Borghans, L. (2014). Fostering and Measuring Skills: Improving Cognitive and Non-Cognitive Skills to Promote Lifetime Success. Paris: OECD.",
+      "OECD (2021). Beyond Academic Learning: First Results from the Survey of Social and Emotional Skills. OECD Publishing, Paris.",
+      "Ontario Ministry of Education (2013). School Effectiveness Framework: A support for school improvement and student success. Toronto.",
+    ],
   },
   {
     id: 102,
@@ -61,6 +71,15 @@ export const articles: Article[] = [
     tags: ["Quase-Experimental", "Competências Socioemocionais", "Gulbenkian", "Validação"],
     impactArea: "Ensino Básico e Secundário",
     resultType: "positive",
+    references: [
+      "Academias Gulbenkian do Conhecimento (2019). OECD Survey on Social and Emotional Skills.",
+      "Alarcão, M. & Ramos, S. (2022). Relatório Final do Projeto Academias Gulbenkian do Conhecimento – Semanas Ubuntu. IPAV.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Gonçalves, J. L. & Alarcão, M. (2021). Desafios da Educação em tempos de (pós)pandemia: o contributo Ubuntu. IPAV.",
+      "IPAV (2018). Questionário de Avaliação do Impacto ALU-Escolas.",
+      "IPAV (2023). Academia de Líderes Ubuntu. https://www.academialideresubuntu.org.",
+      "Ramos, S., Nunes da Silva, A. & Alarcão, M. (2022). Análise da Rede Social na Turma. In Alarcão & Ramos, Relatório Final AGC.",
+    ],
   },
   {
     id: 103,
@@ -83,6 +102,12 @@ export const articles: Article[] = [
     tags: ["Estudo de Caso", "Institucionalização", "Horizontalidade", "Clube Ubuntu"],
     impactArea: "Gestão Escolar",
     resultType: "positive",
+    references: [
+      "Gonçalves, D. & Santos, J. G. (2023). A estratégia institucional de uma Escola Ubuntu. Ubuntu: Revista de Ciências Sociais, 1, 70–94.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "IPAV (2023). Programa Escolas Ubuntu. https://www.academialideresubuntu.org.",
+      "Yin, R. K. (2018). Case Study Research and Applications: Design and Methods. 6th ed. Sage Publications.",
+    ],
   },
   {
     id: 104,
@@ -105,6 +130,12 @@ export const articles: Article[] = [
     tags: ["Ressocialização", "Jovens em Risco", "Escola de 2ª Oportunidade", "Inclusão"],
     impactArea: "Inclusão Social",
     resultType: "positive",
+    references: [
+      "Marques, E. M. & Caires, S. (2023). Ubuntu numa Escola de Segunda Oportunidade. Ubuntu: Revista de Ciências Sociais, 1, 95–130.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Canário, R. (2007). Escolas de 2.ª Oportunidade: um olhar sobre as práticas educativas. Análise Social, 42(184), 617–637.",
+      "Freire, P. (1970). Pedagogia do Oprimido. Paz e Terra.",
+    ],
   },
   {
     id: 105,
@@ -127,6 +158,12 @@ export const articles: Article[] = [
     tags: ["Assistentes Operacionais", "Autoconhecimento", "Projeto Educativo", "Valorização"],
     impactArea: "Comunidade Escolar",
     resultType: "positive",
+    references: [
+      "Fonseca, S. (2023). Academia de Líderes Ubuntu na Escola. Ubuntu: Revista de Ciências Sociais, 1, 131–161.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "IPAV (2023). Programa Escolas Ubuntu. https://www.academialideresubuntu.org.",
+      "Bardin, L. (2016). Análise de Conteúdo. Edições 70.",
+    ],
   },
   {
     id: 106,
@@ -149,6 +186,12 @@ export const articles: Article[] = [
     tags: ["Comunidade Educativa", "Motivação", "Relação Professor-Aluno", "Continuidade"],
     impactArea: "Ensino Básico e Secundário",
     resultType: "positive",
+    references: [
+      "Rebola, F. & Carvalho, L. (2023). Semanas Ubuntu: Estudo de caso no AE José Régio. Ubuntu: Revista de Ciências Sociais, 1, 162–193.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Stake, R. E. (1995). The Art of Case Study Research. Sage Publications.",
+      "IPAV (2023). Programa Escolas Ubuntu. https://www.academialideresubuntu.org.",
+    ],
   },
   {
     id: 107,
@@ -171,6 +214,12 @@ export const articles: Article[] = [
     tags: ["1.º Ciclo", "ALU Júnior", "Adaptação", "Perfil do Aluno"],
     impactArea: "Educação Infantil",
     resultType: "positive",
+    references: [
+      "Rebola, F., Nogueira, I. C., Gouveia, J., Gonçalves, J. L., Carvalho, L. & Fonseca, S. (2023). ALU Júnior no 1.º Ciclo do Ensino Básico. Ubuntu: Revista de Ciências Sociais, 1, 194–235.",
+      "DGE (2017). Perfil dos Alunos à Saída da Escolaridade Obrigatória. Ministério da Educação.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Ministério da Educação (2018). Cidadania e Desenvolvimento: Linhas Orientadoras. DGE.",
+    ],
   },
   {
     id: 108,
@@ -193,6 +242,12 @@ export const articles: Article[] = [
     tags: ["Reabilitação", "CRPG", "Adultos", "Versatilidade"],
     impactArea: "Saúde e Reabilitação",
     resultType: "positive",
+    references: [
+      "Alarcão, M. (2023). Semanas Ubuntu no Centro de Reabilitação de Gaia. Ubuntu: Revista de Ciências Sociais, 1, 236–264.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "CRPG (2022). Centro de Reabilitação Profissional de Gaia: Relatório de Atividades.",
+      "Connor, K. M. & Davidson, J. R. T. (2003). Development of a new resilience scale. Depression and Anxiety, 18(2), 76–82.",
+    ],
   },
   {
     id: 109,
@@ -215,6 +270,13 @@ export const articles: Article[] = [
     tags: ["Trauma", "Ressignificação", "Mudança Pessoal", "Continuidade"],
     impactArea: "Saúde Mental",
     resultType: "exploratory",
+    references: [
+      "Marques, M. (2023). Eu Sou (de Novo) Porque Tu És. Ubuntu: Revista de Ciências Sociais, 1, 265–318.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Herman, J. L. (2015). Trauma and Recovery: The Aftermath of Violence. Basic Books.",
+      "Tedeschi, R. G. & Calhoun, L. G. (2004). Posttraumatic Growth: Conceptual Foundations and Empirical Evidence. Psychological Inquiry, 15(1), 1–18.",
+      "Van der Kolk, B. (2014). The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma. Viking.",
+    ],
   },
 
   // ===== ISSUE 2 (2024) =====
@@ -239,6 +301,13 @@ export const articles: Article[] = [
     tags: ["Filosofia", "Esperança", "Sabedoria Coletiva", "Ética"],
     impactArea: "Pensamento Global",
     resultType: "reflective",
+    references: [
+      "Nussbaum, B. (2003). Ubuntu: Reflections of a South African on Our Common Humanity. Reflections, 4(4), 21–26.",
+      "Tutu, D. (1999). No Future Without Forgiveness. Doubleday.",
+      "Metz, T. (2007). Toward an African Moral Theory. The Journal of Political Philosophy, 15(3), 321–341.",
+      "Scharmer, C. O. (2016). Theory U: Leading from the Future as It Emerges. 2nd ed. Berrett-Koehler Publishers.",
+      "Wheatley, M. J. (2006). Leadership and the New Science: Discovering Order in a Chaotic World. 3rd ed. Berrett-Koehler Publishers.",
+    ],
   },
   {
     id: 202,
@@ -261,6 +330,12 @@ export const articles: Article[] = [
     tags: ["Liderança", "Escolas", "Paz", "Consciência"],
     impactArea: "Educação",
     resultType: "reflective",
+    references: [
+      "Rego, L. (2024). From Polarization to Peace. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 42–51.",
+      "Greenleaf, R. K. (1977). Servant Leadership: A Journey into the Nature of Legitimate Power and Greatness. Paulist Press.",
+      "Goleman, D. (1995). Emotional Intelligence: Why It Can Matter More Than IQ. Bantam Books.",
+      "Senge, P. M. (2006). The Fifth Discipline: The Art & Practice of The Learning Organization. Doubleday.",
+    ],
   },
   {
     id: 203,
@@ -283,6 +358,12 @@ export const articles: Article[] = [
     tags: ["Pré-Escolar", "Adaptação", "Metodologia", "Famílias"],
     impactArea: "Educação Infantil",
     resultType: "exploratory",
+    references: [
+      "Coletivo ESE de Santarém (2024). Adaptação do Método Ubuntu à Educação Pré-Escolar. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 52–94.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Silva, I. L. (coord.) (2016). Orientações Curriculares para a Educação Pré-Escolar. Ministério da Educação / DGE.",
+      "Formosinho, J. (2013). Modelos Curriculares para a Educação de Infância. Porto Editora.",
+    ],
   },
   {
     id: 204,
@@ -305,6 +386,12 @@ export const articles: Article[] = [
     tags: ["Docentes", "Identidade Profissional", "Competências Socioemocionais"],
     impactArea: "Desenvolvimento Docente",
     resultType: "positive",
+    references: [
+      "Silva, C., Carvalho, E., Vieira, H. & Oliveira, J. (2024). O Contributo Ubuntu. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 95–120.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Nóvoa, A. (2009). Para uma formação de professores construída dentro da profissão. Revista de Educación, 350, 203–218.",
+      "Day, C. (2004). A Passion for Teaching. RoutledgeFalmer.",
+    ],
   },
   {
     id: 205,
@@ -327,6 +414,12 @@ export const articles: Article[] = [
     tags: ["Prática Docente", "Coesão", "Agentes de Mudança"],
     impactArea: "Desenvolvimento Profissional",
     resultType: "positive",
+    references: [
+      "Salgado, S., Soares, M. N. & Gonçalves, D. (2024). Ubuntu e Exercício Profissional Docente. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 121–146.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Fullan, M. (2007). The New Meaning of Educational Change. 4th ed. Teachers College Press.",
+      "Hargreaves, A. & Fullan, M. (2012). Professional Capital: Transforming Teaching in Every School. Teachers College Press.",
+    ],
   },
   {
     id: 206,
@@ -349,6 +442,12 @@ export const articles: Article[] = [
     tags: ["Espaços Físicos", "Narrativa Espacial", "Identidade"],
     impactArea: "Arquitetura Escolar",
     resultType: "exploratory",
+    references: [
+      "Carvalho, C., Alegre, A., Heitor, T. & Bastos, F. (2024). A Relação entre os Espaços Físicos e as Práticas nas ALU. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 147–166.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Heitor, T. (2011). A Escola como Espaço de Aprendizagem. Parques Escolares.",
+      "Lefebvre, H. (1991). The Production of Space. Blackwell.",
+    ],
   },
   {
     id: 207,
@@ -371,6 +470,12 @@ export const articles: Article[] = [
     tags: ["Clube Ubuntu", "Liderança Servidora", "Comunidade"],
     impactArea: "Ensino Secundário",
     resultType: "positive",
+    references: [
+      "Alexandre, I. (2024). A Construção de Agentes de Mudança através do Clube Ubuntu. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 167–202.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Greenleaf, R. K. (1977). Servant Leadership: A Journey into the Nature of Legitimate Power and Greatness. Paulist Press.",
+      "Noddings, N. (2013). Caring: A Relational Approach to Ethics and Moral Education. 2nd ed. University of California Press.",
+    ],
   },
   {
     id: 208,
@@ -393,6 +498,12 @@ export const articles: Article[] = [
     tags: ["Projeto Educativo", "Colaboração", "Empreendedorismo Social"],
     impactArea: "Gestão Escolar",
     resultType: "exploratory",
+    references: [
+      "Oliveira, A. & Longo, G. (2024). A Experiência do Projeto da ALU no AE Júlio Dinis. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 203–228.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "IPAV (2023). Manual dos Clubes Ubuntu.",
+      "Dewey, J. (1938). Experience and Education. Kappa Delta Pi.",
+    ],
   },
   {
     id: 209,
@@ -415,6 +526,12 @@ export const articles: Article[] = [
     tags: ["TEIP", "Avaliação", "Resultados Duradouros", "Lisboa"],
     impactArea: "Política Educativa",
     resultType: "positive",
+    references: [
+      "Castel-Branco, A. (2024). Avaliação da Implementação do Programa ALU em Escolas TEIP. Ubuntu: Revista de Ciências Sociais e Humanas, 2, 229–258.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "DGE (2012). Programa TEIP: Territórios Educativos de Intervenção Prioritária. Ministério da Educação.",
+      "Canário, R., Alves, N. & Rolo, C. (2001). Escola e Exclusão Social. Educa.",
+    ],
   },
 
   // ===== ISSUE 3 (2025) =====
@@ -439,6 +556,13 @@ export const articles: Article[] = [
     tags: ["Ensino Superior", "África", "Quénia", "Sustentabilidade", "Internacionalização"],
     impactArea: "Ensino Superior Internacional",
     resultType: "positive",
+    references: [
+      "Ajitoni, B. D. (2024). Ubuntu and The Philosophy of Community in African Thought. Journal of African Studies and Sustainable Development, 7(3), 1–15.",
+      "Ewuoso, C. & Hall, S. (2019). Core aspects of ubuntu: A systematic review. South African Journal of Bioethics and Law, 12(2), 93–103.",
+      "Khomba, J. K. (2011). The African Ubuntu philosophy. University of Pretoria.",
+      "Mwakio, M. S., Ndemo, B., Awino, Z. B. & Muya, N. (2022). The Influence of Organizational Size on Entrepreneurship Training. DBA Africa Management Review, 12(1), 106–119.",
+      "Scheepers, J. (2019). Ubuntu, building bridges for peace. UBUNTU, 177.",
+    ],
   },
   {
     id: 302,
@@ -461,6 +585,13 @@ export const articles: Article[] = [
     tags: ["Clubes Ubuntu", "Vila Nova de Gaia", "Grupos Focais", "Cidadania"],
     impactArea: "Ensino Básico e Secundário",
     resultType: "positive",
+    references: [
+      "Marques, E. M. & Vieira, P. (2025). O Olhar dos Estudantes sobre os Clubes Ubuntu. Ubuntu: Revista de Ciências Sociais e Humanas, 3, 25–56.",
+      "Chernyshenko, O., Kankaraš, M. & Drasgow, F. (2018). Social and Emotional Skills for Student Success. OECD Education Working Paper No. 173.",
+      "Kankaraš, M. (2017). Personality matters: Relevance and assessment of personality characteristics. OECD Education Working Papers, No. 157.",
+      "Kautz, T., Heckman, J., Diris, R., ter Weel, B. & Borghans, L. (2014). Fostering and Measuring Skills. Paris: OECD.",
+      "Marques, E. M. et al. (2024). Programa Escolas Ubuntu: capacitação de jovens. CLISSIS.",
+    ],
   },
   {
     id: 303,
@@ -483,6 +614,13 @@ export const articles: Article[] = [
     tags: ["Valores", "Adolescentes", "Storytelling", "Moral", "Cidadania Ativa"],
     impactArea: "Educação para Valores",
     resultType: "positive",
+    references: [
+      "Almeida, A. M. T., Fonseca, J. & Rocha, E. (2025). Discursos de Adolescentes: O método Ubuntu de educação para valores. Ubuntu: Revista de Ciências Sociais e Humanas, 3, 57–99.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Kohlberg, L. (1984). The Psychology of Moral Development. Harper & Row.",
+      "Lickona, T. (1991). Educating for Character: How Our Schools Can Teach Respect and Responsibility. Bantam Books.",
+      "Bruner, J. (1990). Acts of Meaning. Harvard University Press.",
+    ],
   },
   {
     id: 304,
@@ -505,6 +643,12 @@ export const articles: Article[] = [
     tags: ["Ensino Superior", "IPVC", "Métodos Mistos", "Empatia", "Autoconfiança"],
     impactArea: "Ensino Superior",
     resultType: "positive",
+    references: [
+      "Rodrigues, A. S., Carvalho, M. M., Faria, C., Oliveira, A. T. & Saraiva, L. (2025). Implementação do Programa Ubuntu no Ensino Superior. Ubuntu: Revista de Ciências Sociais e Humanas, 3, 100–127.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "Creswell, J. W. & Plano Clark, V. L. (2018). Designing and Conducting Mixed Methods Research. 3rd ed. Sage Publications.",
+      "OECD (2021). Beyond Academic Learning: First Results from the Survey of Social and Emotional Skills. OECD Publishing.",
+    ],
   },
   {
     id: 305,
@@ -527,6 +671,13 @@ export const articles: Article[] = [
     tags: ["Educação Especial", "PEA", "PDI", "Inclusão", "Adaptação"],
     impactArea: "Educação Especial",
     resultType: "exploratory",
+    references: [
+      "Ferreira, S. (2025). Promoção de Competências Pessoais e Sociais em alunos com PEA e PDI. Ubuntu: Revista de Ciências Sociais e Humanas, 3, 128–180.",
+      "Gonçalves, J. L. & Alarcão, M. (2020). Pilares do Método Ubuntu. IPAV.",
+      "American Psychiatric Association (2013). Diagnostic and Statistical Manual of Mental Disorders. 5th ed. APA.",
+      "Coutinho, C. P. (2014). Metodologia de Investigação em Ciências Sociais e Humanas: Teoria e Prática. 2.ª ed. Almedina.",
+      "Kemmis, S. & McTaggart, R. (2005). Participatory Action Research. In N. K. Denzin & Y. S. Lincoln (Eds.), The Sage Handbook of Qualitative Research. 3rd ed. Sage.",
+    ],
   },
 ];
 
