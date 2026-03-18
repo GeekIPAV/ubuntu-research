@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import { articles, issuesMeta } from "@/data/articles";
+import { useI18n } from "@/hooks/use-i18n";
+import { Globe } from "lucide-react";
 
 export function DashboardHeader() {
+  const { t, lang, setLang } = useI18n();
   const totalArticles = articles.length;
   const totalPages = issuesMeta.reduce((s, i) => s + i.pages, 0);
 
@@ -14,31 +17,41 @@ export function DashboardHeader() {
     >
       <div className="flex items-baseline justify-between flex-wrap gap-4">
         <div>
-          <span className="text-label mb-1 block">Dashboard de Conclusões Científicas</span>
+          <span className="text-label mb-1 block">{t("dashboard.title")}</span>
           <h1 className="font-display text-2xl sm:text-3xl font-medium text-foreground tracking-tight">
             Ubuntu: Revista de Ciências Sociais e Humanas
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Conselho Científico da Academia de Líderes Ubuntu · n.º 1–3 · 2023–2025
+            {t("dashboard.subtitle")}
           </p>
         </div>
         <div className="flex gap-4 items-center">
+          {/* Language toggle */}
+          <button
+            onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+            className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border border-border hover:bg-primary/10 transition-colors text-foreground"
+            title={lang === "pt" ? "Switch to English" : "Mudar para Português"}
+          >
+            <Globe className="w-3.5 h-3.5" />
+            {lang === "pt" ? "EN" : "PT"}
+          </button>
+          <div className="w-px h-8 bg-spine" />
           <div className="text-right">
-            <span className="text-label block">Edições</span>
+            <span className="text-label block">{t("dashboard.editions")}</span>
             <span className="font-mono-data text-xl font-medium text-foreground">
               {String(issuesMeta.length).padStart(2, "0")}
             </span>
           </div>
           <div className="w-px h-8 bg-spine" />
           <div className="text-right">
-            <span className="text-label block">Artigos</span>
+            <span className="text-label block">{t("dashboard.articles")}</span>
             <span className="font-mono-data text-xl font-medium text-foreground">
               {String(totalArticles).padStart(2, "0")}
             </span>
           </div>
           <div className="w-px h-8 bg-spine" />
           <div className="text-right">
-            <span className="text-label block">Páginas</span>
+            <span className="text-label block">{t("dashboard.pages")}</span>
             <span className="font-mono-data text-xl font-medium text-foreground">{totalPages}</span>
           </div>
         </div>

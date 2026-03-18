@@ -1,25 +1,28 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { Article } from "@/data/articles";
+import { useI18n } from "@/hooks/use-i18n";
 
 interface ArticleDetailProps {
   article: Article | null;
 }
 
-const resultTypeBadge: Record<string, { label: string; className: string }> = {
-  positive: { label: "Resultado Positivo", className: "bg-accent/20 text-accent-foreground" },
-  exploratory: { label: "Exploratório", className: "bg-primary/10 text-primary" },
-  reflective: { label: "Reflexivo", className: "bg-muted text-muted-foreground" },
-};
-
 export function ArticleDetail({ article }: ArticleDetailProps) {
+  const { t } = useI18n();
+
+  const resultTypeBadge: Record<string, { label: string; className: string }> = {
+    positive: { label: t("result.positive"), className: "bg-accent/20 text-accent-foreground" },
+    exploratory: { label: t("result.exploratory"), className: "bg-primary/10 text-primary" },
+    reflective: { label: t("result.reflective"), className: "bg-muted text-muted-foreground" },
+  };
+
   if (!article) {
     return (
       <div className="flex items-center justify-center h-full min-h-[400px]">
         <div className="text-center">
-          <p className="text-label mb-2">Nenhum artigo selecionado</p>
+          <p className="text-label mb-2">{t("detail.noSelection")}</p>
           <p className="text-sm text-muted-foreground max-w-[30ch] mx-auto leading-relaxed">
-            Selecione um artigo na lista para ver os resultados e conclusões.
+            {t("detail.noSelectionHint")}
           </p>
         </div>
       </div>
@@ -61,21 +64,21 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
             to={`/artigo/${article.id}`}
             className="inline-block mt-3 text-xs text-primary hover:underline font-medium"
           >
-            Ver página completa do artigo →
+            {t("detail.viewFull")}
           </Link>
         </div>
 
         {/* Metrics row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <MetricBox label="Metodologia" value={article.methodology} />
-          <MetricBox label="Amostra" value={article.sampleType} />
-          <MetricBox label="Páginas" value={article.pages} mono />
-          <MetricBox label="Área de Impacto" value={article.impactArea} />
+          <MetricBox label={t("detail.methodology")} value={article.methodology} />
+          <MetricBox label={t("detail.sample")} value={article.sampleType} />
+          <MetricBox label={t("detail.pages")} value={article.pages} mono />
+          <MetricBox label={t("detail.impactArea")} value={article.impactArea} />
         </div>
 
         {/* Core Findings */}
         <div>
-          <h3 className="text-label mb-4">Resultados Principais</h3>
+          <h3 className="text-label mb-4">{t("detail.keyFindings")}</h3>
           <div className="space-y-3">
             {article.keyFindings.map((finding, i) => (
               <motion.div
@@ -103,7 +106,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
           transition={{ delay: 0.5, duration: 0.6 }}
           className="surface-elevated border border-border rounded-[12px] p-6"
         >
-          <h3 className="text-label mb-3">Conclusão Sintetizada</h3>
+          <h3 className="text-label mb-3">{t("detail.conclusion")}</h3>
           <p className="font-display text-base text-foreground leading-relaxed italic">
             "{article.conclusion}"
           </p>
@@ -111,7 +114,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
 
         {/* Tags */}
         <div>
-          <h3 className="text-label mb-3">Palavras-Chave</h3>
+          <h3 className="text-label mb-3">{t("detail.keywords")}</h3>
           <div className="flex flex-wrap gap-2">
             {article.tags.map((tag) => (
               <span key={tag} className="metric-tag">{tag}</span>
@@ -121,7 +124,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
 
         {/* Source */}
         <div className="text-xs text-muted-foreground border-t border-border pt-4">
-          <span className="text-label block mb-1">Fonte</span>
+          <span className="text-label block mb-1">{t("detail.source")}</span>
           Ubuntu: Revista de Ciências Sociais e Humanas, n.º {article.issue}, {article.year}, pp. {article.pages}. 
           Conselho Científico da Academia de Líderes Ubuntu. ISSN: 2975-9072.
         </div>
