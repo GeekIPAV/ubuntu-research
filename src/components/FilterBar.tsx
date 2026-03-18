@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Search, X, ChevronDown } from "lucide-react";
-import { articles, issuesMeta } from "@/data/articles";
+import { issuesMeta, type Article } from "@/data/articles";
 import { useI18n } from "@/hooks/use-i18n";
 import { tx } from "@/lib/i18n-helpers";
+import { useArticles } from "@/hooks/use-articles";
 
 export interface Filters {
   search: string;
