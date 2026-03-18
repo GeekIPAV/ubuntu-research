@@ -18,6 +18,7 @@ import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
 import AcademiaValues from "./pages/academia/AcademiaValues";
 import AcademiaRecognition from "./pages/academia/AcademiaRecognition";
 import AcademiaResources from "./pages/academia/AcademiaResources";
+import ResetPassword from "./pages/ResetPassword";
 
 const queryClient = new QueryClient();
 
