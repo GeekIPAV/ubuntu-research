@@ -15,8 +15,8 @@ import AdminIssuesTable from "./pages/admin/AdminIssuesTable";
 import AcademiaAbout from "./pages/academia/AcademiaAbout";
 import AcademiaMission from "./pages/academia/AcademiaMission";
 import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
-import AcademiaTeam from "./pages/academia/AcademiaTeam";
 import AcademiaValues from "./pages/academia/AcademiaValues";
+import AcademiaRecognition from "./pages/academia/AcademiaRecognition";
 
 const queryClient = new QueryClient();
 
