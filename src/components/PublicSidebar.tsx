@@ -8,6 +8,8 @@ import {
   Library,
   Globe,
   BarChart3,
+  Users,
+  FlaskConical,
   Settings,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
