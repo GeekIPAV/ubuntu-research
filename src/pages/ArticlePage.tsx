@@ -11,7 +11,8 @@ const resultTypeBadge: Record<string, { label: string; className: string }> = {
 
 const ArticlePage = () => {
   const { id } = useParams();
-  const article = articles.find((a) => a.id === Number(id));
+  const articleIndex = articles.findIndex((a) => a.id === Number(id));
+  const article = articleIndex >= 0 ? articles[articleIndex] : null;
 
   if (!article) {
     return (
@@ -27,8 +28,8 @@ const ArticlePage = () => {
   }
 
   const badge = resultTypeBadge[article.resultType];
-  const prevArticle = articles.find((a) => a.id === article.id - 1);
-  const nextArticle = articles.find((a) => a.id === article.id + 1);
+  const prevArticle = articleIndex > 0 ? articles[articleIndex - 1] : null;
+  const nextArticle = articleIndex < articles.length - 1 ? articles[articleIndex + 1] : null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -56,8 +57,8 @@ const ArticlePage = () => {
         >
           {/* Header */}
           <header>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-label">Artigo {article.id}</span>
+            <div className="flex items-center gap-3 mb-4 flex-wrap">
+              <span className="text-label">n.º {article.issue} · {article.year}</span>
               <span className={`text-[10px] uppercase tracking-[0.1em] font-bold px-2 py-0.5 rounded-md ${badge.className}`}>
                 {badge.label}
               </span>
@@ -83,7 +84,6 @@ const ArticlePage = () => {
             <MetricBox label="Área de Impacto" value={article.impactArea} />
           </div>
 
-          {/* Divider */}
           <div className="border-t border-border" />
 
           {/* Key Findings */}
@@ -135,30 +135,37 @@ const ArticlePage = () => {
             </div>
           </section>
 
+          {/* Source */}
+          <div className="text-xs text-muted-foreground border-t border-border pt-4">
+            <span className="text-label block mb-1">Fonte</span>
+            Ubuntu: Revista de Ciências Sociais e Humanas, n.º {article.issue}, {article.year}, pp. {article.pages}. 
+            Conselho Científico da Academia de Líderes Ubuntu. ISSN: 2975-9072.
+          </div>
+
           {/* Navigation */}
-          <nav className="border-t border-border pt-6 flex items-center justify-between">
+          <nav className="border-t border-border pt-6 flex items-center justify-between gap-4">
             {prevArticle ? (
               <Link
                 to={`/artigo/${prevArticle.id}`}
-                className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors min-w-0"
               >
-                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-                <div>
+                <ArrowLeft className="w-4 h-4 shrink-0 group-hover:-translate-x-0.5 transition-transform" />
+                <div className="min-w-0">
                   <span className="text-label block mb-0.5">Anterior</span>
-                  <span className="font-display text-foreground">{prevArticle.title}</span>
+                  <span className="font-display text-foreground line-clamp-1">{prevArticle.title}</span>
                 </div>
               </Link>
             ) : <div />}
             {nextArticle ? (
               <Link
                 to={`/artigo/${nextArticle.id}`}
-                className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors text-right"
+                className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors text-right min-w-0"
               >
-                <div>
+                <div className="min-w-0">
                   <span className="text-label block mb-0.5">Seguinte</span>
-                  <span className="font-display text-foreground">{nextArticle.title}</span>
+                  <span className="font-display text-foreground line-clamp-1">{nextArticle.title}</span>
                 </div>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             ) : <div />}
           </nav>

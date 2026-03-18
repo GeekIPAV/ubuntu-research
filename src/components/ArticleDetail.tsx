@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import type { Article } from "@/data/articles";
 
 interface ArticleDetailProps {
@@ -39,12 +40,13 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
       >
         {/* Header */}
         <div>
-          <div className="flex items-center gap-3 mb-3">
-            <span className="text-label">Artigo {article.id}</span>
+          <div className="flex items-center gap-3 mb-3 flex-wrap">
+            <span className="text-label">n.º {article.issue} · {article.year}</span>
             <span className={`text-[10px] uppercase tracking-[0.1em] font-bold px-2 py-0.5 rounded-md ${badge.className}`}>
               {badge.label}
             </span>
             <span className="metric-tag">{article.language === "en" ? "English" : "Português"}</span>
+            <span className="metric-tag">pp. {article.pages}</span>
           </div>
           <h2 className="font-display text-3xl font-medium text-foreground leading-tight tracking-tight">
             {article.title}
@@ -55,6 +57,12 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
           <p className="text-sm text-muted-foreground mt-3">
             {article.authors.join(", ")}
           </p>
+          <Link
+            to={`/artigo/${article.id}`}
+            className="inline-block mt-3 text-xs text-primary hover:underline font-medium"
+          >
+            Ver página completa do artigo →
+          </Link>
         </div>
 
         {/* Metrics row */}
@@ -109,6 +117,13 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
               <span key={tag} className="metric-tag">{tag}</span>
             ))}
           </div>
+        </div>
+
+        {/* Source */}
+        <div className="text-xs text-muted-foreground border-t border-border pt-4">
+          <span className="text-label block mb-1">Fonte</span>
+          Ubuntu: Revista de Ciências Sociais e Humanas, n.º {article.issue}, {article.year}, pp. {article.pages}. 
+          Conselho Científico da Academia de Líderes Ubuntu. ISSN: 2975-9072.
         </div>
       </motion.div>
     </AnimatePresence>
