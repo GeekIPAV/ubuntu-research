@@ -35,6 +35,7 @@ const translations: Record<string, Record<Lang, string>> = {
   "detail.conclusion": { pt: "Conclusão Sintetizada", en: "Synthesized Conclusion" },
   "detail.keywords": { pt: "Palavras-Chave", en: "Keywords" },
   "detail.source": { pt: "Fonte", en: "Source" },
+  "detail.references": { pt: "Referências Bibliográficas", en: "Bibliographic References" },
   "detail.viewFull": { pt: "Ver página completa do artigo →", en: "View full article page →" },
   "detail.viewDetails": { pt: "Ver detalhes →", en: "View details →" },
   "nav.back": { pt: "Voltar ao dashboard", en: "Back to dashboard" },

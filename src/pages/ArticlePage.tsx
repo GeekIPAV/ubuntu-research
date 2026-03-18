@@ -122,6 +122,20 @@ const ArticlePage = () => {
             </div>
           </section>
 
+          {/* References */}
+          {article.references.length > 0 && (
+            <section>
+              <h2 className="text-label mb-4">{t("detail.references")}</h2>
+              <ul className="space-y-2">
+                {article.references.map((ref, i) => (
+                  <li key={i} className="text-sm text-muted-foreground leading-relaxed pl-4 border-l-2 border-border">
+                    {ref}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <div className="text-xs text-muted-foreground border-t border-border pt-4">
             <span className="text-label block mb-1">{t("detail.source")}</span>
             Ubuntu: Revista de Ciências Sociais e Humanas, n.º {article.issue}, {article.year}, pp. {article.pages}. 

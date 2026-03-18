@@ -122,6 +122,20 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
           </div>
         </div>
 
+        {/* References */}
+        {article.references.length > 0 && (
+          <div>
+            <h3 className="text-label mb-3">{t("detail.references")}</h3>
+            <ul className="space-y-2">
+              {article.references.map((ref, i) => (
+                <li key={i} className="text-xs text-muted-foreground leading-relaxed pl-4 border-l-2 border-border">
+                  {ref}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* Source */}
         <div className="text-xs text-muted-foreground border-t border-border pt-4">
           <span className="text-label block mb-1">{t("detail.source")}</span>
