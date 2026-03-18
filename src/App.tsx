@@ -22,6 +22,7 @@ import AcademiaNetwork from "./pages/academia/AcademiaNetwork";
 import AcademiaImpact from "./pages/academia/AcademiaImpact";
 import AcademiaTeam from "./pages/academia/AcademiaTeam";
 import AcademiaScientificCouncil from "./pages/academia/AcademiaScientificCouncil";
+import AvaliacaoDashboard from "./pages/AvaliacaoDashboard";
 import ResetPassword from "./pages/ResetPassword";
 
 const queryClient = new QueryClient();
@@ -47,6 +48,7 @@ const App = () => (
               <Route path="/academia/impacto" element={<AcademiaImpact />} />
               <Route path="/academia/equipa" element={<AcademiaTeam />} />
               <Route path="/academia/conselho-cientifico" element={<AcademiaScientificCouncil />} />
+              <Route path="/avaliacao" element={<AvaliacaoDashboard />} />
             </Route>
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminHome />} />

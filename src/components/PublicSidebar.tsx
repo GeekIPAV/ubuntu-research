@@ -11,6 +11,7 @@ import {
   Users,
   FlaskConical,
   Settings,
+  ClipboardCheck,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -30,6 +31,7 @@ import {
 
 const mainItems = [
   { title: "Revista", url: "/", icon: BookOpen },
+  { title: "Avaliação", url: "/avaliacao", icon: ClipboardCheck },
 ];
 
 const academiaItems = [
