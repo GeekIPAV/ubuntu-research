@@ -2,9 +2,9 @@ import {
   BookOpen,
   GraduationCap,
   Target,
-  Users,
   Compass,
   Heart,
+  Award,
   Settings,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
