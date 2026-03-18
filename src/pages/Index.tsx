@@ -3,22 +3,23 @@ import { articles } from "@/data/articles";
 import { DashboardHeader } from "@/components/DashboardHeader";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleDetail } from "@/components/ArticleDetail";
-import { FilterBar, type Filters } from "@/components/FilterBar";
+import { FilterBar, type Filters, emptyFilters } from "@/components/FilterBar";
+import { useI18n } from "@/hooks/use-i18n";
 
 const Index = () => {
+  const { t } = useI18n();
   const [selectedId, setSelectedId] = useState<number | null>(articles[0]?.id ?? null);
-  const [filters, setFilters] = useState<Filters>({
-    search: "",
-    issue: null,
-    resultType: null,
-    language: null,
-  });
+  const [filters, setFilters] = useState<Filters>({ ...emptyFilters });
 
   const filteredArticles = useMemo(() => {
     return articles.filter((a) => {
       if (filters.issue && a.issue !== filters.issue) return false;
       if (filters.resultType && a.resultType !== filters.resultType) return false;
       if (filters.language && a.language !== filters.language) return false;
+      if (filters.methodology && a.methodology !== filters.methodology) return false;
+      if (filters.sampleType && a.sampleType !== filters.sampleType) return false;
+      if (filters.author && !a.authors.includes(filters.author)) return false;
+      if (filters.impactArea && a.impactArea !== filters.impactArea) return false;
       if (filters.search) {
         const q = filters.search.toLowerCase();
         const haystack = [
@@ -27,6 +28,8 @@ const Index = () => {
           ...a.authors,
           ...a.tags,
           a.impactArea,
+          a.methodology,
+          a.sampleType,
         ]
           .join(" ")
           .toLowerCase();
@@ -48,12 +51,11 @@ const Index = () => {
         <FilterBar filters={filters} onChange={setFilters} />
 
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Article list - sidebar */}
-          <div className="lg:w-[380px] shrink-0 space-y-3 lg:max-h-[calc(100vh-320px)] lg:overflow-y-auto lg:pr-2">
+          <div className="lg:w-[380px] shrink-0 space-y-3 lg:max-h-[calc(100vh-380px)] lg:overflow-y-auto lg:pr-2">
             {filteredArticles.length === 0 ? (
               <div className="text-center py-12">
                 <p className="text-sm text-muted-foreground">
-                  Nenhum artigo encontrado com os filtros selecionados.
+                  {t("filter.noResults")}
                 </p>
               </div>
             ) : (
@@ -69,7 +71,6 @@ const Index = () => {
             )}
           </div>
 
-          {/* Detail pane */}
           <div className="flex-1 spine-line lg:pl-8 min-w-0">
             <ArticleDetail article={selectedArticle} />
           </div>
