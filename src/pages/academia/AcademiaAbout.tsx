@@ -1,6 +1,20 @@
 import { motion } from "framer-motion";
-import { GraduationCap, ArrowRight } from "lucide-react";
+import { GraduationCap, ArrowRight, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
+
+const impactStats = [
+  { label: "Indivíduos alcançados", value: "+130 000" },
+  { label: "Formadores qualificados", value: "+6 000" },
+  { label: "Países alcançados", value: "190" },
+  { label: "Países com parceiros locais", value: "35" },
+];
+
+const regions = [
+  { name: "Europa", count: 11, countries: "Portugal, Espanha, Alemanha, Bélgica, Polónia, Áustria, Finlândia, Chéquia, Reino Unido, Itália e Grécia" },
+  { name: "África", count: 13, countries: "Guiné-Bissau, Cabo Verde, Senegal, São Tomé e Príncipe, Zimbabué, Marrocos e outros" },
+  { name: "América", count: 8, countries: "Brasil, Colômbia, Peru, Venezuela, Argentina, Equador, México e Estados Unidos" },
+  { name: "Ásia e Médio Oriente", count: 4, countries: "Jordânia, Timor-Leste, Filipinas e Camboja" },
+];
 
 export default function AcademiaAbout() {
   return (
@@ -23,10 +37,11 @@ export default function AcademiaAbout() {
 
         <div className="space-y-6 text-foreground/90">
           <p className="text-lg leading-relaxed">
-            A <strong>Academia de Líderes Ubuntu</strong> é um projeto de educação não-formal,
+            A <strong>Academia de Líderes Ubuntu (ALU)</strong> é um projeto de educação não-formal,
             desenvolvido pelo <strong>Instituto Padre António Vieira (IPAV)</strong>, que visa o
             <strong> desenvolvimento de competências socioemocionais</strong>, com uma forte base
-            experiencial e relacional.
+            experiencial e relacional. Inspira-se na filosofia Ubuntu — <em>"Eu só posso ser pessoa
+            através de outras pessoas."</em>
           </p>
 
           <p>
@@ -35,6 +50,42 @@ export default function AcademiaAbout() {
             sentido e propósito das crianças, jovens e dos seus educadores e, por meio disso, para
             a capacitação de novas lideranças ao serviço da comunidade.
           </p>
+
+          {/* Impacto Global */}
+          <div className="not-prose my-10">
+            <h2 className="font-display text-xl font-semibold text-foreground mb-5 flex items-center gap-2">
+              <Globe className="h-5 w-5 text-primary" />
+              Impacto Global
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+              {impactStats.map((stat) => (
+                <div key={stat.label} className="rounded-xl border border-border bg-card p-4 text-center">
+                  <div className="font-display text-2xl font-bold text-primary">{stat.value}</div>
+                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Alcance por Região */}
+          <div className="not-prose my-8">
+            <h3 className="font-display text-lg font-semibold text-foreground mb-4">
+              Alcance por Região
+            </h3>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {regions.map((region) => (
+                <div key={region.name} className="rounded-xl border border-border bg-card p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="font-display text-sm font-semibold text-foreground">{region.name}</h4>
+                    <span className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+                      {region.count} países
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{region.countries}</p>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Públicos-alvo */}
           <div className="not-prose my-8">
@@ -77,7 +128,7 @@ export default function AcademiaAbout() {
                 {
                   num: "3",
                   title: "Clubes Ubuntu",
-                  desc: "Criado após a Semana Ubuntu para manter a dinâmica da experiência vivida. O Clube tem apoio técnico da equipa IPAV e acesso a um manual com atividades propostas, mantendo o espírito Ubuntu na escola e na comunidade.",
+                  desc: "Criado após a Semana Ubuntu para manter a dinâmica da experiência vivida. O Clube tem apoio técnico da equipa IPAV e acesso a um manual com atividades propostas.",
                 },
               ].map((item) => (
                 <div key={item.num} className="flex gap-5 rounded-xl border border-border bg-card p-5">
@@ -114,6 +165,22 @@ export default function AcademiaAbout() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Ubuntu Global Network */}
+          <div className="not-prose my-8 rounded-xl border border-primary/20 bg-primary/5 p-6">
+            <h2 className="font-display text-xl font-semibold text-foreground mb-2">Ubuntu Global Network</h2>
+            <p className="text-sm text-foreground/80 leading-relaxed mb-3">
+              <em>"One human family. Branches of the same tree."</em>
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              A Ubuntu Global Network é a rede internacional que liga todos os parceiros de implementação
+              da metodologia Ubuntu pelo mundo. A rede promove a partilha de boas práticas, a formação
+              conjunta e o reconhecimento mútuo entre organizações de diferentes continentes.
+            </p>
+            <p className="text-xs text-muted-foreground mt-3">
+              Contacto: info@ubuntuleadersacademy.org · www.ubuntuleadersacademy.org
+            </p>
           </div>
         </div>
 
