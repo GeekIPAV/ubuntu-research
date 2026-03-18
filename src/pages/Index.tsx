@@ -41,18 +41,9 @@ const Index = () => {
     filteredArticles.find((a) => a.id === selectedId) ?? filteredArticles[0] ?? null;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-between">
-          <DashboardHeader />
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md border border-border hover:bg-muted/50"
-          >
-            <Settings className="w-3.5 h-3.5" />
-            Admin
-          </Link>
-        </div>
+        <DashboardHeader />
         <FilterBar filters={filters} onChange={setFilters} />
 
         {isLoading ? (
