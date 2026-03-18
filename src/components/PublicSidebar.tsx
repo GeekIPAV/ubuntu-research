@@ -6,6 +6,8 @@ import {
   Heart,
   Award,
   Library,
+  Globe,
+  BarChart3,
   Settings,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
