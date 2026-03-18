@@ -1,0 +1,127 @@
+import { motion, AnimatePresence } from "framer-motion";
+import type { Article } from "@/data/articles";
+
+interface ArticleDetailProps {
+  article: Article | null;
+}
+
+const resultTypeBadge: Record<string, { label: string; className: string }> = {
+  positive: { label: "Resultado Positivo", className: "bg-accent/20 text-accent-foreground" },
+  exploratory: { label: "Exploratório", className: "bg-primary/10 text-primary" },
+  reflective: { label: "Reflexivo", className: "bg-muted text-muted-foreground" },
+};
+
+export function ArticleDetail({ article }: ArticleDetailProps) {
+  if (!article) {
+    return (
+      <div className="flex items-center justify-center h-full min-h-[400px]">
+        <div className="text-center">
+          <p className="text-label mb-2">Nenhum artigo selecionado</p>
+          <p className="text-sm text-muted-foreground max-w-[30ch] mx-auto leading-relaxed">
+            Selecione um artigo na lista para ver os resultados e conclusões.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  const badge = resultTypeBadge[article.resultType];
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={article.id}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="space-y-8"
+      >
+        {/* Header */}
+        <div>
+          <div className="flex items-center gap-3 mb-3">
+            <span className="text-label">Artigo {article.id}</span>
+            <span className={`text-[10px] uppercase tracking-[0.1em] font-bold px-2 py-0.5 rounded-md ${badge.className}`}>
+              {badge.label}
+            </span>
+            <span className="metric-tag">{article.language === "en" ? "English" : "Português"}</span>
+          </div>
+          <h2 className="font-display text-3xl font-medium text-foreground leading-tight tracking-tight">
+            {article.title}
+          </h2>
+          <p className="text-base text-muted-foreground mt-2 leading-relaxed max-w-[65ch]">
+            {article.subtitle}
+          </p>
+          <p className="text-sm text-muted-foreground mt-3">
+            {article.authors.join(", ")}
+          </p>
+        </div>
+
+        {/* Metrics row */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <MetricBox label="Metodologia" value={article.methodology} />
+          <MetricBox label="Amostra" value={article.sampleType} />
+          <MetricBox label="Páginas" value={article.pages} mono />
+          <MetricBox label="Área de Impacto" value={article.impactArea} />
+        </div>
+
+        {/* Core Findings */}
+        <div>
+          <h3 className="text-label mb-4">Resultados Principais</h3>
+          <div className="space-y-3">
+            {article.keyFindings.map((finding, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.15 + i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="flex gap-3 items-start"
+              >
+                <span className="font-mono-data text-xs text-label mt-1 shrink-0 w-5 text-right">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="spine-line pl-4">
+                  <p className="text-sm text-foreground leading-relaxed">{finding}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Conclusion */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="surface-elevated border border-border rounded-[12px] p-6"
+        >
+          <h3 className="text-label mb-3">Conclusão Sintetizada</h3>
+          <p className="font-display text-base text-foreground leading-relaxed italic">
+            "{article.conclusion}"
+          </p>
+        </motion.div>
+
+        {/* Tags */}
+        <div>
+          <h3 className="text-label mb-3">Palavras-Chave</h3>
+          <div className="flex flex-wrap gap-2">
+            {article.tags.map((tag) => (
+              <span key={tag} className="metric-tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+function MetricBox({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <div className="bg-surface-sunken rounded-[8px] p-3">
+      <span className="text-label">{label}</span>
+      <p className={`text-sm font-medium text-foreground mt-1 ${mono ? "font-mono-data" : ""}`}>
+        {value}
+      </p>
+    </div>
+  );
+}
