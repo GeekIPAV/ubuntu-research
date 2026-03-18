@@ -31,6 +31,7 @@ import {
 
 const mainItems = [
   { title: "Revista", url: "/", icon: BookOpen },
+  { title: "Avaliação", url: "/avaliacao", icon: ClipboardCheck },
 ];
 
 const academiaItems = [
