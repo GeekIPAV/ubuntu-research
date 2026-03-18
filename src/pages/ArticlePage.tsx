@@ -2,25 +2,27 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { articles } from "@/data/articles";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
-
-const resultTypeBadge: Record<string, { label: string; className: string }> = {
-  positive: { label: "Resultado Positivo", className: "bg-accent/20 text-accent-foreground" },
-  exploratory: { label: "Exploratório", className: "bg-primary/10 text-primary" },
-  reflective: { label: "Reflexivo", className: "bg-muted text-muted-foreground" },
-};
+import { useI18n } from "@/hooks/use-i18n";
 
 const ArticlePage = () => {
+  const { t } = useI18n();
   const { id } = useParams();
   const articleIndex = articles.findIndex((a) => a.id === Number(id));
   const article = articleIndex >= 0 ? articles[articleIndex] : null;
+
+  const resultTypeBadge: Record<string, { label: string; className: string }> = {
+    positive: { label: t("result.positive"), className: "bg-accent/20 text-accent-foreground" },
+    exploratory: { label: t("result.exploratory"), className: "bg-primary/10 text-primary" },
+    reflective: { label: t("result.reflective"), className: "bg-muted text-muted-foreground" },
+  };
 
   if (!article) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <p className="font-display text-2xl text-foreground mb-4">Artigo não encontrado</p>
+          <p className="font-display text-2xl text-foreground mb-4">{t("nav.notFound")}</p>
           <Link to="/" className="text-primary hover:underline text-sm">
-            ← Voltar ao dashboard
+            ← {t("nav.back")}
           </Link>
         </div>
       </div>
@@ -34,18 +36,13 @@ const ArticlePage = () => {
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        {/* Back link */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-        >
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
-            Voltar ao dashboard
+            {t("nav.back")}
           </Link>
         </motion.div>
 
@@ -55,7 +52,6 @@ const ArticlePage = () => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-10"
         >
-          {/* Header */}
           <header>
             <div className="flex items-center gap-3 mb-4 flex-wrap">
               <span className="text-label">n.º {article.issue} · {article.year}</span>
@@ -64,33 +60,26 @@ const ArticlePage = () => {
               </span>
               <span className="metric-tag">{article.language === "en" ? "English" : "Português"}</span>
             </div>
-
             <h1 className="font-display text-3xl sm:text-4xl font-medium text-foreground leading-tight tracking-tight">
               {article.title}
             </h1>
-            <p className="text-lg text-muted-foreground mt-3 leading-relaxed">
-              {article.subtitle}
-            </p>
-            <p className="text-sm text-muted-foreground mt-4">
-              {article.authors.join(", ")}
-            </p>
+            <p className="text-lg text-muted-foreground mt-3 leading-relaxed">{article.subtitle}</p>
+            <p className="text-sm text-muted-foreground mt-4">{article.authors.join(", ")}</p>
           </header>
 
-          {/* Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <MetricBox label="Metodologia" value={article.methodology} />
-            <MetricBox label="Amostra" value={article.sampleType} />
-            <MetricBox label="Páginas" value={article.pages} mono />
-            <MetricBox label="Área de Impacto" value={article.impactArea} />
+            <MetricBox label={t("detail.methodology")} value={article.methodology} />
+            <MetricBox label={t("detail.sample")} value={article.sampleType} />
+            <MetricBox label={t("detail.pages")} value={article.pages} mono />
+            <MetricBox label={t("detail.impactArea")} value={article.impactArea} />
           </div>
 
           <div className="border-t border-border" />
 
-          {/* Key Findings */}
           <section>
             <div className="flex items-center gap-2 mb-6">
               <BookOpen className="w-4 h-4 text-primary" />
-              <h2 className="text-label">Resultados Principais</h2>
+              <h2 className="text-label">{t("detail.keyFindings")}</h2>
             </div>
             <div className="space-y-4">
               {article.keyFindings.map((finding, i) => (
@@ -112,22 +101,20 @@ const ArticlePage = () => {
             </div>
           </section>
 
-          {/* Conclusion */}
           <motion.section
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
             className="surface-elevated border border-border rounded-[12px] p-6 sm:p-8"
           >
-            <h2 className="text-label mb-4">Conclusão Sintetizada</h2>
+            <h2 className="text-label mb-4">{t("detail.conclusion")}</h2>
             <p className="font-display text-lg text-foreground leading-relaxed italic">
               "{article.conclusion}"
             </p>
           </motion.section>
 
-          {/* Tags */}
           <section>
-            <h2 className="text-label mb-3">Palavras-Chave</h2>
+            <h2 className="text-label mb-3">{t("detail.keywords")}</h2>
             <div className="flex flex-wrap gap-2">
               {article.tags.map((tag) => (
                 <span key={tag} className="metric-tag">{tag}</span>
@@ -135,14 +122,12 @@ const ArticlePage = () => {
             </div>
           </section>
 
-          {/* Source */}
           <div className="text-xs text-muted-foreground border-t border-border pt-4">
-            <span className="text-label block mb-1">Fonte</span>
+            <span className="text-label block mb-1">{t("detail.source")}</span>
             Ubuntu: Revista de Ciências Sociais e Humanas, n.º {article.issue}, {article.year}, pp. {article.pages}. 
             Conselho Científico da Academia de Líderes Ubuntu. ISSN: 2975-9072.
           </div>
 
-          {/* Navigation */}
           <nav className="border-t border-border pt-6 flex items-center justify-between gap-4">
             {prevArticle ? (
               <Link
@@ -151,7 +136,7 @@ const ArticlePage = () => {
               >
                 <ArrowLeft className="w-4 h-4 shrink-0 group-hover:-translate-x-0.5 transition-transform" />
                 <div className="min-w-0">
-                  <span className="text-label block mb-0.5">Anterior</span>
+                  <span className="text-label block mb-0.5">{t("nav.previous")}</span>
                   <span className="font-display text-foreground line-clamp-1">{prevArticle.title}</span>
                 </div>
               </Link>
@@ -162,7 +147,7 @@ const ArticlePage = () => {
                 className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors text-right min-w-0"
               >
                 <div className="min-w-0">
-                  <span className="text-label block mb-0.5">Seguinte</span>
+                  <span className="text-label block mb-0.5">{t("nav.next")}</span>
                   <span className="font-display text-foreground line-clamp-1">{nextArticle.title}</span>
                 </div>
                 <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />

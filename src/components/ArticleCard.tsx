@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { Article } from "@/data/articles";
+import { useI18n } from "@/hooks/use-i18n";
 
 interface ArticleCardProps {
   article: Article;
@@ -9,19 +10,15 @@ interface ArticleCardProps {
   onClick: () => void;
 }
 
-const resultTypeLabel: Record<Article["resultType"], string> = {
-  positive: "Resultado Positivo",
-  exploratory: "Exploratório",
-  reflective: "Reflexivo",
-};
-
-const resultTypeColor: Record<Article["resultType"], string> = {
-  positive: "text-metric-positive",
-  exploratory: "text-primary",
-  reflective: "text-muted-foreground",
-};
-
 export function ArticleCard({ article, index, isSelected, onClick }: ArticleCardProps) {
+  const { t } = useI18n();
+
+  const resultTypeColor: Record<Article["resultType"], string> = {
+    positive: "text-metric-positive",
+    exploratory: "text-primary",
+    reflective: "text-muted-foreground",
+  };
+
   return (
     <motion.button
       initial={{ opacity: 0, y: 10 }}
@@ -38,7 +35,7 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
           <span className="text-[9px] text-muted-foreground font-mono-data">{article.year}</span>
         </div>
         <span className={`text-label ${resultTypeColor[article.resultType]}`}>
-          {resultTypeLabel[article.resultType]}
+          {t(`result.${article.resultType}`)}
         </span>
       </div>
 
@@ -61,13 +58,13 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
       <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
         <div className="flex gap-4">
           <div className="flex flex-col">
-            <span className="text-label">Metodologia</span>
+            <span className="text-label">{t("detail.methodology")}</span>
             <span className="font-mono-data text-xs font-medium text-foreground mt-0.5 line-clamp-1">
               {article.methodology}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-label">Páginas</span>
+            <span className="text-label">{t("detail.pages")}</span>
             <span className="font-mono-data text-xs font-medium text-foreground mt-0.5">
               {article.pages}
             </span>
@@ -78,7 +75,7 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
           className="text-xs text-primary hover:underline font-medium"
           onClick={(e) => e.stopPropagation()}
         >
-          Ver detalhes →
+          {t("detail.viewDetails")}
         </Link>
       </div>
     </motion.button>
