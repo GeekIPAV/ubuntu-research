@@ -2,13 +2,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import type { Article } from "@/data/articles";
 import { useI18n } from "@/hooks/use-i18n";
+import { tx } from "@/lib/i18n-helpers";
 
 interface ArticleDetailProps {
   article: Article | null;
 }
 
 export function ArticleDetail({ article }: ArticleDetailProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const resultTypeBadge: Record<string, { label: string; className: string }> = {
     positive: { label: t("result.positive"), className: "bg-accent/20 text-accent-foreground" },
@@ -52,10 +53,10 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
             <span className="metric-tag">pp. {article.pages}</span>
           </div>
           <h2 className="font-display text-3xl font-medium text-foreground leading-tight tracking-tight">
-            {article.title}
+            {tx(article.title, lang)}
           </h2>
           <p className="text-base text-muted-foreground mt-2 leading-relaxed max-w-[65ch]">
-            {article.subtitle}
+            {tx(article.subtitle, lang)}
           </p>
           <p className="text-sm text-foreground mt-3 font-medium">
             {article.authors.join(", ")}
@@ -76,7 +77,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
         {/* Abstract */}
         <div className="bg-surface-sunken rounded-[8px] p-4">
           <h3 className="text-label mb-2">{t("detail.abstract")}</h3>
-          <p className="text-sm text-foreground leading-relaxed">{article.abstract}</p>
+          <p className="text-sm text-foreground leading-relaxed">{tx(article.abstract, lang)}</p>
         </div>
 
         {/* Objectives */}
@@ -87,7 +88,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
               {article.objectives.map((obj, i) => (
                 <li key={i} className="flex gap-2 items-start text-sm text-foreground leading-relaxed">
                   <span className="text-primary mt-1 shrink-0">•</span>
-                  {obj}
+                  {tx(obj, lang)}
                 </li>
               ))}
             </ul>
@@ -96,22 +97,22 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
 
         {/* Metrics row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <MetricBox label={t("detail.methodology")} value={article.methodology} />
-          <MetricBox label={t("detail.sample")} value={article.sampleType} />
+          <MetricBox label={t("detail.methodology")} value={tx(article.methodology, lang)} />
+          <MetricBox label={t("detail.sample")} value={tx(article.sampleType, lang)} />
           <MetricBox label={t("detail.pages")} value={article.pages} mono />
-          <MetricBox label={t("detail.impactArea")} value={article.impactArea} />
+          <MetricBox label={t("detail.impactArea")} value={tx(article.impactArea, lang)} />
         </div>
 
         {/* Methodology Detail */}
         <div>
           <h3 className="text-label mb-2">{t("detail.methodologyDetail")}</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">{article.methodologyDetail}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed">{tx(article.methodologyDetail, lang)}</p>
         </div>
 
         {/* Sample Detail */}
         <div>
           <h3 className="text-label mb-2">{t("detail.sampleDetail")}</h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">{article.sampleDetail}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed">{tx(article.sampleDetail, lang)}</p>
         </div>
 
         {/* Instruments */}
@@ -120,7 +121,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
             <h3 className="text-label mb-2">{t("detail.instruments")}</h3>
             <div className="flex flex-wrap gap-2">
               {article.instruments.map((inst, i) => (
-                <span key={i} className="metric-tag text-xs">{inst}</span>
+                <span key={i} className="metric-tag text-xs">{tx(inst, lang)}</span>
               ))}
             </div>
           </div>
@@ -142,7 +143,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="spine-line pl-4">
-                  <p className="text-sm text-foreground leading-relaxed">{finding}</p>
+                  <p className="text-sm text-foreground leading-relaxed">{tx(finding, lang)}</p>
                 </div>
               </motion.div>
             ))}
@@ -152,7 +153,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
         {/* Detailed Results */}
         <div>
           <h3 className="text-label mb-2">{t("detail.mainResults")}</h3>
-          <p className="text-sm text-foreground leading-relaxed">{article.mainResults}</p>
+          <p className="text-sm text-foreground leading-relaxed">{tx(article.mainResults, lang)}</p>
         </div>
 
         {/* Conclusion */}
@@ -164,7 +165,7 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
         >
           <h3 className="text-label mb-3">{t("detail.conclusion")}</h3>
           <p className="font-display text-base text-foreground leading-relaxed italic">
-            "{article.conclusion}"
+            "{tx(article.conclusion, lang)}"
           </p>
         </motion.div>
 
@@ -172,11 +173,11 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-surface-sunken rounded-[8px] p-4">
             <h3 className="text-label mb-2">{t("detail.limitations")}</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">{article.limitations}</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">{tx(article.limitations, lang)}</p>
           </div>
           <div className="bg-surface-sunken rounded-[8px] p-4">
             <h3 className="text-label mb-2">{t("detail.recommendations")}</h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">{article.recommendations}</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">{tx(article.recommendations, lang)}</p>
           </div>
         </div>
 
@@ -184,8 +185,8 @@ export function ArticleDetail({ article }: ArticleDetailProps) {
         <div>
           <h3 className="text-label mb-3">{t("detail.keywords")}</h3>
           <div className="flex flex-wrap gap-2">
-            {article.tags.map((tag) => (
-              <span key={tag} className="metric-tag">{tag}</span>
+            {article.tags.map((tag, i) => (
+              <span key={i} className="metric-tag">{tx(tag, lang)}</span>
             ))}
           </div>
         </div>

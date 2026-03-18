@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Search, X, ChevronDown } from "lucide-react";
 import { articles, issuesMeta } from "@/data/articles";
 import { useI18n } from "@/hooks/use-i18n";
+import { tx } from "@/lib/i18n-helpers";
 
 export interface Filters {
   search: string;
@@ -29,12 +30,6 @@ interface FilterBarProps {
   filters: Filters;
   onChange: (filters: Filters) => void;
 }
-
-// Extract unique sorted values
-const uniqueMethodologies = [...new Set(articles.map((a) => a.methodology))].sort();
-const uniqueAuthors = [...new Set(articles.flatMap((a) => a.authors))].sort();
-const uniqueImpactAreas = [...new Set(articles.map((a) => a.impactArea))].sort();
-const uniqueSampleTypes = [...new Set(articles.map((a) => a.sampleType))].sort();
 
 function DropdownFilter({
   label,
@@ -97,10 +92,16 @@ function DropdownFilter({
 }
 
 export function FilterBar({ filters, onChange }: FilterBarProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const hasFilters = Object.entries(filters).some(([k, v]) =>
     k === "search" ? !!v : v !== null
   );
+
+  // Extract unique sorted values using current language
+  const uniqueMethodologies = [...new Set(articles.map((a) => tx(a.methodology, lang)))].sort();
+  const uniqueAuthors = [...new Set(articles.flatMap((a) => a.authors))].sort();
+  const uniqueImpactAreas = [...new Set(articles.map((a) => tx(a.impactArea, lang)))].sort();
+  const uniqueSampleTypes = [...new Set(articles.map((a) => tx(a.sampleType, lang)))].sort();
 
   const resultTypes = [
     { value: "positive", label: t("result.positive") },
@@ -169,22 +170,22 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
 
         <div className="w-px h-4 bg-spine mx-1" />
 
-        {languages.map((lang) => (
+        {languages.map((l) => (
           <button
-            key={lang.value}
+            key={l.value}
             onClick={() =>
               onChange({
                 ...filters,
-                language: filters.language === lang.value ? null : lang.value,
+                language: filters.language === l.value ? null : l.value,
               })
             }
             className={`text-xs px-3 py-1.5 rounded-md font-medium transition-colors ${
-              filters.language === lang.value
+              filters.language === l.value
                 ? "bg-primary text-primary-foreground"
                 : "metric-tag hover:bg-primary/10"
             }`}
           >
-            {lang.label}
+            {l.label}
           </button>
         ))}
       </div>
