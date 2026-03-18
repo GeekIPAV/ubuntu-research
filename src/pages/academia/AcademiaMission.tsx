@@ -34,19 +34,10 @@ export default function AcademiaMission() {
           <section>
             <h2 className="font-display text-xl font-semibold text-foreground mb-3">Missão</h2>
             <p className="text-foreground/90 leading-relaxed">
-              Acompanhar, facilitar, enriquecer e consolidar o desenvolvimento de cada participante
-              enquanto líder ao serviço da comunidade, promovendo competências humanas e técnicas
-              relevantes para o seu percurso de vida. Capacitar jovens com elevado potencial de
-              liderança, provenientes de meios desafiantes ou que neles queiram trabalhar.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-xl font-semibold text-foreground mb-3">Visão</h2>
-            <p className="text-foreground/90 leading-relaxed">
-              Ser uma referência global na formação de líderes com consciência social, contribuindo
-              para comunidades mais justas, solidárias e sustentáveis. Fortalecer a esperança e a
-              motivação para intervir na sociedade e transformar a realidade.
+              Contribuir para a descoberta do sentido e propósito das crianças, jovens e dos seus
+              educadores e, por meio disso, para a capacitação de novas lideranças ao serviço da
+              comunidade. Desenvolver competências socioemocionais com uma forte base experiencial
+              e relacional, tendo a escola e o seu universo educativo como espaço privilegiado de atuação.
             </p>
           </section>
 
@@ -55,30 +46,37 @@ export default function AcademiaMission() {
             <div className="grid gap-4">
               {[
                 {
-                  title: "Competências Socioemocionais",
-                  desc: "Desenvolver autoconhecimento, autoconfiança, resiliência, empatia e sentido de serviço.",
+                  title: "Capacitar Jovens e Educadores",
+                  items: [
+                    "Capacitar jovens enquanto agentes de transformação ao serviço das comunidades, promovendo o desenvolvimento integrado de competências, com enfoque nas capacidades para a liderança servidora.",
+                    "Capacitar educadores que, reconhecendo o potencial de transformação do método Ubuntu, ajudem a disseminá-lo promovendo uma cultura de construção de pontes.",
+                  ],
                 },
                 {
-                  title: "Sucesso Educativo",
-                  desc: "Promover o sucesso educativo através do desenvolvimento das competências e atitudes Ubuntu.",
+                  title: "Promover o Diálogo",
+                  items: [
+                    "Promover o diálogo entre e dentro das comunidades para a promoção da paz e construção da justiça, contribuindo para o desenvolvimento de sociedades mais inclusivas e resilientes.",
+                  ],
                 },
                 {
-                  title: "Cidadania Ativa",
-                  desc: "Promover a educação para a cidadania, baseada numa ética do cuidado e na resolução de conflitos.",
+                  title: "Desenvolver uma Ética do Cuidado",
+                  items: [
+                    "Desenvolver a ética do cuidado, focada na empatia, atenção e responsabilidade, considerando três dimensões: eu, eu-outro, eu-mundo.",
+                  ],
                 },
-                {
-                  title: "Construir Pontes",
-                  desc: "Estimular uma cultura de gestão e resolução de conflitos baseada na capacidade de construir pontes entre pessoas e comunidades.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-xl border border-border bg-card p-5"
-                >
-                  <h3 className="font-display text-sm font-semibold text-foreground mb-1">
-                    {item.title}
+              ].map((group) => (
+                <div key={group.title} className="rounded-xl border border-border bg-card p-5">
+                  <h3 className="font-display text-sm font-semibold text-foreground mb-2">
+                    {group.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground">{item.desc}</p>
+                  <ul className="space-y-2">
+                    {group.items.map((item, i) => (
+                      <li key={i} className="text-sm text-muted-foreground leading-relaxed flex gap-2">
+                        <span className="text-primary mt-1 shrink-0">•</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -87,7 +85,7 @@ export default function AcademiaMission() {
           <section>
             <h2 className="font-display text-xl font-semibold text-foreground mb-3">Promotor — IPAV</h2>
             <p className="text-foreground/90 leading-relaxed">
-              A ALU é promovida pelo <strong>IPAV — Instituto Padre António Vieira</strong>, uma
+              A ALU é desenvolvida pelo <strong>IPAV — Instituto Padre António Vieira</strong>, uma
               instituição dedicada à promoção do desenvolvimento humano integral e ao serviço
               das comunidades mais vulneráveis.
             </p>
