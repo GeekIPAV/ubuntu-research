@@ -17,6 +17,7 @@ import AcademiaMission from "./pages/academia/AcademiaMission";
 import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
 import AcademiaValues from "./pages/academia/AcademiaValues";
 import AcademiaRecognition from "./pages/academia/AcademiaRecognition";
+import AcademiaResources from "./pages/academia/AcademiaResources";
 
 const queryClient = new QueryClient();
 
