@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Search, X, ChevronDown } from "lucide-react";
-import { articles, issuesMeta } from "@/data/articles";
+import { issuesMeta, type Article } from "@/data/articles";
 import { useI18n } from "@/hooks/use-i18n";
 import { tx } from "@/lib/i18n-helpers";
+import { useArticles } from "@/hooks/use-articles";
 
 export interface Filters {
   search: string;
@@ -93,15 +94,16 @@ function DropdownFilter({
 
 export function FilterBar({ filters, onChange }: FilterBarProps) {
   const { t, lang } = useI18n();
+  const { data: articles = [] } = useArticles();
   const hasFilters = Object.entries(filters).some(([k, v]) =>
     k === "search" ? !!v : v !== null
   );
 
   // Extract unique sorted values using current language
-  const uniqueMethodologies = [...new Set(articles.map((a) => tx(a.methodology, lang)))].sort();
-  const uniqueAuthors = [...new Set(articles.flatMap((a) => a.authors))].sort();
-  const uniqueImpactAreas = [...new Set(articles.map((a) => tx(a.impactArea, lang)))].sort();
-  const uniqueSampleTypes = [...new Set(articles.map((a) => tx(a.sampleType, lang)))].sort();
+  const uniqueMethodologies: string[] = [...new Set(articles.map((a: Article) => tx(a.methodology, lang)))].sort();
+  const uniqueAuthors: string[] = [...new Set(articles.flatMap((a: Article) => a.authors))].sort();
+  const uniqueImpactAreas: string[] = [...new Set(articles.map((a: Article) => tx(a.impactArea, lang)))].sort();
+  const uniqueSampleTypes: string[] = [...new Set(articles.map((a: Article) => tx(a.sampleType, lang)))].sort();
 
   const resultTypes = [
     { value: "positive", label: t("result.positive") },
