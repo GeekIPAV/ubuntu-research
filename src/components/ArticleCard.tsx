@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import type { Article } from "@/data/articles";
 
 interface ArticleCardProps {
@@ -51,19 +52,28 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
         ))}
       </div>
 
-      <div className="mt-4 flex gap-4 border-t border-border pt-3">
-        <div className="flex flex-col">
-          <span className="text-label">Metodologia</span>
-          <span className="font-mono-data text-xs font-medium text-foreground mt-0.5">
-            {article.methodology}
-          </span>
+      <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+        <div className="flex gap-4">
+          <div className="flex flex-col">
+            <span className="text-label">Metodologia</span>
+            <span className="font-mono-data text-xs font-medium text-foreground mt-0.5">
+              {article.methodology}
+            </span>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-label">Páginas</span>
+            <span className="font-mono-data text-xs font-medium text-foreground mt-0.5">
+              {article.pages}
+            </span>
+          </div>
         </div>
-        <div className="flex flex-col">
-          <span className="text-label">Páginas</span>
-          <span className="font-mono-data text-xs font-medium text-foreground mt-0.5">
-            {article.pages}
-          </span>
-        </div>
+        <Link
+          to={`/artigo/${article.id}`}
+          className="text-xs text-primary hover:underline font-medium"
+          onClick={(e) => e.stopPropagation()}
+        >
+          Ver detalhes →
+        </Link>
       </div>
     </motion.button>
   );

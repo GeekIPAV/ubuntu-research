@@ -1,0 +1,182 @@
+import { useParams, Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { articles } from "@/data/articles";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+
+const resultTypeBadge: Record<string, { label: string; className: string }> = {
+  positive: { label: "Resultado Positivo", className: "bg-accent/20 text-accent-foreground" },
+  exploratory: { label: "Exploratório", className: "bg-primary/10 text-primary" },
+  reflective: { label: "Reflexivo", className: "bg-muted text-muted-foreground" },
+};
+
+const ArticlePage = () => {
+  const { id } = useParams();
+  const article = articles.find((a) => a.id === Number(id));
+
+  if (!article) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <p className="font-display text-2xl text-foreground mb-4">Artigo não encontrado</p>
+          <Link to="/" className="text-primary hover:underline text-sm">
+            ← Voltar ao dashboard
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const badge = resultTypeBadge[article.resultType];
+  const prevArticle = articles.find((a) => a.id === article.id - 1);
+  const nextArticle = articles.find((a) => a.id === article.id + 1);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        {/* Back link */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Voltar ao dashboard
+          </Link>
+        </motion.div>
+
+        <motion.article
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-10"
+        >
+          {/* Header */}
+          <header>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-label">Artigo {article.id}</span>
+              <span className={`text-[10px] uppercase tracking-[0.1em] font-bold px-2 py-0.5 rounded-md ${badge.className}`}>
+                {badge.label}
+              </span>
+              <span className="metric-tag">{article.language === "en" ? "English" : "Português"}</span>
+            </div>
+
+            <h1 className="font-display text-3xl sm:text-4xl font-medium text-foreground leading-tight tracking-tight">
+              {article.title}
+            </h1>
+            <p className="text-lg text-muted-foreground mt-3 leading-relaxed">
+              {article.subtitle}
+            </p>
+            <p className="text-sm text-muted-foreground mt-4">
+              {article.authors.join(", ")}
+            </p>
+          </header>
+
+          {/* Metrics */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <MetricBox label="Metodologia" value={article.methodology} />
+            <MetricBox label="Amostra" value={article.sampleType} />
+            <MetricBox label="Páginas" value={article.pages} mono />
+            <MetricBox label="Área de Impacto" value={article.impactArea} />
+          </div>
+
+          {/* Divider */}
+          <div className="border-t border-border" />
+
+          {/* Key Findings */}
+          <section>
+            <div className="flex items-center gap-2 mb-6">
+              <BookOpen className="w-4 h-4 text-primary" />
+              <h2 className="text-label">Resultados Principais</h2>
+            </div>
+            <div className="space-y-4">
+              {article.keyFindings.map((finding, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.2 + i * 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex gap-4 items-start"
+                >
+                  <span className="font-mono-data text-xs text-label mt-1 shrink-0 w-6 text-right">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="spine-line pl-5 pb-1">
+                    <p className="text-foreground leading-relaxed">{finding}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          {/* Conclusion */}
+          <motion.section
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            className="surface-elevated border border-border rounded-[12px] p-6 sm:p-8"
+          >
+            <h2 className="text-label mb-4">Conclusão Sintetizada</h2>
+            <p className="font-display text-lg text-foreground leading-relaxed italic">
+              "{article.conclusion}"
+            </p>
+          </motion.section>
+
+          {/* Tags */}
+          <section>
+            <h2 className="text-label mb-3">Palavras-Chave</h2>
+            <div className="flex flex-wrap gap-2">
+              {article.tags.map((tag) => (
+                <span key={tag} className="metric-tag">{tag}</span>
+              ))}
+            </div>
+          </section>
+
+          {/* Navigation */}
+          <nav className="border-t border-border pt-6 flex items-center justify-between">
+            {prevArticle ? (
+              <Link
+                to={`/artigo/${prevArticle.id}`}
+                className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+                <div>
+                  <span className="text-label block mb-0.5">Anterior</span>
+                  <span className="font-display text-foreground">{prevArticle.title}</span>
+                </div>
+              </Link>
+            ) : <div />}
+            {nextArticle ? (
+              <Link
+                to={`/artigo/${nextArticle.id}`}
+                className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors text-right"
+              >
+                <div>
+                  <span className="text-label block mb-0.5">Seguinte</span>
+                  <span className="font-display text-foreground">{nextArticle.title}</span>
+                </div>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+            ) : <div />}
+          </nav>
+        </motion.article>
+      </div>
+    </div>
+  );
+};
+
+function MetricBox({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <div className="bg-surface-sunken rounded-[8px] p-3">
+      <span className="text-label">{label}</span>
+      <p className={`text-sm font-medium text-foreground mt-1 ${mono ? "font-mono-data" : ""}`}>
+        {value}
+      </p>
+    </div>
+  );
+}
+
+export default ArticlePage;
