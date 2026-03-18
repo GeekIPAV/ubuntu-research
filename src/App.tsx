@@ -45,6 +45,7 @@ const App = () => (
               <Route path="articles" element={<AdminArticlesTable />} />
               <Route path="issues" element={<AdminIssuesTable />} />
             </Route>
+            <Route path="/reset-password" element={<ResetPassword />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
