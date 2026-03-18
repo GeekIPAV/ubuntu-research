@@ -1,16 +1,40 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { articles } from "@/data/articles";
+import { DashboardHeader } from "@/components/DashboardHeader";
+import { ArticleCard } from "@/components/ArticleCard";
+import { ArticleDetail } from "@/components/ArticleDetail";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  const [selectedId, setSelectedId] = useState<number | null>(1);
+  const selectedArticle = articles.find((a) => a.id === selectedId) ?? null;
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
+    <div className="min-h-screen bg-background">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <DashboardHeader />
+
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Article list - sidebar */}
+          <div className="lg:w-[380px] shrink-0 space-y-3 lg:max-h-[calc(100vh-200px)] lg:overflow-y-auto lg:pr-2">
+            {articles.map((article, i) => (
+              <ArticleCard
+                key={article.id}
+                article={article}
+                index={i}
+                isSelected={selectedId === article.id}
+                onClick={() => setSelectedId(article.id)}
+              />
+            ))}
+          </div>
+
+          {/* Detail pane */}
+          <div className="flex-1 spine-line lg:pl-8 min-w-0">
+            <ArticleDetail article={selectedArticle} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
