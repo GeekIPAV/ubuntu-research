@@ -1,0 +1,70 @@
+import { motion } from "framer-motion";
+import type { Article } from "@/data/articles";
+
+interface ArticleCardProps {
+  article: Article;
+  index: number;
+  isSelected: boolean;
+  onClick: () => void;
+}
+
+const resultTypeLabel: Record<Article["resultType"], string> = {
+  positive: "Resultado Positivo",
+  exploratory: "Exploratório",
+  reflective: "Reflexivo",
+};
+
+const resultTypeColor: Record<Article["resultType"], string> = {
+  positive: "text-metric-positive",
+  exploratory: "text-primary",
+  reflective: "text-muted-foreground",
+};
+
+export function ArticleCard({ article, index, isSelected, onClick }: ArticleCardProps) {
+  return (
+    <motion.button
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      onClick={onClick}
+      className={`insight-card text-left w-full cursor-pointer ${
+        isSelected ? "outline outline-2 outline-primary outline-offset-[-2px]" : ""
+      }`}
+    >
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-label">Artigo {article.id}</span>
+        <span className={`text-label ${resultTypeColor[article.resultType]}`}>
+          {resultTypeLabel[article.resultType]}
+        </span>
+      </div>
+
+      <h3 className="font-display text-lg font-medium text-foreground leading-snug mt-1">
+        {article.title}
+      </h3>
+      <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
+        {article.subtitle}
+      </p>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {article.tags.slice(0, 3).map((tag) => (
+          <span key={tag} className="metric-tag">{tag}</span>
+        ))}
+      </div>
+
+      <div className="mt-4 flex gap-4 border-t border-border pt-3">
+        <div className="flex flex-col">
+          <span className="text-label">Metodologia</span>
+          <span className="font-mono-data text-xs font-medium text-foreground mt-0.5">
+            {article.methodology}
+          </span>
+        </div>
+        <div className="flex flex-col">
+          <span className="text-label">Páginas</span>
+          <span className="font-mono-data text-xs font-medium text-foreground mt-0.5">
+            {article.pages}
+          </span>
+        </div>
+      </div>
+    </motion.button>
+  );
+}
