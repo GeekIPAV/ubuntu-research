@@ -1,36 +1,57 @@
 
 
-## Reorganização do Menu Lateral
+## Sugestão: Sidebar reorganizada por lógica temática
 
-### Estrutura pretendida
+A sidebar atual tem um único grupo "Institucional" com 8 itens misturados — identidade, governança, produção científica e comunicação. A proposta é separar por finalidade, criando uma hierarquia clara.
 
-O menu lateral será reorganizado num único grupo **Institucional** com os itens na ordem pedida, mais a secção de Publicações e Avaliação existentes.
+### Estrutura proposta
 
-### Mapeamento
+```text
+┌─────────────────────────┐
+│  [U] Ubuntu             │
+│  Revista & Academia     │
+├─────────────────────────┤
+│                         │
+│  ACADEMIA               │  ← Quem somos
+│   Sobre                 │
+│   Manifesto Ubuntu      │
+│   Equipa                │
+│   Conselho Científico   │
+│                         │
+│  CONHECIMENTO           │  ← O que produzimos
+│   Publicações (Revista) │
+│   Metodologia           │
+│   Recursos              │
+│                         │
+│  RESULTADOS             │  ← O que alcançámos
+│   Impacto               │
+│   Reconhecimento        │
+│   Rede Global           │
+│                         │
+│  FERRAMENTAS            │  ← Uso prático
+│   Avaliação             │
+│                         │
+│  COMUNICAÇÃO            │  ← Para externos
+│   Press Media Kit       │
+│                         │
+├─────────────────────────┤
+│  ⚙ Backoffice           │
+└─────────────────────────┘
+```
 
-| Item do menu | Rota | Estado |
+### Lógica dos grupos
+
+| Grupo | Propósito | Itens |
 |---|---|---|
-| Sobre | `/academia` | Existe |
-| Conselho Científico | `/academia/conselho-cientifico` | Existe |
-| Manifesto Ubuntu | `/academia/manifesto` | **Nova página** — combina Missão, Visão e Valores num documento único estilo manifesto |
-| Publicações | `/` | Existe (Revista) |
-| Metodologia e Filosofia | `/academia/metodologia` | Existe |
-| Reconhecimento | `/academia/reconhecimento` | Existe |
-| Impacto | `/academia/impacto` | Existe |
-| Press Media Kit | `/academia/press` | **Nova página** — logótipos, factos-chave, contacto de imprensa, recursos para download |
-| Avaliação | `/avaliacao` | Existe (mantido separado abaixo) |
+| **Academia** | Identidade e governança — quem é a ALU | Sobre, Manifesto, Equipa, Conselho Científico |
+| **Conhecimento** | Produção intelectual — o que publica | Publicações, Metodologia, Recursos |
+| **Resultados** | Provas de valor — o que alcançou | Impacto, Reconhecimento, Rede Global |
+| **Ferramentas** | Utilidade prática para stakeholders | Avaliação |
+| **Comunicação** | Material para imprensa e parceiros | Press Media Kit |
 
-### Ficheiros a alterar
+### Alterações
 
-1. **`src/components/PublicSidebar.tsx`** — Reorganizar os arrays de itens para refletir a nova estrutura com grupo "Institucional" + "Publicações" (Revista + Avaliação)
+1. **`src/components/PublicSidebar.tsx`** — Reorganizar os itens em 5 grupos temáticos conforme a tabela acima, adicionando Equipa, Rede Global e Recursos (que existem como páginas mas estavam fora do menu)
 
-2. **`src/pages/academia/AcademiaManifesto.tsx`** (novo) — Página "Manifesto Ubuntu" com os conteúdos de Missão, Visão e os 6 valores Ubuntu, apresentados como declaração/manifesto
-
-3. **`src/pages/academia/AcademiaPress.tsx`** (novo) — Página "Press Media Kit" com factos institucionais, números de impacto, contacto de imprensa, e links para recursos/logótipos
-
-4. **`src/App.tsx`** — Registar as duas novas rotas (`/academia/manifesto`, `/academia/press`)
-
-### Notas
-- As páginas existentes (Missão, Valores, Equipa, Rede, Recursos) continuam acessíveis pelas suas rotas mas saem do menu lateral
-- O Backoffice mantém-se no footer do sidebar
+Apenas 1 ficheiro a alterar. Nenhuma página nova necessária — todas as rotas já existem.
 
