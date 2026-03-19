@@ -9,6 +9,9 @@ import {
   Newspaper,
   Settings,
   ClipboardCheck,
+  Users,
+  Globe,
+  FolderOpen,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -26,19 +29,39 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-const institucionalItems = [
+const academiaItems = [
   { title: "Sobre", url: "/academia", icon: GraduationCap },
-  { title: "Conselho Científico", url: "/academia/conselho-cientifico", icon: FlaskConical },
   { title: "Manifesto Ubuntu", url: "/academia/manifesto", icon: ScrollText },
+  { title: "Equipa", url: "/academia/equipa", icon: Users },
+  { title: "Conselho Científico", url: "/academia/conselho-cientifico", icon: FlaskConical },
+];
+
+const conhecimentoItems = [
   { title: "Publicações", url: "/", icon: BookOpen },
-  { title: "Metodologia e Filosofia", url: "/academia/metodologia", icon: Compass },
-  { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
+  { title: "Metodologia", url: "/academia/metodologia", icon: Compass },
+  { title: "Recursos", url: "/academia/recursos", icon: FolderOpen },
+];
+
+const resultadosItems = [
   { title: "Impacto", url: "/academia/impacto", icon: BarChart3 },
+  { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
+  { title: "Rede Global", url: "/academia/rede", icon: Globe },
+];
+
+const ferramentasItems = [
+  { title: "Avaliação", url: "/avaliacao", icon: ClipboardCheck },
+];
+
+const comunicacaoItems = [
   { title: "Press Media Kit", url: "/academia/press", icon: Newspaper },
 ];
 
-const toolsItems = [
-  { title: "Avaliação", url: "/avaliacao", icon: ClipboardCheck },
+const sidebarGroups = [
+  { label: "Academia", items: academiaItems },
+  { label: "Conhecimento", items: conhecimentoItems },
+  { label: "Resultados", items: resultadosItems },
+  { label: "Ferramentas", items: ferramentasItems },
+  { label: "Comunicação", items: comunicacaoItems },
 ];
 
 export function PublicSidebar() {
@@ -68,51 +91,30 @@ export function PublicSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Institucional</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {institucionalItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                    <NavLink
-                      to={item.url}
-                      end
-                      className="hover:bg-sidebar-accent/50"
-                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-                    >
-                      <item.icon className="h-4 w-4" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>Ferramentas</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {toolsItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                    <NavLink
-                      to={item.url}
-                      end
-                      className="hover:bg-sidebar-accent/50"
-                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-                    >
-                      <item.icon className="h-4 w-4" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {sidebarGroups.map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild isActive={isActive(item.url)}>
+                      <NavLink
+                        to={item.url}
+                        end
+                        className="hover:bg-sidebar-accent/50"
+                        activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                      >
+                        <item.icon className="h-4 w-4" />
+                        {!collapsed && <span>{item.title}</span>}
+                      </NavLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
 
       <SidebarFooter className="border-t border-sidebar-border pt-2">
