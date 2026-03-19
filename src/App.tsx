@@ -16,6 +16,8 @@ import AcademiaAbout from "./pages/academia/AcademiaAbout";
 import AcademiaMission from "./pages/academia/AcademiaMission";
 import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
 import AcademiaValues from "./pages/academia/AcademiaValues";
+import AcademiaManifesto from "./pages/academia/AcademiaManifesto";
+import AcademiaPress from "./pages/academia/AcademiaPress";
 import AcademiaRecognition from "./pages/academia/AcademiaRecognition";
 import AcademiaResources from "./pages/academia/AcademiaResources";
 import AcademiaNetwork from "./pages/academia/AcademiaNetwork";
