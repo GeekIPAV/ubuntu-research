@@ -44,6 +44,8 @@ const App = () => (
               <Route path="/academia/missao" element={<AcademiaMission />} />
               <Route path="/academia/metodologia" element={<AcademiaMethodology />} />
               <Route path="/academia/valores" element={<AcademiaValues />} />
+              <Route path="/academia/manifesto" element={<AcademiaManifesto />} />
+              <Route path="/academia/press" element={<AcademiaPress />} />
               <Route path="/academia/reconhecimento" element={<AcademiaRecognition />} />
               <Route path="/academia/recursos" element={<AcademiaResources />} />
               <Route path="/academia/rede" element={<AcademiaNetwork />} />
