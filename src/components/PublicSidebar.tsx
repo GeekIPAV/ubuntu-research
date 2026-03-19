@@ -1,15 +1,12 @@
 import {
   BookOpen,
   GraduationCap,
-  Target,
-  Compass,
-  Heart,
-  Award,
-  Library,
-  Globe,
-  BarChart3,
-  Users,
   FlaskConical,
+  ScrollText,
+  Compass,
+  Award,
+  BarChart3,
+  Newspaper,
   Settings,
   ClipboardCheck,
 } from "lucide-react";
@@ -29,22 +26,19 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-const mainItems = [
-  { title: "Revista", url: "/", icon: BookOpen },
-  { title: "Avaliação", url: "/avaliacao", icon: ClipboardCheck },
+const institucionalItems = [
+  { title: "Sobre", url: "/academia", icon: GraduationCap },
+  { title: "Conselho Científico", url: "/academia/conselho-cientifico", icon: FlaskConical },
+  { title: "Manifesto Ubuntu", url: "/academia/manifesto", icon: ScrollText },
+  { title: "Publicações", url: "/", icon: BookOpen },
+  { title: "Metodologia e Filosofia", url: "/academia/metodologia", icon: Compass },
+  { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
+  { title: "Impacto", url: "/academia/impacto", icon: BarChart3 },
+  { title: "Press Media Kit", url: "/academia/press", icon: Newspaper },
 ];
 
-const academiaItems = [
-  { title: "Sobre a Academia", url: "/academia", icon: GraduationCap },
-  { title: "Missão e Visão", url: "/academia/missao", icon: Target },
-  { title: "Metodologia Ubuntu", url: "/academia/metodologia", icon: Compass },
-  { title: "Valores", url: "/academia/valores", icon: Heart },
-  { title: "Impacto", url: "/academia/impacto", icon: BarChart3 },
-  { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
-  { title: "Global Network", url: "/academia/rede", icon: Globe },
-  { title: "Recursos", url: "/academia/recursos", icon: Library },
-  { title: "Equipa", url: "/academia/equipa", icon: Users },
-  { title: "Conselho Científico", url: "/academia/conselho-cientifico", icon: FlaskConical },
+const toolsItems = [
+  { title: "Avaliação", url: "/avaliacao", icon: ClipboardCheck },
 ];
 
 export function PublicSidebar() {
@@ -75,10 +69,10 @@ export function PublicSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Publicações</SidebarGroupLabel>
+          <SidebarGroupLabel>Institucional</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {mainItems.map((item) => (
+              {institucionalItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)}>
                     <NavLink
@@ -98,10 +92,10 @@ export function PublicSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Academia de Líderes Ubuntu</SidebarGroupLabel>
+          <SidebarGroupLabel>Ferramentas</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {academiaItems.map((item) => (
+              {toolsItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)}>
                     <NavLink
