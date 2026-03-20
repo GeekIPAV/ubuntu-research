@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { GraduationCap, ArrowRight, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
+import { Link } from "react-router-dom";
 
 const impactStats = [
   { label: "Indivíduos alcançados", value: "+130 000" },
