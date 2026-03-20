@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { FlaskConical, BookOpen, GraduationCap } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const councilMembers = [
   {

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Compass } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const phases = [
   {

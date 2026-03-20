@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Heart, Handshake, Eye, Shield, Sparkles, Users } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const values = [
   {

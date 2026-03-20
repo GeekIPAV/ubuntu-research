@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { BarChart3, TrendingUp, Users, GraduationCap, Globe, School } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const globalStats = [
   { icon: Users, value: "+130 000", label: "Indivíduos alcançados", color: "text-primary" },

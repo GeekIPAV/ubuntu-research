@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Globe, Mail, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const partners = [
   { region: "Europa (11)", countries: "Portugal, Espanha, Alemanha, Bélgica, Polónia, Áustria, Finlândia, Chéquia, Reino Unido, Itália e Grécia" },

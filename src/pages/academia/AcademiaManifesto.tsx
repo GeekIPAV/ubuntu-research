@@ -15,6 +15,8 @@ const values = [
 export default function AcademiaManifesto() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Manifesto Ubuntu" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Manifesto" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
