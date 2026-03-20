@@ -7,7 +7,9 @@ import { FilterBar, type Filters, emptyFilters } from "@/components/FilterBar";
 import { useI18n } from "@/hooks/use-i18n";
 import { tx } from "@/lib/i18n-helpers";
 import { useArticles } from "@/hooks/use-articles";
-import { Settings } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { Skeleton } from "@/components/ui/skeleton";
+import { BookOpen } from "lucide-react";
 
 const Index = () => {
   const { t, lang } = useI18n();
