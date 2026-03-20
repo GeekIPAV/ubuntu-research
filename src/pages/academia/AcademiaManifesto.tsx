@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { ScrollText, Heart, Handshake, Eye, Shield, Sparkles, Users } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const values = [
   { icon: Heart, title: "Empatia", text: "Colocar-se no lugar do outro, reconhecendo as suas emoções, necessidades e perspetivas." },
