@@ -21,6 +21,8 @@ const resources = [
 export default function AcademiaPress() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Press Media Kit" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Press" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
