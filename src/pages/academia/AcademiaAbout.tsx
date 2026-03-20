@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { GraduationCap, ArrowRight, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const impactStats = [
   { label: "Indivíduos alcançados", value: "+130 000" },
@@ -19,6 +21,8 @@ const regions = [
 export default function AcademiaAbout() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Sobre" description="Sobre a Academia de Líderes Ubuntu" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Sobre" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

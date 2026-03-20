@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Globe, Mail, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const partners = [
   { region: "Europa (11)", countries: "Portugal, Espanha, Alemanha, Bélgica, Polónia, Áustria, Finlândia, Chéquia, Reino Unido, Itália e Grécia" },
@@ -53,6 +55,8 @@ const programs = [
 export default function AcademiaNetwork() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Rede Global" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Rede Global" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

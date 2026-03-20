@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Heart, Handshake, Eye, Shield, Sparkles, Users } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const values = [
   {
@@ -37,6 +39,8 @@ const values = [
 export default function AcademiaValues() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Valores" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Valores" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

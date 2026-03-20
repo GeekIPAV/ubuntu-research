@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Compass } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const phases = [
   {
@@ -32,6 +34,8 @@ const phases = [
 export default function AcademiaMethodology() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Metodologia" description="As 7 fases da metodologia Ubuntu" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Metodologia" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

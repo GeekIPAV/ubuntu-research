@@ -1,9 +1,13 @@
 import { motion } from "framer-motion";
 import { Target } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 export default function AcademiaMission() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Missão e Visão" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Missão" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}

@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Users, Mail, Linkedin } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
+import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const teamMembers = [
   {
@@ -44,6 +46,8 @@ const values = [
 export default function AcademiaTeam() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
+      <PageHead title="Equipa" />
+      <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Equipa" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
