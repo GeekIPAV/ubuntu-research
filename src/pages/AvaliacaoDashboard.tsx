@@ -67,12 +67,16 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 export default function AvaliacaoDashboard() {
   const [data, setData] = useState<Summary | null>(null);
   const [selectedRating, setSelectedRating] = useState("global");
+  const [filterCountry, setFilterCountry] = useState("");
+  const [filterProduct, setFilterProduct] = useState("");
 
   useEffect(() => {
     fetch("/data/avaliacoes-summary.json")
       .then((r) => r.json())
       .then(setData);
   }, []);
+
+  const hasFilters = filterCountry || filterProduct;
 
   if (!data) {
     return (
