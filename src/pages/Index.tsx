@@ -44,6 +44,7 @@ const Index = () => {
 
   return (
     <div className="bg-background">
+      <PageHead title="Publicações" description="Revista Ubuntu — artigos de ciências sociais e humanas" />
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <DashboardHeader />
         <FilterBar filters={filters} onChange={setFilters} />

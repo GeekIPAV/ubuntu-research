@@ -2,10 +2,12 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { PublicSidebar } from "./PublicSidebar";
 import { Outlet } from "react-router-dom";
 import { useI18n } from "@/hooks/use-i18n";
-import { Globe } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
+import { Globe, Moon, Sun } from "lucide-react";
 
 export function PublicLayout() {
   const { lang, setLang } = useI18n();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <SidebarProvider>
@@ -19,14 +21,23 @@ export function PublicLayout() {
                 Ubuntu
               </span>
             </div>
-            <button
-              onClick={() => setLang(lang === "pt" ? "en" : "pt")}
-              className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border border-border hover:bg-muted/50 transition-colors text-foreground"
-              title={lang === "pt" ? "Switch to English" : "Mudar para Português"}
-            >
-              <Globe className="w-3.5 h-3.5" />
-              {lang === "pt" ? "EN" : "PT"}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={toggleTheme}
+                className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:bg-muted/50 transition-colors text-foreground"
+                title={theme === "light" ? "Modo escuro" : "Modo claro"}
+              >
+                {theme === "light" ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+              </button>
+              <button
+                onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border border-border hover:bg-muted/50 transition-colors text-foreground"
+                title={lang === "pt" ? "Switch to English" : "Mudar para Português"}
+              >
+                <Globe className="w-3.5 h-3.5" />
+                {lang === "pt" ? "EN" : "PT"}
+              </button>
+            </div>
           </header>
           <main className="flex-1 overflow-auto">
             <Outlet />
