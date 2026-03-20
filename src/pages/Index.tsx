@@ -74,8 +74,15 @@ const Index = () => {
           <div className="flex flex-col lg:flex-row gap-8">
             <div className="lg:w-[380px] shrink-0 space-y-3 lg:max-h-[calc(100vh-380px)] lg:overflow-y-auto lg:pr-2">
               {filteredArticles.length === 0 ? (
-                <div className="text-center py-12">
+                <div className="text-center py-16 flex flex-col items-center gap-3">
+                  <BookOpen className="h-10 w-10 text-muted-foreground/40" />
                   <p className="text-sm text-muted-foreground">{t("filter.noResults")}</p>
+                  <button
+                    onClick={() => setFilters({ ...emptyFilters })}
+                    className="text-xs text-primary hover:underline"
+                  >
+                    Limpar filtros
+                  </button>
                 </div>
               ) : (
                 filteredArticles.map((article, i) => (
