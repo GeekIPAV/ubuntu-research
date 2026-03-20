@@ -100,11 +100,12 @@ export default function AvaliacaoDashboard() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+      <PageHead title="Avaliação" description="Dashboard de satisfação dos participantes" />
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
+        className="mb-6"
       >
         <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
           Dashboard de Avaliação
@@ -116,6 +117,39 @@ export default function AvaliacaoDashboard() {
           Análise de {data.total_responses.toLocaleString("pt-PT")} respostas de avaliação
         </p>
       </motion.div>
+
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-3 mb-6 p-3 rounded-lg border border-border bg-card">
+        <Filter className="h-4 w-4 text-muted-foreground" />
+        <select
+          value={filterCountry}
+          onChange={(e) => setFilterCountry(e.target.value)}
+          className="text-xs px-3 py-1.5 rounded-md border border-border bg-background text-foreground"
+        >
+          <option value="">Todos os países</option>
+          {data.countries.map((c) => (
+            <option key={c.name} value={c.name}>{c.name}</option>
+          ))}
+        </select>
+        <select
+          value={filterProduct}
+          onChange={(e) => setFilterProduct(e.target.value)}
+          className="text-xs px-3 py-1.5 rounded-md border border-border bg-background text-foreground"
+        >
+          <option value="">Todos os programas</option>
+          {data.products.map((p) => (
+            <option key={p.name} value={p.name}>{p.name}</option>
+          ))}
+        </select>
+        {hasFilters && (
+          <button
+            onClick={() => { setFilterCountry(""); setFilterProduct(""); }}
+            className="flex items-center gap-1 text-xs text-primary hover:underline"
+          >
+            <X className="h-3 w-3" /> Limpar
+          </button>
+        )}
+      </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
