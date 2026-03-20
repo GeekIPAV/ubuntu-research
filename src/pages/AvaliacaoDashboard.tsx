@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, AreaChart, Area, RadarChart, Radar, PolarGrid,
   PolarAngleAxis, PolarRadiusAxis,
 } from "recharts";
-import { Users, Star, MapPin, Globe, MessageSquare, TrendingUp } from "lucide-react";
+import { Users, Star, MapPin, Globe, MessageSquare, TrendingUp, Filter, X } from "lucide-react";
+import { PageHead } from "@/components/PageHead";
 
 type Summary = {
   total_responses: number;
