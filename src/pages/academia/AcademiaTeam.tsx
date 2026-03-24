@@ -1,52 +1,45 @@
 import { motion } from "framer-motion";
-import { Users, Mail, Linkedin } from "lucide-react";
+import { Users, Mail } from "lucide-react";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const teamMembers = [
-  {
-    name: "Rui Marques",
-    role: "Fundador e Presidente do IPAV",
-    bio: "Criador da Academia de Líderes Ubuntu. Empreendedor social, autor e conferencista internacional. Reconhecido como Ashoka Fellow e Obama Leader Europe.",
-  },
-  {
-    name: "Ana Moreira",
-    role: "Coordenação Pedagógica",
-    bio: "Responsável pelo desenvolvimento curricular e pela formação de educadores na metodologia Ubuntu.",
-  },
-  {
-    name: "João Santos",
-    role: "Coordenação de Projetos Internacionais",
-    bio: "Coordena a implementação da metodologia Ubuntu em parceiros internacionais e a Ubuntu Global Network.",
-  },
-  {
-    name: "Maria Costa",
-    role: "Coordenação de Comunicação",
-    bio: "Responsável pela comunicação institucional, publicações e relações com os media.",
-  },
-  {
-    name: "Pedro Oliveira",
-    role: "Coordenação de Monitorização e Avaliação",
-    bio: "Acompanha os indicadores de impacto e a investigação científica associada ao projeto.",
-  },
-  {
-    name: "Sofia Rodrigues",
-    role: "Formadora e Facilitadora",
-    bio: "Dinamiza sessões de capacitação de educadores e acompanha a implementação em escolas.",
-  },
-];
-
-const values = [
-  { title: "Colaboração", desc: "Trabalhamos em rede, dentro e fora da organização." },
-  { title: "Inovação Social", desc: "Procuramos soluções criativas para desafios educativos." },
-  { title: "Compromisso", desc: "Dedicação ao desenvolvimento integral de cada pessoa." },
-  { title: "Diversidade", desc: "Valorizamos a pluralidade de perspetivas e culturas." },
+  { name: "Rui Nunes da Silva", role: "Presidente do IPAV" },
+  { name: "Luís Sousa", role: "Diretor do Departamento Financeiro" },
+  { name: "Sara Silva", role: "Gestora Eixo Laboratório de Inovação" },
+  { name: "Tânia Neves", role: "Gestora Eixo Laboratório Otimização" },
+  { name: "Pedro Amaro Santos", role: "Gestor Comunicação" },
+  { name: "Maria Marques de Almeida", role: "Gestora Eixo Projetos" },
+  { name: "Mónica Rocha e Melo", role: "Gestora Projetos Internacionais" },
+  { name: "Luísa Vidal", role: "Assessora Comissão Executiva" },
+  { name: "Maria João Guerra", role: "Gestora Eixo Científico e ULA@IMPACT" },
+  { name: "Tcherno Baldé", role: "Gestor Projeto ALU Escolas" },
+  { name: "Madalena Saldanha", role: "Gestora Projeto ALU Escolas e ALU Instituições Públicas" },
+  { name: "Cláudia Duarte", role: "Gestora Projeto Ubuntu no Bairro — Gaia e Ubuntu nas Prisões" },
+  { name: "Ana Jorge Teixeira", role: "Gestora Comunicação" },
+  { name: "Tânia Couto", role: "Designer" },
+  { name: "Diana Lucena", role: "Designer" },
+  { name: "Pedro João", role: "Departamento Financeiro e Gestor Eixo Oportunidades" },
+  { name: "Ricardo Chaves", role: "Departamento Financeiro" },
+  { name: "Bárbara Alves", role: "Departamento Financeiro" },
+  { name: "Dulce Lopes", role: "Gestora Projeto Ubuntu no Ensino Superior e Casas Acolhimento" },
+  { name: "Patrícia Antunes", role: "Gestora Projeto ALU Escolas" },
+  { name: "Isadora Lemos", role: "Gestora Projeto LISA" },
+  { name: "Joana Silva", role: "Gestora Projeto Cuidadores Informais" },
+  { name: "Fatucha Banora", role: "Equipa Laboratório de Otimização e Científico" },
+  { name: "Rita Moura", role: "Gestora Projeto ALU Escolas" },
+  { name: "Adul Djaló", role: "Equipa ALU Escolas e Ubuntu no Bairro — Alcochete" },
+  { name: "Ana Gonçalves", role: "Equipa Científico e Ubuntu no Bairro — Milharado" },
+  { name: "Bhoye Diallo", role: "Equipa ALU Escolas e ALU Instituições Públicas" },
+  { name: "Manuel Ressano Garcia", role: "Equipa ALU Ensino Superior e Casas de Acolhimento" },
+  { name: "Regina Guimarães", role: "Gestora do Projeto das Escolas Independentes do Norte" },
+  { name: "Eduarda Guerreiro", role: "Equipa ALU Escolas" },
 ];
 
 export default function AcademiaTeam() {
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
-      <PageHead title="Equipa" />
+      <PageHead title="Equipa" description="A equipa do IPAV que desenvolve a Academia de Líderes Ubuntu." />
       <PageBreadcrumb items={[{ label: "Academia", href: "/academia" }, { label: "Equipa" }]} />
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -56,7 +49,7 @@ export default function AcademiaTeam() {
         <div className="flex items-center gap-3 mb-2">
           <Users className="h-6 w-6 text-primary" />
           <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Academia de Líderes Ubuntu
+            Instituto Padre António Vieira
           </span>
         </div>
 
@@ -65,8 +58,8 @@ export default function AcademiaTeam() {
         </h1>
 
         <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
-          A equipa do IPAV que desenvolve e coordena a Academia de Líderes Ubuntu é composta por
-          profissionais multidisciplinares, unidos pela convicção de que a educação transforma vidas.
+          No IPAV, acreditamos que as pessoas são o coração de cada transformação social.
+          Somos movidos pela paixão de criar um impacto positivo nas comunidades.
         </p>
 
         {/* Team grid */}
@@ -74,46 +67,37 @@ export default function AcademiaTeam() {
           {teamMembers.map((member, i) => (
             <motion.div
               key={member.name}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="rounded-xl border border-border bg-card p-5 flex flex-col"
+              transition={{ duration: 0.3, delay: i * 0.03 }}
+              className="rounded-xl border border-border bg-card p-5 flex items-center gap-3"
             >
-              <div className="flex items-center gap-3 mb-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-display text-sm font-bold">
-                  {member.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
-                </div>
-                <div>
-                  <h3 className="font-display text-sm font-semibold text-foreground leading-tight">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs text-primary font-medium">{member.role}</p>
-                </div>
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-display text-sm font-bold">
+                {member.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed flex-1">{member.bio}</p>
+              <div className="min-w-0">
+                <h3 className="font-display text-sm font-semibold text-foreground leading-tight truncate">
+                  {member.name}
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{member.role}</p>
+              </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Values */}
-        <div className="rounded-xl border border-primary/20 bg-primary/5 p-6 mb-10">
-          <h2 className="font-display text-xl font-semibold text-foreground mb-4">
-            O que nos une
+        {/* CTA */}
+        <div className="rounded-xl border border-primary/20 bg-primary/5 p-6">
+          <h2 className="font-display text-lg font-semibold text-foreground mb-2">
+            Colaborar com a nossa equipa
           </h2>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {values.map((v) => (
-              <div key={v.title} className="rounded-lg bg-background/60 border border-border p-4">
-                <h4 className="font-display text-sm font-semibold text-foreground mb-1">{v.title}</h4>
-                <p className="text-xs text-muted-foreground">{v.desc}</p>
-              </div>
-            ))}
+          <p className="text-sm text-muted-foreground mb-4">
+            Faça parte da nossa missão. Acreditamos que juntos podemos criar um impacto positivo
+            e duradouro nas comunidades.
+          </p>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Mail className="h-4 w-4" />
+            <span>Contacto: info@ipav.pt · www.ipav.pt</span>
           </div>
-        </div>
-
-        {/* Contact */}
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Mail className="h-4 w-4" />
-          <span>Contacto: info@ipav.pt · www.ipav.pt</span>
         </div>
       </motion.div>
     </div>
