@@ -4,50 +4,22 @@ import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
 const councilMembers = [
-  {
-    name: "José Luís Gonçalves",
-    institution: "Escola Superior de Educação de Paula Frassinetti",
-    area: "Educação Social e Pedagogia",
-    bio: "Investigador na área da educação social, com foco em metodologias participativas e desenvolvimento comunitário. Coordena a linha de investigação associada à ALU na ESEPF.",
-  },
-  {
-    name: "Madalena Alarcão",
-    institution: "Faculdade de Psicologia e Ciências da Educação da Universidade de Coimbra",
-    area: "Psicologia da Família e Sistémica",
-    bio: "Professora Catedrática com vasta experiência em intervenção familiar e comunitária. Contribui para a validação dos instrumentos de avaliação de impacto da ALU.",
-  },
-  {
-    name: "Susana Fonseca",
-    institution: "ISCTE — Instituto Universitário de Lisboa",
-    area: "Ciências Sociais e Avaliação de Impacto",
-    bio: "Especialista em avaliação de programas sociais e políticas públicas. Acompanha a monitorização e avaliação do impacto da Academia de Líderes Ubuntu.",
-  },
-];
-
-const researchAreas = [
-  {
-    title: "Competências Socioemocionais",
-    desc: "Estudo do desenvolvimento de competências como empatia, autoconfiança, resiliência e liderança servidora em crianças e jovens.",
-  },
-  {
-    title: "Avaliação de Impacto",
-    desc: "Desenvolvimento e aplicação de instrumentos de medição do impacto da metodologia Ubuntu nos participantes e nas comunidades.",
-  },
-  {
-    title: "Metodologias de Educação Não-Formal",
-    desc: "Investigação sobre práticas pedagógicas experienciais e a sua eficácia em contextos educativos diversos.",
-  },
-  {
-    title: "Liderança Servidora",
-    desc: "Análise dos modelos de liderança ao serviço da comunidade e o seu papel na transformação social.",
-  },
-];
-
-const publications = [
-  "Gonçalves, J. L. et al. (2023). Ubuntu Leaders Academy: A model for socio-emotional education. Journal of Social Education.",
-  "Alarcão, M. & Fonseca, S. (2022). Measuring impact in non-formal education: The Ubuntu case. European Journal of Education Studies.",
-  "IPAV (2021). Relatório de Impacto da Academia de Líderes Ubuntu 2012–2021.",
-  "Gonçalves, J. L. (2020). Educação Ubuntu: Metodologia e Prática. Edições IPAV.",
+  { name: "José Luís Gonçalves", institution: "Escola Superior de Educação de Paula Frassinetti" },
+  { name: "Madalena Alarcão", institution: "Faculdade de Psicologia e Ciências de Educação da Universidade de Coimbra" },
+  { name: "Susana Fonseca", institution: "ISCTE-UL" },
+  { name: "Susana Caires", institution: "Universidade do Minho" },
+  { name: "Patrícia Anzini", institution: "FCH-UCP Lisboa" },
+  { name: "Maria Teresa Ribeiro", institution: "Faculdade de Psicologia da Universidade de Lisboa" },
+  { name: "Mariana Reis Barbosa", institution: "Faculdade de Educação e Psicologia" },
+  { name: "Júlio Gonçalves Santos", institution: "Escola Superior de Educação de Paula Frassinetti" },
+  { name: "José Manuel Seruya", institution: "FCH-UCP Lisboa" },
+  { name: "Joana Lobo Fernandes", institution: "Escola Superior de Educação de Coimbra" },
+  { name: "João Pedro Gaspar", institution: "Faculdade de Psicologia e de Ciências da Educação da Universidade de Coimbra" },
+  { name: "Joana Alexandre", institution: "Instituto Universitário de Lisboa — IUL" },
+  { name: "Fernando Ilharco", institution: "Faculdade de Ciências Humanas da Universidade Católica Portuguesa" },
+  { name: "Elsa Montenegro", institution: "Professora Auxiliar no Instituto Superior de Serviço Social do Porto" },
+  { name: "Diana Prata", institution: "Laboratório de Neurociências Biomédicas da Universidade de Lisboa" },
+  { name: "Ana Oliveira", institution: "Faculdade de Ciências Humanas da Universidade Católica Portuguesa — Lisboa" },
 ];
 
 export default function AcademiaScientificCouncil() {
@@ -72,71 +44,36 @@ export default function AcademiaScientificCouncil() {
         </h1>
 
         <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
-          O Conselho Científico acompanha a Academia de Líderes Ubuntu, garantindo o rigor
-          metodológico, a monitorização do impacto e a produção de conhecimento científico.
+          O Conselho Científico foi criado em 2019 e conta com {councilMembers.length} investigadores e
+          docentes do Ensino Superior. Este grupo tem como principais objetivos de trabalho o foco na
+          área de investigação e a criação de publicações e materiais de referência, a partir da visão
+          do ubuntu como um novo paradigma educacional.
         </p>
 
-        {/* Council members */}
-        <div className="space-y-4 mb-12">
+        {/* Council members grid */}
+        <h2 className="font-display text-xl font-semibold text-foreground mb-5 flex items-center gap-2">
+          <GraduationCap className="h-5 w-5 text-primary" />
+          Membros do Conselho Científico
+        </h2>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
           {councilMembers.map((member, i) => (
             <motion.div
               key={member.name}
-              initial={{ opacity: 0, x: -12 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="rounded-xl border border-border bg-card p-5"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: i * 0.04 }}
+              className="rounded-xl border border-border bg-card p-5 text-center"
             >
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-display text-sm font-bold mt-0.5">
-                  {member.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    {member.name}
-                  </h3>
-                  <p className="text-sm text-primary font-medium">{member.institution}</p>
-                  <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground mt-1 mb-2">
-                    {member.area}
-                  </span>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{member.bio}</p>
-                </div>
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary font-display text-sm font-bold mx-auto mb-3">
+                {member.name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
               </div>
+              <h3 className="font-display text-sm font-semibold text-foreground">
+                {member.name}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{member.institution}</p>
             </motion.div>
           ))}
-        </div>
-
-        {/* Research areas */}
-        <div className="mb-12">
-          <h2 className="font-display text-xl font-semibold text-foreground mb-5 flex items-center gap-2">
-            <GraduationCap className="h-5 w-5 text-primary" />
-            Áreas de Investigação
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-3">
-            {researchAreas.map((area) => (
-              <div key={area.title} className="rounded-xl border border-border bg-card p-4">
-                <h4 className="font-display text-sm font-semibold text-foreground mb-1">{area.title}</h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">{area.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Publications */}
-        <div className="mb-10">
-          <h2 className="font-display text-xl font-semibold text-foreground mb-5 flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-primary" />
-            Publicações de Referência
-          </h2>
-          <div className="space-y-2">
-            {publications.map((pub, i) => (
-              <div
-                key={i}
-                className="rounded-lg border border-border bg-card px-4 py-3 text-sm text-muted-foreground leading-relaxed"
-              >
-                {pub}
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Mission callout */}
