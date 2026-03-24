@@ -55,6 +55,7 @@ const ferramentasItems = [
 
 const comunicacaoItems = [
   { title: "Press Media Kit", url: "/academia/press", icon: Newspaper },
+  { title: "Propriedade Intelectual", url: "/academia/propriedade-intelectual", icon: ShieldCheck },
 ];
 
 const sidebarGroups = [

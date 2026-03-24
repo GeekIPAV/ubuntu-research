@@ -57,6 +57,7 @@ const App = () => (
               <Route path="/academia/impacto" element={<AcademiaImpact />} />
               <Route path="/academia/equipa" element={<AcademiaTeam />} />
               <Route path="/academia/conselho-cientifico" element={<AcademiaScientificCouncil />} />
+              <Route path="/academia/propriedade-intelectual" element={<AcademiaIntellectualProperty />} />
               <Route path="/avaliacao" element={<AvaliacaoDashboard />} />
             </Route>
             <Route path="/admin" element={<AdminLayout />}>
