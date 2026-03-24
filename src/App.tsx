@@ -26,6 +26,7 @@ import AcademiaNetwork from "./pages/academia/AcademiaNetwork";
 import AcademiaImpact from "./pages/academia/AcademiaImpact";
 import AcademiaTeam from "./pages/academia/AcademiaTeam";
 import AcademiaScientificCouncil from "./pages/academia/AcademiaScientificCouncil";
+import AcademiaIntellectualProperty from "./pages/academia/AcademiaIntellectualProperty";
 import AvaliacaoDashboard from "./pages/AvaliacaoDashboard";
 import ResetPassword from "./pages/ResetPassword";
 
