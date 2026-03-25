@@ -31,6 +31,7 @@ import AcademiaCooperation from "./pages/academia/AcademiaCooperation";
 import AcademiaNonFormalEducation from "./pages/academia/AcademiaNonFormalEducation";
 import AcademiaFormats from "./pages/academia/AcademiaFormats";
 import AcademiaFoundations from "./pages/academia/AcademiaFoundations";
+import AcademiaTimeline from "./pages/academia/AcademiaTimeline";
 import AvaliacaoDashboard from "./pages/AvaliacaoDashboard";
 import ResetPassword from "./pages/ResetPassword";
 
