@@ -27,6 +27,10 @@ import AcademiaImpact from "./pages/academia/AcademiaImpact";
 import AcademiaTeam from "./pages/academia/AcademiaTeam";
 import AcademiaScientificCouncil from "./pages/academia/AcademiaScientificCouncil";
 import AcademiaIntellectualProperty from "./pages/academia/AcademiaIntellectualProperty";
+import AcademiaCooperation from "./pages/academia/AcademiaCooperation";
+import AcademiaNonFormalEducation from "./pages/academia/AcademiaNonFormalEducation";
+import AcademiaFormats from "./pages/academia/AcademiaFormats";
+import AcademiaFoundations from "./pages/academia/AcademiaFoundations";
 import AvaliacaoDashboard from "./pages/AvaliacaoDashboard";
 import ResetPassword from "./pages/ResetPassword";
 
@@ -58,6 +62,10 @@ const App = () => (
               <Route path="/academia/equipa" element={<AcademiaTeam />} />
               <Route path="/academia/conselho-cientifico" element={<AcademiaScientificCouncil />} />
               <Route path="/academia/propriedade-intelectual" element={<AcademiaIntellectualProperty />} />
+              <Route path="/academia/cooperacao" element={<AcademiaCooperation />} />
+              <Route path="/academia/educacao-nao-formal" element={<AcademiaNonFormalEducation />} />
+              <Route path="/academia/formatos" element={<AcademiaFormats />} />
+              <Route path="/academia/fundamentos" element={<AcademiaFoundations />} />
               <Route path="/avaliacao" element={<AvaliacaoDashboard />} />
             </Route>
             <Route path="/admin" element={<AdminLayout />}>

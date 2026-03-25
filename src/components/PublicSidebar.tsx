@@ -13,6 +13,10 @@ import {
   Globe,
   FolderOpen,
   ShieldCheck,
+  Handshake,
+  Heart,
+  LayoutGrid,
+  BookMarked,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -39,7 +43,10 @@ const academiaItems = [
 
 const conhecimentoItems = [
   { title: "Publicações", url: "/", icon: BookOpen },
+  { title: "Fundamentos", url: "/academia/fundamentos", icon: Heart },
   { title: "Metodologia", url: "/academia/metodologia", icon: Compass },
+  { title: "Educação Não-Formal", url: "/academia/educacao-nao-formal", icon: BookMarked },
+  { title: "Formatos", url: "/academia/formatos", icon: LayoutGrid },
   { title: "Recursos", url: "/academia/recursos", icon: FolderOpen },
 ];
 
@@ -47,6 +54,7 @@ const resultadosItems = [
   { title: "Impacto", url: "/academia/impacto", icon: BarChart3 },
   { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
   { title: "Rede Global", url: "/academia/rede", icon: Globe },
+  { title: "Cooperação", url: "/academia/cooperacao", icon: Handshake },
 ];
 
 const ferramentasItems = [
