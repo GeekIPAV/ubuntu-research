@@ -27,6 +27,10 @@ import AcademiaImpact from "./pages/academia/AcademiaImpact";
 import AcademiaTeam from "./pages/academia/AcademiaTeam";
 import AcademiaScientificCouncil from "./pages/academia/AcademiaScientificCouncil";
 import AcademiaIntellectualProperty from "./pages/academia/AcademiaIntellectualProperty";
+import AcademiaCooperation from "./pages/academia/AcademiaCooperation";
+import AcademiaNonFormalEducation from "./pages/academia/AcademiaNonFormalEducation";
+import AcademiaFormats from "./pages/academia/AcademiaFormats";
+import AcademiaFoundations from "./pages/academia/AcademiaFoundations";
 import AvaliacaoDashboard from "./pages/AvaliacaoDashboard";
 import ResetPassword from "./pages/ResetPassword";
 
