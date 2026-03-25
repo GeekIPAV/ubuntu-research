@@ -54,6 +54,7 @@ const resultadosItems = [
   { title: "Impacto", url: "/academia/impacto", icon: BarChart3 },
   { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
   { title: "Rede Global", url: "/academia/rede", icon: Globe },
+  { title: "Cooperação", url: "/academia/cooperacao", icon: Handshake },
 ];
 
 const ferramentasItems = [
