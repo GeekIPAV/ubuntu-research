@@ -6,7 +6,7 @@ interface I18nContextType {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: (key: string) => string;
-  tx: (pt: string, en: string) => string;
+  tx: <T extends ReactNode>(pt: T, en: T) => T;
 }
 
 const translations: Record<string, Record<Lang, string>> = {
@@ -65,7 +65,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     return translations[key]?.[lang] ?? key;
   }, [lang]);
 
-  const tx = useCallback((pt: string, en: string): string => {
+  const tx = useCallback(<T extends ReactNode>(pt: T, en: T): T => {
     return lang === "pt" ? pt : en;
   }, [lang]);
 
