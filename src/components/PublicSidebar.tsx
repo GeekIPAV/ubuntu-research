@@ -1,4 +1,5 @@
 import {
+  Home,
   BookOpen,
   GraduationCap,
   FlaskConical,
@@ -35,6 +36,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
+const homeItem = [
+  { title: "Início", url: "/", icon: Home },
+];
+
 const academiaItems = [
   { title: "Sobre", url: "/academia", icon: GraduationCap },
   { title: "Manifesto Ubuntu", url: "/academia/manifesto", icon: ScrollText },
@@ -69,6 +74,7 @@ const comunicacaoItems = [
 ];
 
 const sidebarGroups = [
+  { label: "", items: homeItem },
   { label: "Academia", items: academiaItems },
   { label: "Conhecimento", items: conhecimentoItems },
   { label: "Resultados", items: resultadosItems },
