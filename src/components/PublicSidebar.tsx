@@ -1,4 +1,5 @@
 import {
+  Home,
   BookOpen,
   GraduationCap,
   FlaskConical,
@@ -35,6 +36,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
+const homeItem = [
+  { title: "Início", url: "/", icon: Home },
+];
+
 const academiaItems = [
   { title: "Sobre", url: "/academia", icon: GraduationCap },
   { title: "Manifesto Ubuntu", url: "/academia/manifesto", icon: ScrollText },
@@ -69,6 +74,7 @@ const comunicacaoItems = [
 ];
 
 const sidebarGroups = [
+  { label: "", items: homeItem },
   { label: "Academia", items: academiaItems },
   { label: "Conhecimento", items: conhecimentoItems },
   { label: "Resultados", items: resultadosItems },
@@ -105,9 +111,11 @@ export function PublicSidebar() {
       <SidebarContent className="pt-1">
         {sidebarGroups.map((group) => (
           <SidebarGroup key={group.label} className="py-1">
-            <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.1em] font-bold text-muted-foreground/70 px-3 mb-0.5">
-              {group.label}
-            </SidebarGroupLabel>
+            {group.label && (
+              <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.1em] font-bold text-muted-foreground/70 px-3 mb-0.5">
+                {group.label}
+              </SidebarGroupLabel>
+            )}
             <SidebarGroupContent>
               <SidebarMenu>
                 {group.items.map((item) => (

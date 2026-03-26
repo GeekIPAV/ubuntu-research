@@ -17,6 +17,8 @@ import {
   Handshake } from
 "lucide-react";
 import { PageHead } from "@/components/PageHead";
+import { LatestArticles } from "@/components/home/LatestArticles";
+import { WorldMap } from "@/components/home/WorldMap";
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
@@ -195,6 +197,44 @@ export default function HomePage() {
             )}
           </motion.div>
         </div>
+      </section>
+
+      {/* Latest articles */}
+      <section className="max-w-5xl mx-auto px-6 py-14 sm:py-20 border-b border-border">
+        <motion.div {...fadeUp}>
+          <span className="text-label mb-2 block">Revista Ubuntu</span>
+          <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground tracking-tight mb-8">
+            Últimas Publicações
+          </h2>
+        </motion.div>
+        <LatestArticles />
+        <div className="mt-6 text-center">
+          <Link
+            to="/publicacoes"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            Ver todas as publicações
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </section>
+
+      {/* World Map */}
+      <section className="max-w-5xl mx-auto px-6 py-14 sm:py-20 border-b border-border">
+        <motion.div {...fadeUp}>
+          <span className="text-label mb-2 block">Presença Global</span>
+          <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground tracking-tight mb-2">
+            Rede em 5 Continentes
+          </h2>
+          <p className="text-muted-foreground text-sm max-w-xl mb-8">
+            A metodologia Ubuntu está presente em mais de 35 países, com formadores qualificados e parceiros institucionais em todos os continentes.
+          </p>
+        </motion.div>
+        <motion.div {...fadeUp}>
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+            <WorldMap />
+          </div>
+        </motion.div>
       </section>
 
       {/* Section blocks */}
