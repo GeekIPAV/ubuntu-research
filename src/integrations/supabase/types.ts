@@ -152,6 +152,54 @@ export type Database = {
         }
         Relationships: []
       }
+      events: {
+        Row: {
+          created_at: string
+          description_en: string
+          description_pt: string
+          end_date: string | null
+          event_date: string
+          external_url: string | null
+          id: string
+          location: string
+          region: string
+          status: string
+          title_en: string
+          title_pt: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          end_date?: string | null
+          event_date: string
+          external_url?: string | null
+          id?: string
+          location?: string
+          region?: string
+          status?: string
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          end_date?: string | null
+          event_date?: string
+          external_url?: string | null
+          id?: string
+          location?: string
+          region?: string
+          status?: string
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       issues_meta: {
         Row: {
           issn: string
