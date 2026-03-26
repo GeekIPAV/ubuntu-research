@@ -35,6 +35,11 @@ import AcademiaFoundations from "./pages/academia/AcademiaFoundations";
 import AcademiaTimeline from "./pages/academia/AcademiaTimeline";
 import AvaliacaoDashboard from "./pages/AvaliacaoDashboard";
 import ResetPassword from "./pages/ResetPassword";
+import RegionLatam from "./pages/regions/RegionLatam";
+import RegionAfrica from "./pages/regions/RegionAfrica";
+import RegionEurope from "./pages/regions/RegionEurope";
+import RegionAsia from "./pages/regions/RegionAsia";
+import RegionNorthAmerica from "./pages/regions/RegionNorthAmerica";
 
 const queryClient = new QueryClient();
 
@@ -71,6 +76,11 @@ const App = () => (
               <Route path="/academia/fundamentos" element={<AcademiaFoundations />} />
               <Route path="/academia/timeline" element={<AcademiaTimeline />} />
               <Route path="/avaliacao" element={<AvaliacaoDashboard />} />
+              <Route path="/rede/latam" element={<RegionLatam />} />
+              <Route path="/rede/africa" element={<RegionAfrica />} />
+              <Route path="/rede/europa" element={<RegionEurope />} />
+              <Route path="/rede/asia" element={<RegionAsia />} />
+              <Route path="/rede/america-do-norte" element={<RegionNorthAmerica />} />
             </Route>
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminHome />} />
