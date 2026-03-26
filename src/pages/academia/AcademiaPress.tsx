@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Newspaper, MapPin, Users, GraduationCap, Globe, Calendar, Mail, ExternalLink } from "lucide-react";
+import { Newspaper, MapPin, Users, GraduationCap, Globe, Calendar, Mail, ExternalLink, Facebook, Instagram, Youtube, Linkedin } from "lucide-react";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
@@ -92,6 +92,33 @@ export default function AcademiaPress() {
                 <div>
                   <p className="text-sm font-medium text-foreground">{res.title}</p>
                   <p className="text-xs text-muted-foreground">{res.type}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* Redes Sociais */}
+        <section className="mb-12">
+          <h2 className="font-display text-xl font-semibold text-foreground mb-5">Redes Sociais</h2>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {[
+              { icon: Facebook, label: "Facebook", url: "https://www.facebook.com/academialideresubuntu", handle: "@academialideresubuntu" },
+              { icon: Instagram, label: "Instagram", url: "https://www.instagram.com/academialideresubuntu", handle: "@academialideresubuntu" },
+              { icon: Youtube, label: "YouTube", url: "https://www.youtube.com/@academialideresubuntu", handle: "Academia de Líderes Ubuntu" },
+              { icon: Linkedin, label: "LinkedIn", url: "https://www.linkedin.com/company/academia-de-lideres-ubuntu", handle: "Academia de Líderes Ubuntu" },
+            ].map((social) => (
+              <a
+                key={social.label}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 hover:bg-accent/50 transition-colors group"
+              >
+                <social.icon className="h-5 w-5 text-muted-foreground group-hover:text-primary shrink-0" />
+                <div>
+                  <p className="text-sm font-medium text-foreground">{social.label}</p>
+                  <p className="text-xs text-muted-foreground">{social.handle}</p>
                 </div>
               </a>
             ))}
