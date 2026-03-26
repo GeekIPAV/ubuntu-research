@@ -43,7 +43,7 @@ const academiaItems = [
 ];
 
 const conhecimentoItems = [
-  { title: "Publicações", url: "/", icon: BookOpen },
+  { title: "Publicações", url: "/publicacoes", icon: BookOpen },
   { title: "Fundamentos", url: "/academia/fundamentos", icon: Heart },
   { title: "Metodologia", url: "/academia/metodologia", icon: Compass },
   { title: "Educação Não-Formal", url: "/academia/educacao-nao-formal", icon: BookMarked },
