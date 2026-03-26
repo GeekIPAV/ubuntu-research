@@ -54,6 +54,8 @@
     --spine: 35 14% 85%;
     --tag-bg: 38 20% 92%;
     --tag-fg: 30 15% 32%;
+    --accent-warm: 36 82% 56%;
+    --accent-warm-foreground: 36 90% 15%;
   }
 
   .dark {
@@ -102,6 +104,8 @@
     --spine: 30 8% 20%;
     --tag-bg: 30 8% 16%;
     --tag-fg: 35 12% 65%;
+    --accent-warm: 36 82% 56%;
+    --accent-warm-foreground: 36 90% 90%;
   }
 }
 

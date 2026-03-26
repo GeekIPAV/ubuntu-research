@@ -1,7 +1,19 @@
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useI18n } from "@/hooks/use-i18n";
+
+const chapters = [
+  { name: { pt: "África", en: "Africa" }, url: "/rede/africa", color: "#E07B39" },
+  { name: { pt: "América Latina", en: "Latin America" }, url: "/rede/latam", color: "#E8A838" },
+  { name: { pt: "Europa", en: "Europe" }, url: "/rede/europa", color: "#3B82F6" },
+  { name: { pt: "Ásia-Pacífico", en: "Asia-Pacific" }, url: "/rede/asia", color: "#10B981" },
+  { name: { pt: "América do Norte", en: "North America" }, url: "/rede/america-do-norte", color: "#8B5CF6" },
+];
 
 export function NetworkRegionalChapters() {
+  const { tx } = useI18n();
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 12 }}
@@ -14,19 +26,29 @@ export function NetworkRegionalChapters() {
       </div>
 
       <div className="rounded-xl border border-border bg-card p-6">
-        <p className="text-sm text-foreground/80 leading-relaxed mb-4">
-          Regional Chapters play a central and indispensable <strong>operational role</strong>. Being <strong>autonomous in their internal governance</strong>, they are <strong>the bridge with the UGN Fellows</strong>, ensuring coherence and quality, and facilitating the <strong>flow of information</strong>, the exchange of <strong>best practices</strong>, and the <strong>consistent application of the Ubuntu methodology</strong>.
-        </p>
         <p className="text-sm text-foreground/80 leading-relaxed mb-6">
-          That's how UGN maintains a dynamic, responsive, and locally <strong>rooted presence</strong>, allowing initiatives to adapt to regional contexts while remaining faithful to the shared principles and standards of the methodology.
+          {tx(
+            "Os Regional Chapters desempenham um papel operacional central e indispensável. Autónomos na sua governação interna, são a ponte com os UGN Fellows, garantindo coerência e qualidade.",
+            "Regional Chapters play a central and indispensable operational role. Being autonomous in their internal governance, they are the bridge with the UGN Fellows, ensuring coherence and quality."
+          )}
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          {["Africa", "Latam", "Europe", "Asia", "North America"].map((ch) => (
-            <div key={ch} className="rounded-lg border border-border bg-muted/30 p-3 text-center">
-              <span className="font-display text-sm font-semibold text-foreground">{ch}</span>
+          {chapters.map((ch) => (
+            <Link
+              key={ch.url}
+              to={ch.url}
+              className="rounded-lg border border-border bg-muted/30 p-3 text-center hover:shadow-md transition-all group"
+            >
+              <div
+                className="w-3 h-3 rounded-full mx-auto mb-2"
+                style={{ backgroundColor: ch.color }}
+              />
+              <span className="font-display text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                {tx(ch.name.pt, ch.name.en)}
+              </span>
               <span className="block text-[10px] text-muted-foreground mt-0.5">Chapter</span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
