@@ -14,24 +14,24 @@ export function PublicLayout() {
       <div className="min-h-screen flex w-full">
         <PublicSidebar />
         <div className="flex-1 flex flex-col min-w-0">
-          <header className="h-12 flex items-center justify-between border-b border-border px-4 shrink-0">
-            <div className="flex items-center gap-2">
+          <header className="h-11 flex items-center justify-between border-b border-border px-4 shrink-0 bg-background/80 backdrop-blur-sm sticky top-0 z-30">
+            <div className="flex items-center gap-3">
               <SidebarTrigger />
-              <span className="font-display text-sm font-medium text-foreground">
-                Ubuntu
+              <span className="font-display text-sm font-medium text-foreground tracking-tight">
+                Ubuntu Research
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 onClick={toggleTheme}
-                className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:bg-muted/50 transition-colors text-foreground"
+                className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-muted/60 transition-colors text-muted-foreground hover:text-foreground"
                 title={theme === "light" ? "Modo escuro" : "Modo claro"}
               >
                 {theme === "light" ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
               </button>
               <button
                 onClick={() => setLang(lang === "pt" ? "en" : "pt")}
-                className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border border-border hover:bg-muted/50 transition-colors text-foreground"
+                className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] px-2.5 py-1.5 rounded-md hover:bg-muted/60 transition-colors text-muted-foreground hover:text-foreground"
                 title={lang === "pt" ? "Switch to English" : "Mudar para Português"}
               >
                 <Globe className="w-3.5 h-3.5" />

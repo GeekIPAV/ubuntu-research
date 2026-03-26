@@ -84,28 +84,30 @@ export function PublicSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader className="border-b border-sidebar-border pb-3">
-        <div className="flex items-center gap-2 px-1">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground font-display font-semibold text-sm">
+      <SidebarHeader className="border-b border-sidebar-border pb-4 pt-1">
+        <div className="flex items-center gap-2.5 px-1">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-foreground text-background font-display font-semibold text-sm tracking-tight">
             U
           </div>
           {!collapsed && (
             <div className="flex flex-col leading-tight">
-              <span className="font-display text-sm font-semibold text-sidebar-foreground">
-                Ubuntu
+              <span className="font-display text-[13px] font-semibold text-sidebar-foreground tracking-tight">
+                Ubuntu Research
               </span>
-              <span className="text-[10px] text-muted-foreground">
-                Revista & Academia
+              <span className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground font-medium">
+                Portal Académico
               </span>
             </div>
           )}
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="pt-1">
         {sidebarGroups.map((group) => (
-          <SidebarGroup key={group.label}>
-            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+          <SidebarGroup key={group.label} className="py-1">
+            <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.1em] font-bold text-muted-foreground/70 px-3 mb-0.5">
+              {group.label}
+            </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {group.items.map((item) => (
@@ -114,10 +116,10 @@ export function PublicSidebar() {
                       <NavLink
                         to={item.url}
                         end
-                        className="hover:bg-sidebar-accent/50"
+                        className="hover:bg-sidebar-accent/60 transition-colors text-[13px]"
                         activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
                       >
-                        <item.icon className="h-4 w-4" />
+                        <item.icon className="h-4 w-4 opacity-60" />
                         {!collapsed && <span>{item.title}</span>}
                       </NavLink>
                     </SidebarMenuButton>
@@ -129,16 +131,16 @@ export function PublicSidebar() {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border pt-2">
+      <SidebarFooter className="border-t border-sidebar-border pt-3">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={location.pathname.startsWith("/admin")}>
               <NavLink
                 to="/admin"
-                className="hover:bg-sidebar-accent/50"
+                className="hover:bg-sidebar-accent/60 transition-colors text-[13px]"
                 activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
               >
-                <Settings className="h-4 w-4" />
+                <Settings className="h-4 w-4 opacity-60" />
                 {!collapsed && <span>Backoffice</span>}
               </NavLink>
             </SidebarMenuButton>
