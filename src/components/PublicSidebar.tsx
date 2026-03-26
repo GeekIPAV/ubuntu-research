@@ -1,92 +1,69 @@
 import {
-  Home,
-  BookOpen,
-  GraduationCap,
-  FlaskConical,
-  ScrollText,
-  Compass,
-  Award,
-  BarChart3,
-  Newspaper,
-  Settings,
-  ClipboardCheck,
-  Users,
-  Globe,
-  FolderOpen,
-  ShieldCheck,
-  Handshake,
-  Heart,
-  LayoutGrid,
-  BookMarked,
-  Clock,
+  Home, BookOpen, GraduationCap, FlaskConical, ScrollText, Compass, Award,
+  BarChart3, Newspaper, Settings, ClipboardCheck, Users, Globe, FolderOpen,
+  ShieldCheck, Handshake, Heart, LayoutGrid, BookMarked, Clock, Languages,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
+import { useI18n } from "@/hooks/use-i18n";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarHeader,
-  SidebarFooter,
-  useSidebar,
+  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent,
+  SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
+  SidebarHeader, SidebarFooter, useSidebar,
 } from "@/components/ui/sidebar";
-
-const homeItem = [
-  { title: "Início", url: "/", icon: Home },
-];
-
-const academiaItems = [
-  { title: "Sobre", url: "/academia", icon: GraduationCap },
-  { title: "Manifesto Ubuntu", url: "/academia/manifesto", icon: ScrollText },
-  { title: "Equipa", url: "/academia/equipa", icon: Users },
-  { title: "Conselho Científico", url: "/academia/conselho-cientifico", icon: FlaskConical },
-];
-
-const conhecimentoItems = [
-  { title: "Publicações", url: "/publicacoes", icon: BookOpen },
-  { title: "Fundamentos", url: "/academia/fundamentos", icon: Heart },
-  { title: "Metodologia", url: "/academia/metodologia", icon: Compass },
-  { title: "Educação Não-Formal", url: "/academia/educacao-nao-formal", icon: BookMarked },
-  { title: "Formatos", url: "/academia/formatos", icon: LayoutGrid },
-  { title: "Recursos", url: "/academia/recursos", icon: FolderOpen },
-];
-
-const resultadosItems = [
-  { title: "Impacto", url: "/academia/impacto", icon: BarChart3 },
-  { title: "Timeline", url: "/academia/timeline", icon: Clock },
-  { title: "Reconhecimento", url: "/academia/reconhecimento", icon: Award },
-  { title: "Rede Global", url: "/academia/rede", icon: Globe },
-  { title: "Cooperação", url: "/academia/cooperacao", icon: Handshake },
-];
-
-const ferramentasItems = [
-  { title: "Avaliação", url: "/avaliacao", icon: ClipboardCheck },
-];
-
-const comunicacaoItems = [
-  { title: "Press Media Kit", url: "/academia/press", icon: Newspaper },
-  { title: "Propriedade Intelectual", url: "/academia/propriedade-intelectual", icon: ShieldCheck },
-];
-
-const sidebarGroups = [
-  { label: "", items: homeItem },
-  { label: "Academia", items: academiaItems },
-  { label: "Conhecimento", items: conhecimentoItems },
-  { label: "Resultados", items: resultadosItems },
-  { label: "Ferramentas", items: ferramentasItems },
-  { label: "Comunicação", items: comunicacaoItems },
-];
 
 export function PublicSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const location = useLocation();
+  const { lang, setLang, tx } = useI18n();
   const isActive = (path: string) => location.pathname === path;
+
+  const homeItem = [
+    { title: tx("Início", "Home"), url: "/", icon: Home },
+  ];
+
+  const academiaItems = [
+    { title: tx("Sobre", "About"), url: "/academia", icon: GraduationCap },
+    { title: tx("Manifesto Ubuntu", "Ubuntu Manifesto"), url: "/academia/manifesto", icon: ScrollText },
+    { title: tx("Equipa", "Team"), url: "/academia/equipa", icon: Users },
+    { title: tx("Conselho Científico", "Scientific Council"), url: "/academia/conselho-cientifico", icon: FlaskConical },
+  ];
+
+  const conhecimentoItems = [
+    { title: tx("Publicações", "Publications"), url: "/publicacoes", icon: BookOpen },
+    { title: tx("Fundamentos", "Foundations"), url: "/academia/fundamentos", icon: Heart },
+    { title: tx("Metodologia", "Methodology"), url: "/academia/metodologia", icon: Compass },
+    { title: tx("Educação Não-Formal", "Non-Formal Education"), url: "/academia/educacao-nao-formal", icon: BookMarked },
+    { title: tx("Formatos", "Formats"), url: "/academia/formatos", icon: LayoutGrid },
+    { title: tx("Recursos", "Resources"), url: "/academia/recursos", icon: FolderOpen },
+  ];
+
+  const resultadosItems = [
+    { title: tx("Impacto", "Impact"), url: "/academia/impacto", icon: BarChart3 },
+    { title: "Timeline", url: "/academia/timeline", icon: Clock },
+    { title: tx("Reconhecimento", "Recognition"), url: "/academia/reconhecimento", icon: Award },
+    { title: tx("Rede Global", "Global Network"), url: "/academia/rede", icon: Globe },
+    { title: tx("Cooperação", "Cooperation"), url: "/academia/cooperacao", icon: Handshake },
+  ];
+
+  const ferramentasItems = [
+    { title: tx("Avaliação", "Assessment"), url: "/avaliacao", icon: ClipboardCheck },
+  ];
+
+  const comunicacaoItems = [
+    { title: "Press Media Kit", url: "/academia/press", icon: Newspaper },
+    { title: tx("Propriedade Intelectual", "Intellectual Property"), url: "/academia/propriedade-intelectual", icon: ShieldCheck },
+  ];
+
+  const sidebarGroups = [
+    { label: "", items: homeItem },
+    { label: tx("Academia", "Academy"), items: academiaItems },
+    { label: tx("Conhecimento", "Knowledge"), items: conhecimentoItems },
+    { label: tx("Resultados", "Results"), items: resultadosItems },
+    { label: tx("Ferramentas", "Tools"), items: ferramentasItems },
+    { label: tx("Comunicação", "Communication"), items: comunicacaoItems },
+  ];
 
   return (
     <Sidebar collapsible="icon">
@@ -101,7 +78,7 @@ export function PublicSidebar() {
                 Ubuntu Research
               </span>
               <span className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground font-medium">
-                Portal Académico
+                {tx("Portal Académico", "Academic Portal")}
               </span>
             </div>
           )}
@@ -119,7 +96,7 @@ export function PublicSidebar() {
             <SidebarGroupContent>
               <SidebarMenu>
                 {group.items.map((item) => (
-                  <SidebarMenuItem key={item.title}>
+                  <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton asChild isActive={isActive(item.url)}>
                       <NavLink
                         to={item.url}
@@ -141,6 +118,19 @@ export function PublicSidebar() {
 
       <SidebarFooter className="border-t border-sidebar-border pt-3">
         <SidebarMenu>
+          {/* Language toggle */}
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+              className="hover:bg-sidebar-accent/60 transition-colors text-[13px] cursor-pointer"
+            >
+              <Languages className="h-4 w-4 opacity-60" />
+              {!collapsed && (
+                <span>{lang === "pt" ? "English" : "Português"}</span>
+              )}
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={location.pathname.startsWith("/admin")}>
               <NavLink

@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 
 type Lang = "pt" | "en";
 
@@ -6,6 +6,7 @@ interface I18nContextType {
   lang: Lang;
   setLang: (lang: Lang) => void;
   t: (key: string) => string;
+  tx: (pt: string, en: string) => string;
 }
 
 const translations: Record<string, Record<Lang, string>> = {
@@ -60,12 +61,16 @@ const I18nContext = createContext<I18nContextType | null>(null);
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("pt");
 
-  const t = (key: string): string => {
+  const t = useCallback((key: string): string => {
     return translations[key]?.[lang] ?? key;
-  };
+  }, [lang]);
+
+  const tx = useCallback((pt: string, en: string): string => {
+    return lang === "pt" ? pt : en;
+  }, [lang]);
 
   return (
-    <I18nContext.Provider value={{ lang, setLang, t }}>
+    <I18nContext.Provider value={{ lang, setLang, t, tx }}>
       {children}
     </I18nContext.Provider>
   );
