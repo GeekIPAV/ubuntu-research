@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/hooks/use-theme";
 import { HelmetProvider } from "react-helmet-async";
 import { PublicLayout } from "@/components/PublicLayout";
 import { AdminLayout } from "./components/admin/AdminLayout";
+import HomePage from "./pages/HomePage";
 import Index from "./pages/Index.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -48,7 +49,8 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route element={<PublicLayout />}>
-              <Route path="/" element={<Index />} />
+              <Route path="/" element={<HomePage />} />
+              <Route path="/publicacoes" element={<Index />} />
               <Route path="/artigo/:id" element={<ArticlePage />} />
               <Route path="/academia" element={<AcademiaAbout />} />
               <Route path="/academia/missao" element={<AcademiaMission />} />
