@@ -45,6 +45,11 @@ export function PublicSidebar() {
     { title: tx("Reconhecimento", "Recognition"), url: "/academia/reconhecimento", icon: Award },
     { title: tx("Rede Global", "Global Network"), url: "/academia/rede", icon: Globe },
     { title: tx("Cooperação", "Cooperation"), url: "/academia/cooperacao", icon: Handshake },
+    { title: tx("África", "Africa"), url: "/rede/africa", icon: Globe },
+    { title: tx("América Latina", "Latin America"), url: "/rede/latam", icon: Globe },
+    { title: tx("Europa", "Europe"), url: "/rede/europa", icon: Globe },
+    { title: tx("Ásia-Pacífico", "Asia-Pacific"), url: "/rede/asia", icon: Globe },
+    { title: tx("América do Norte", "North America"), url: "/rede/america-do-norte", icon: Globe },
   ];
 
   const ferramentasItems = [
