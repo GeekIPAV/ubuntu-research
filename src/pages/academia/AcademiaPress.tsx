@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Newspaper, MapPin, Users, GraduationCap, Globe, Calendar, Mail, ExternalLink } from "lucide-react";
+import { Newspaper, MapPin, Users, GraduationCap, Globe, Calendar, Mail, ExternalLink, Facebook, Instagram, Youtube, Linkedin } from "lucide-react";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 
