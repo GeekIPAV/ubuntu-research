@@ -41,6 +41,7 @@ import RegionEurope from "./pages/regions/RegionEurope";
 import RegionAsia from "./pages/regions/RegionAsia";
 import RegionNorthAmerica from "./pages/regions/RegionNorthAmerica";
 import AgendaPage from "./pages/AgendaPage";
+import EventPage from "./pages/EventPage";
 
 const queryClient = new QueryClient();
 
@@ -78,6 +79,7 @@ const App = () => (
               <Route path="/academia/timeline" element={<AcademiaTimeline />} />
               <Route path="/avaliacao" element={<AvaliacaoDashboard />} />
               <Route path="/agenda" element={<AgendaPage />} />
+              <Route path="/agenda/:id" element={<EventPage />} />
               <Route path="/rede/latam" element={<RegionLatam />} />
               <Route path="/rede/africa" element={<RegionAfrica />} />
               <Route path="/rede/europa" element={<RegionEurope />} />

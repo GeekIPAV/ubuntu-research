@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Calendar, MapPin, ExternalLink, Clock } from "lucide-react";
 import { format, isPast, parseISO } from "date-fns";
 import { pt } from "date-fns/locale";
+import { Link } from "react-router-dom";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { useEvents } from "@/hooks/use-events";
