@@ -106,62 +106,52 @@ export default function AgendaPage() {
                 {filtered(upcoming).map((event, i) => {
                   const regionInfo = REGION_LABELS[event.region] ?? REGION_LABELS.global;
                   return (
-                    <Link to={`/agenda/${event.id}`} key={event.id}>
-                    <motion.div
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.3, delay: i * 0.05 }}
-                      className="flex gap-4 rounded-xl border border-border bg-card p-5 hover:shadow-md hover:border-primary/30 transition-all cursor-pointer"
-                    >
-                      {/* Date block */}
-                      <div className="shrink-0 w-14 text-center">
-                        <span className="font-display text-2xl font-bold text-foreground block leading-none">
-                          {format(parseISO(event.event_date), "d")}
-                        </span>
-                        <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                          {format(parseISO(event.event_date), "MMM", { locale: lang === "pt" ? pt : undefined })}
-                        </span>
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span
-                            className="inline-block w-2 h-2 rounded-full shrink-0"
-                            style={{ backgroundColor: regionInfo.color }}
-                          />
-                          <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: regionInfo.color }}>
-                            {tx(regionInfo.pt, regionInfo.en)}
+                    <Link to={`/agenda/${event.id}`} key={event.id} className="block">
+                      <motion.div
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: i * 0.05 }}
+                        className="flex gap-4 rounded-xl border border-border bg-card p-5 hover:shadow-md hover:border-primary/30 transition-all cursor-pointer"
+                      >
+                        <div className="shrink-0 w-14 text-center">
+                          <span className="font-display text-2xl font-bold text-foreground block leading-none">
+                            {format(parseISO(event.event_date), "d")}
+                          </span>
+                          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                            {format(parseISO(event.event_date), "MMM", { locale: lang === "pt" ? pt : undefined })}
                           </span>
                         </div>
-                        <h3 className="text-sm font-semibold text-foreground mb-1 truncate">
-                          {lang === "pt" ? event.title_pt : event.title_en}
-                        </h3>
-                        <p className="text-xs text-muted-foreground line-clamp-2">
-                          {lang === "pt" ? event.description_pt : event.description_en}
-                        </p>
-                        <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
-                          <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3" /> {event.location}
-                          </span>
-                          <span>
-                            {formatDate(event.event_date)}
-                            {event.end_date && ` — ${formatDate(event.end_date)}`}
-                          </span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="inline-block w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: regionInfo.color }} />
+                            <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: regionInfo.color }}>
+                              {tx(regionInfo.pt, regionInfo.en)}
+                            </span>
+                          </div>
+                          <h3 className="text-sm font-semibold text-foreground mb-1 truncate">
+                            {lang === "pt" ? event.title_pt : event.title_en}
+                          </h3>
+                          <p className="text-xs text-muted-foreground line-clamp-2">
+                            {lang === "pt" ? event.description_pt : event.description_en}
+                          </p>
+                          <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="h-3 w-3" /> {event.location}
+                            </span>
+                            <span>
+                              {formatDate(event.event_date)}
+                              {event.end_date && ` — ${formatDate(event.end_date)}`}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-
-                      {event.external_url && (
-                        <a
-                          href={event.external_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="shrink-0 self-center text-primary hover:text-primary/70"
-                        >
-                          <ExternalLink className="h-4 w-4" />
-                        </a>
-                      )}
-                    </motion.div>
+                        {event.external_url && (
+                          <span className="shrink-0 self-center text-primary">
+                            <ExternalLink className="h-4 w-4" />
+                          </span>
+                        )}
+                      </motion.div>
                     </Link>
+                  );
                 })}
               </div>
             )}
@@ -179,23 +169,19 @@ export default function AgendaPage() {
                   {filtered(past).map((event) => {
                     const regionInfo = REGION_LABELS[event.region] ?? REGION_LABELS.global;
                     return (
-                      <div
-                        key={event.id}
-                        className="flex items-center gap-4 rounded-lg border border-border bg-muted/30 p-3 opacity-70"
-                      >
-                        <span
-                          className="w-2 h-2 rounded-full shrink-0"
-                          style={{ backgroundColor: regionInfo.color }}
-                        />
-                        <div className="flex-1 min-w-0">
-                          <span className="text-sm text-foreground truncate block">
-                            {lang === "pt" ? event.title_pt : event.title_en}
-                          </span>
-                          <span className="text-xs text-muted-foreground">
-                            {event.location} · {formatDate(event.event_date)}
-                          </span>
+                      <Link to={`/agenda/${event.id}`} key={event.id} className="block">
+                        <div className="flex items-center gap-4 rounded-lg border border-border bg-muted/30 p-3 opacity-70 hover:opacity-100 transition-opacity cursor-pointer">
+                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: regionInfo.color }} />
+                          <div className="flex-1 min-w-0">
+                            <span className="text-sm text-foreground truncate block">
+                              {lang === "pt" ? event.title_pt : event.title_en}
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {event.location} · {formatDate(event.event_date)}
+                            </span>
+                          </div>
                         </div>
-                      </div>
+                      </Link>
                     );
                   })}
                 </div>
