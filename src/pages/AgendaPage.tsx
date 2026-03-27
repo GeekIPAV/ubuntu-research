@@ -106,12 +106,12 @@ export default function AgendaPage() {
                 {filtered(upcoming).map((event, i) => {
                   const regionInfo = REGION_LABELS[event.region] ?? REGION_LABELS.global;
                   return (
+                    <Link to={`/agenda/${event.id}`} key={event.id}>
                     <motion.div
-                      key={event.id}
                       initial={{ opacity: 0, x: -12 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.3, delay: i * 0.05 }}
-                      className="flex gap-4 rounded-xl border border-border bg-card p-5 hover:shadow-md transition-shadow"
+                      className="flex gap-4 rounded-xl border border-border bg-card p-5 hover:shadow-md hover:border-primary/30 transition-all cursor-pointer"
                     >
                       {/* Date block */}
                       <div className="shrink-0 w-14 text-center">
@@ -161,7 +161,7 @@ export default function AgendaPage() {
                         </a>
                       )}
                     </motion.div>
-                  );
+                    </Link>
                 })}
               </div>
             )}
