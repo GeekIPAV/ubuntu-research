@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound.tsx";
 import AdminHome from "./pages/admin/AdminHome";
 import AdminArticlesTable from "./pages/admin/AdminArticlesTable";
 import AdminIssuesTable from "./pages/admin/AdminIssuesTable";
+import AdminCoursesTable from "./pages/admin/AdminCoursesTable";
 import AcademiaAbout from "./pages/academia/AcademiaAbout";
 import AcademiaMission from "./pages/academia/AcademiaMission";
 import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
@@ -94,6 +95,7 @@ const App = () => (
               <Route index element={<AdminHome />} />
               <Route path="articles" element={<AdminArticlesTable />} />
               <Route path="issues" element={<AdminIssuesTable />} />
+              <Route path="courses" element={<AdminCoursesTable />} />
             </Route>
             <Route path="/reset-password" element={<ResetPassword />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
