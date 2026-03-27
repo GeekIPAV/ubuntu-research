@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound.tsx";
 import AdminHome from "./pages/admin/AdminHome";
 import AdminArticlesTable from "./pages/admin/AdminArticlesTable";
 import AdminIssuesTable from "./pages/admin/AdminIssuesTable";
+import AdminCoursesTable from "./pages/admin/AdminCoursesTable";
 import AcademiaAbout from "./pages/academia/AcademiaAbout";
 import AcademiaMission from "./pages/academia/AcademiaMission";
 import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
@@ -42,6 +43,8 @@ import RegionAsia from "./pages/regions/RegionAsia";
 import RegionNorthAmerica from "./pages/regions/RegionNorthAmerica";
 import AgendaPage from "./pages/AgendaPage";
 import EventPage from "./pages/EventPage";
+import CoursesPage from "./pages/elearning/CoursesPage";
+import CourseDetailPage from "./pages/elearning/CourseDetailPage";
 
 const queryClient = new QueryClient();
 
@@ -80,6 +83,8 @@ const App = () => (
               <Route path="/avaliacao" element={<AvaliacaoDashboard />} />
               <Route path="/agenda" element={<AgendaPage />} />
               <Route path="/agenda/:id" element={<EventPage />} />
+              <Route path="/elearning" element={<CoursesPage />} />
+              <Route path="/elearning/:id" element={<CourseDetailPage />} />
               <Route path="/rede/latam" element={<RegionLatam />} />
               <Route path="/rede/africa" element={<RegionAfrica />} />
               <Route path="/rede/europa" element={<RegionEurope />} />
@@ -90,6 +95,7 @@ const App = () => (
               <Route index element={<AdminHome />} />
               <Route path="articles" element={<AdminArticlesTable />} />
               <Route path="issues" element={<AdminIssuesTable />} />
+              <Route path="courses" element={<AdminCoursesTable />} />
             </Route>
             <Route path="/reset-password" element={<ResetPassword />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
