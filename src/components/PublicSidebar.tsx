@@ -156,6 +156,7 @@ export function PublicSidebar() {
       label: tx("Ferramentas", "Tools"),
       collapsible: true,
       items: [
+        { title: tx("E-Learning", "E-Learning"), url: "/elearning", icon: BookOpen },
         { title: tx("Agenda", "Agenda"), url: "/agenda", icon: Calendar },
         { title: tx("Avaliação", "Assessment"), url: "/avaliacao", icon: ClipboardCheck },
       ],
