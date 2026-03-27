@@ -152,6 +152,118 @@ export type Database = {
         }
         Relationships: []
       }
+      course_enrollments: {
+        Row: {
+          course_id: string
+          enrolled_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          course_id: string
+          enrolled_at?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          course_id?: string
+          enrolled_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_enrollments_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_modules: {
+        Row: {
+          course_id: string
+          created_at: string
+          description_en: string
+          description_pt: string
+          id: string
+          sort_order: number
+          title_en: string
+          title_pt: string
+          updated_at: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          id?: string
+          sort_order?: number
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          id?: string
+          sort_order?: number
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_modules_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          created_at: string
+          description_en: string
+          description_pt: string
+          id: string
+          published: boolean
+          sort_order: number
+          thumbnail_url: string | null
+          title_en: string
+          title_pt: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          id?: string
+          published?: boolean
+          sort_order?: number
+          thumbnail_url?: string | null
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          id?: string
+          published?: boolean
+          sort_order?: number
+          thumbnail_url?: string | null
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           created_at: string
@@ -224,6 +336,100 @@ export type Database = {
         }
         Relationships: []
       }
+      module_lessons: {
+        Row: {
+          content_en: string
+          content_pt: string
+          created_at: string
+          duration_minutes: number
+          id: string
+          module_id: string
+          sort_order: number
+          title_en: string
+          title_pt: string
+          updated_at: string
+          video_url: string | null
+        }
+        Insert: {
+          content_en?: string
+          content_pt?: string
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          module_id: string
+          sort_order?: number
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Update: {
+          content_en?: string
+          content_pt?: string
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          module_id?: string
+          sort_order?: number
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "module_lessons_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      module_quizzes: {
+        Row: {
+          correct_option_index: number
+          created_at: string
+          id: string
+          module_id: string
+          options_en: string[]
+          options_pt: string[]
+          question_en: string
+          question_pt: string
+          sort_order: number
+        }
+        Insert: {
+          correct_option_index?: number
+          created_at?: string
+          id?: string
+          module_id: string
+          options_en?: string[]
+          options_pt?: string[]
+          question_en?: string
+          question_pt?: string
+          sort_order?: number
+        }
+        Update: {
+          correct_option_index?: number
+          created_at?: string
+          id?: string
+          module_id?: string
+          options_en?: string[]
+          options_pt?: string[]
+          question_en?: string
+          question_pt?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "module_quizzes_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       resources: {
         Row: {
           category: string
@@ -265,6 +471,70 @@ export type Database = {
           url?: string
         }
         Relationships: []
+      }
+      user_lesson_progress: {
+        Row: {
+          completed_at: string
+          id: string
+          lesson_id: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string
+          id?: string
+          lesson_id: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          id?: string
+          lesson_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_lesson_progress_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "module_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_quiz_results: {
+        Row: {
+          completed_at: string
+          correct: boolean
+          id: string
+          quiz_id: string
+          selected_option: number
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string
+          correct?: boolean
+          id?: string
+          quiz_id: string
+          selected_option: number
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          correct?: boolean
+          id?: string
+          quiz_id?: string
+          selected_option?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_quiz_results_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "module_quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
