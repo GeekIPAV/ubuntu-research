@@ -27,6 +27,7 @@ function ModuleSection({ moduleId, courseId, index, isEnrolled }: { moduleId: st
   const { tx, lang } = useI18n();
   const { data: lessons } = useModuleLessons(moduleId);
   const { data: quizzes } = useModuleQuizzes(moduleId);
+  const { data: resources } = useModuleResources(moduleId);
   const { data: progress } = useLessonProgress(courseId);
   const { data: quizResults } = useQuizResults(moduleId);
   const markComplete = useMarkLessonComplete();
