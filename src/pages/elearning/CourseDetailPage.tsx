@@ -23,7 +23,7 @@ function LessonContent({ lessonId, courseId }: { lessonId: string; courseId: str
   return null; // Handled inline in the module component
 }
 
-function ModuleSection({ moduleId, courseId, index, isEnrolled }: { moduleId: string; courseId: string; index: number; isEnrolled: boolean }) {
+function ModuleSection({ moduleId, courseId, index, isEnrolled, moduleVideoUrl }: { moduleId: string; courseId: string; index: number; isEnrolled: boolean; moduleVideoUrl?: string | null }) {
   const { tx, lang } = useI18n();
   const { data: lessons } = useModuleLessons(moduleId);
   const { data: quizzes } = useModuleQuizzes(moduleId);
@@ -80,7 +80,49 @@ function ModuleSection({ moduleId, courseId, index, isEnrolled }: { moduleId: st
         </div>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="pl-4 border-l-2 border-border ml-6 mt-2 space-y-1">
+        <div className="pl-4 border-l-2 border-border ml-6 mt-2 space-y-2">
+          {/* Module Video */}
+          {moduleVideoUrl && (
+            <div className="rounded-lg overflow-hidden border border-border bg-card mb-2">
+              <div className="flex items-center gap-2 px-3 py-2 bg-muted/30 border-b border-border">
+                <Video className="h-4 w-4 text-primary" />
+                <span className="text-xs font-medium text-foreground">{tx("Vídeo do Módulo", "Module Video")}</span>
+              </div>
+              <div className="aspect-video">
+                <iframe
+                  src={moduleVideoUrl.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/")}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Module Resources (PDFs) */}
+          {(resources ?? []).length > 0 && (
+            <div className="rounded-lg border border-border bg-card mb-2">
+              <div className="flex items-center gap-2 px-3 py-2 bg-muted/30 border-b border-border">
+                <FileDown className="h-4 w-4 text-primary" />
+                <span className="text-xs font-medium text-foreground">{tx("Recursos", "Resources")}</span>
+              </div>
+              <div className="p-2 space-y-1">
+                {(resources ?? []).map((res) => (
+                  <a
+                    key={res.id}
+                    href={res.file_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm hover:bg-muted/50 transition-colors text-foreground"
+                  >
+                    <FileDown className="h-4 w-4 text-primary shrink-0" />
+                    <span className="truncate">{res.title}</span>
+                    <span className="text-[10px] uppercase text-muted-foreground ml-auto px-1.5 py-0.5 rounded bg-muted">{res.file_type}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
           {(lessons ?? []).map((lesson) => {
             const isCompleted = completedLessonIds.has(lesson.id);
             const isActive = activeLesson === lesson.id;
@@ -341,6 +383,7 @@ export default function CourseDetailPage() {
                 courseId={id!}
                 index={i}
                 isEnrolled={isEnrolled}
+                moduleVideoUrl={(mod as any).video_url}
               />
             </div>
           ))}
