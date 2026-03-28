@@ -163,7 +163,7 @@ export default function AdminCoursesTable() {
             {expandedCourse === course.id && (
               <div className="border-t border-border p-3 pl-8 space-y-2">
                 <button
-                  onClick={() => { setEditing({ type: "module", id: "new" }); setForm({ course_id: course.id, title_pt: "", title_en: "", description_pt: "", description_en: "", sort_order: modules.filter(m => m.course_id === course.id).length + 1 }); }}
+                  onClick={() => { setEditing({ type: "module", id: "new" }); setForm({ course_id: course.id, title_pt: "", title_en: "", description_pt: "", description_en: "", video_url: "", sort_order: modules.filter(m => m.course_id === course.id).length + 1 }); }}
                   className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-lg border border-dashed border-border hover:bg-muted"
                 >
                   <Plus className="h-3 w-3" /> Adicionar Módulo
@@ -175,6 +175,7 @@ export default function AdminCoursesTable() {
                       <input className={inputClass} placeholder="Título PT" value={form.title_pt ?? ""} onChange={(e) => setForm({ ...form, title_pt: e.target.value })} />
                       <input className={inputClass} placeholder="Title EN" value={form.title_en ?? ""} onChange={(e) => setForm({ ...form, title_en: e.target.value })} />
                     </div>
+                    <input className={inputClass} placeholder="URL do Vídeo (YouTube)" value={form.video_url ?? ""} onChange={(e) => setForm({ ...form, video_url: e.target.value })} />
                     <div className="flex gap-2">
                       <button onClick={saveModule} className="inline-flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg bg-primary text-primary-foreground"><Save className="h-3 w-3" /> Guardar</button>
                       <button onClick={() => setEditing(null)} className="text-xs px-3 py-1.5 rounded-lg border border-border">Cancelar</button>
