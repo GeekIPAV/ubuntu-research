@@ -269,6 +269,8 @@ export type Database = {
       }
       events: {
         Row: {
+          agenda_items: Json | null
+          cover_image_url: string | null
           created_at: string
           description_en: string
           description_pt: string
@@ -277,13 +279,18 @@ export type Database = {
           external_url: string | null
           id: string
           location: string
+          partners: Json | null
           region: string
+          registration_url: string | null
+          speakers: Json | null
           status: string
           title_en: string
           title_pt: string
           updated_at: string
         }
         Insert: {
+          agenda_items?: Json | null
+          cover_image_url?: string | null
           created_at?: string
           description_en?: string
           description_pt?: string
@@ -292,13 +299,18 @@ export type Database = {
           external_url?: string | null
           id?: string
           location?: string
+          partners?: Json | null
           region?: string
+          registration_url?: string | null
+          speakers?: Json | null
           status?: string
           title_en?: string
           title_pt?: string
           updated_at?: string
         }
         Update: {
+          agenda_items?: Json | null
+          cover_image_url?: string | null
           created_at?: string
           description_en?: string
           description_pt?: string
@@ -307,7 +319,10 @@ export type Database = {
           external_url?: string | null
           id?: string
           location?: string
+          partners?: Json | null
           region?: string
+          registration_url?: string | null
+          speakers?: Json | null
           status?: string
           title_en?: string
           title_pt?: string
