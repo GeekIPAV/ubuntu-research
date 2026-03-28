@@ -192,6 +192,7 @@ export type Database = {
           title_en: string
           title_pt: string
           updated_at: string
+          video_url: string | null
         }
         Insert: {
           course_id: string
@@ -203,6 +204,7 @@ export type Database = {
           title_en?: string
           title_pt?: string
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
           course_id?: string
@@ -214,6 +216,7 @@ export type Database = {
           title_en?: string
           title_pt?: string
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: [
           {
@@ -423,6 +426,44 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "module_quizzes_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "course_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      module_resources: {
+        Row: {
+          created_at: string
+          file_type: string
+          file_url: string
+          id: string
+          module_id: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          file_type?: string
+          file_url?: string
+          id?: string
+          module_id: string
+          sort_order?: number
+          title?: string
+        }
+        Update: {
+          created_at?: string
+          file_type?: string
+          file_url?: string
+          id?: string
+          module_id?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "module_resources_module_id_fkey"
             columns: ["module_id"]
             isOneToOne: false
             referencedRelation: "course_modules"

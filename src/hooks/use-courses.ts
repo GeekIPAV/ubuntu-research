@@ -179,6 +179,22 @@ export function useSubmitQuiz() {
   });
 }
 
+export function useModuleResources(moduleId?: string) {
+  return useQuery({
+    queryKey: ["module_resources", moduleId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("module_resources")
+        .select("*")
+        .eq("module_id", moduleId!)
+        .order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!moduleId,
+  });
+}
+
 export function useQuizResults(moduleId?: string) {
   return useQuery({
     queryKey: ["quiz_results", moduleId],
