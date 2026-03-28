@@ -1,29 +1,32 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { Plus, Trash2, Edit2, Save, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Plus, Trash2, Edit2, Save, X, ChevronDown, ChevronRight, Upload, FileDown } from "lucide-react";
 
 export default function AdminCoursesTable() {
   const [courses, setCourses] = useState<any[]>([]);
   const [modules, setModules] = useState<any[]>([]);
   const [lessons, setLessons] = useState<any[]>([]);
   const [quizzes, setQuizzes] = useState<any[]>([]);
+  const [resources, setResources] = useState<any[]>([]);
   const [expandedCourse, setExpandedCourse] = useState<string | null>(null);
   const [expandedModule, setExpandedModule] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ type: string; id: string } | null>(null);
   const [form, setForm] = useState<any>({});
 
   const load = async () => {
-    const [c, m, l, q] = await Promise.all([
+    const [c, m, l, q, r] = await Promise.all([
       supabase.from("courses").select("*").order("sort_order"),
       supabase.from("course_modules").select("*").order("sort_order"),
       supabase.from("module_lessons").select("*").order("sort_order"),
       supabase.from("module_quizzes").select("*").order("sort_order"),
+      supabase.from("module_resources").select("*").order("sort_order"),
     ]);
     setCourses(c.data ?? []);
     setModules(m.data ?? []);
     setLessons(l.data ?? []);
     setQuizzes(q.data ?? []);
+    setResources(r.data ?? []);
   };
 
   useEffect(() => { load(); }, []);
@@ -198,9 +201,10 @@ export default function AdminCoursesTable() {
 
                     {expandedModule === mod.id && (
                       <div className="border-t border-border p-2 pl-6 space-y-2">
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 flex-wrap">
                           <button onClick={() => { setEditing({ type: "lesson", id: "new" }); setForm({ module_id: mod.id, title_pt: "", title_en: "", content_pt: "", content_en: "", duration_minutes: 10, sort_order: lessons.filter(l => l.module_id === mod.id).length + 1 }); }} className="text-xs px-2 py-1 rounded border border-dashed border-border hover:bg-muted">+ Lição</button>
                           <button onClick={() => { setEditing({ type: "quiz", id: "new" }); setForm({ module_id: mod.id, question_pt: "", question_en: "", options_pt: "", options_en: "", correct_option_index: 0, sort_order: quizzes.filter(q => q.module_id === mod.id).length + 1 }); }} className="text-xs px-2 py-1 rounded border border-dashed border-border hover:bg-muted">+ Quiz</button>
+                          <button onClick={() => { setEditing({ type: "resource", id: "new" }); setForm({ module_id: mod.id, title: "", file_url: "", file_type: "pdf", sort_order: resources.filter(r => r.module_id === mod.id).length + 1 }); }} className="text-xs px-2 py-1 rounded border border-dashed border-border hover:bg-muted">+ Recurso PDF</button>
                         </div>
 
                         {editing?.type === "lesson" && (
@@ -252,6 +256,60 @@ export default function AdminCoursesTable() {
                             <div className="flex gap-1">
                               <button onClick={() => { setEditing({ type: "quiz", id: quiz.id }); setForm({ ...quiz, options_pt: quiz.options_pt?.join("|"), options_en: quiz.options_en?.join("|") }); }} className="p-0.5 rounded hover:bg-muted"><Edit2 className="h-3 w-3" /></button>
                               <button onClick={() => deleteQuiz(quiz.id)} className="p-0.5 rounded hover:bg-red-500/10 text-red-500"><Trash2 className="h-3 w-3" /></button>
+                            </div>
+                          </div>
+                        ))}
+
+                        {/* Resource edit form */}
+                        {editing?.type === "resource" && (
+                          <div className="border border-border rounded p-2 space-y-2 bg-muted/10">
+                            <input className={inputClass} placeholder="Título do recurso" value={form.title ?? ""} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+                            <input className={inputClass} placeholder="URL do ficheiro (PDF)" value={form.file_url ?? ""} onChange={(e) => setForm({ ...form, file_url: e.target.value })} />
+                            <div className="flex items-center gap-2">
+                              <select className={inputClass + " w-24"} value={form.file_type ?? "pdf"} onChange={(e) => setForm({ ...form, file_type: e.target.value })}>
+                                <option value="pdf">PDF</option>
+                                <option value="doc">DOC</option>
+                                <option value="ppt">PPT</option>
+                                <option value="link">Link</option>
+                              </select>
+                              <label className="text-xs text-muted-foreground flex items-center gap-1.5 cursor-pointer hover:text-foreground">
+                                <Upload className="h-3 w-3" />
+                                <span>Upload</span>
+                                <input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" className="hidden" onChange={async (e) => {
+                                  const file = e.target.files?.[0];
+                                  if (!file) return;
+                                  const path = `resources/${Date.now()}_${file.name}`;
+                                  const { error } = await supabase.storage.from("course-resources").upload(path, file);
+                                  if (error) { toast.error("Erro no upload"); return; }
+                                  const { data: urlData } = supabase.storage.from("course-resources").getPublicUrl(path);
+                                  setForm({ ...form, file_url: urlData.publicUrl, title: form.title || file.name });
+                                  toast.success("Ficheiro carregado!");
+                                }} />
+                              </label>
+                            </div>
+                            <div className="flex gap-2">
+                              <button onClick={async () => {
+                                if (editing.id === "new") {
+                                  await supabase.from("module_resources").insert(form);
+                                } else {
+                                  await supabase.from("module_resources").update(form).eq("id", editing.id);
+                                }
+                                setEditing(null);
+                                toast.success("Recurso guardado");
+                                load();
+                              }} className="text-xs px-3 py-1 rounded bg-primary text-primary-foreground">Guardar</button>
+                              <button onClick={() => setEditing(null)} className="text-xs px-3 py-1 rounded border border-border">Cancelar</button>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Resources list */}
+                        {resources.filter(r => r.module_id === mod.id).map((res) => (
+                          <div key={res.id} className="flex items-center justify-between text-xs p-1.5 rounded hover:bg-muted/30">
+                            <span className="flex items-center gap-1"><FileDown className="h-3 w-3 text-primary" /> {res.title} <span className="text-muted-foreground uppercase">({res.file_type})</span></span>
+                            <div className="flex gap-1">
+                              <button onClick={() => { setEditing({ type: "resource", id: res.id }); setForm(res); }} className="p-0.5 rounded hover:bg-muted"><Edit2 className="h-3 w-3" /></button>
+                              <button onClick={async () => { if (!confirm("Eliminar recurso?")) return; await supabase.from("module_resources").delete().eq("id", res.id); toast.success("Recurso eliminado"); load(); }} className="p-0.5 rounded hover:bg-red-500/10 text-red-500"><Trash2 className="h-3 w-3" /></button>
                             </div>
                           </div>
                         ))}
