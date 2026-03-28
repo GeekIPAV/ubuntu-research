@@ -179,7 +179,43 @@ export function useSubmitQuiz() {
   });
 }
 
+export function useModuleResources(moduleId?: string) {
+  return useQuery({
+    queryKey: ["module_resources", moduleId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("module_resources")
+        .select("*")
+        .eq("module_id", moduleId!)
+        .order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!moduleId,
+  });
+}
+
 export function useQuizResults(moduleId?: string) {
+  return useQuery({
+    queryKey: ["quiz_results", moduleId],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return [];
+      const { data: quizzes } = await supabase
+        .from("module_quizzes")
+        .select("id")
+        .eq("module_id", moduleId!);
+      if (!quizzes?.length) return [];
+      const { data } = await supabase
+        .from("user_quiz_results")
+        .select("*")
+        .eq("user_id", user.id)
+        .in("quiz_id", quizzes.map((q) => q.id));
+      return data ?? [];
+    },
+    enabled: !!moduleId,
+  });
+}
   return useQuery({
     queryKey: ["quiz_results", moduleId],
     queryFn: async () => {
