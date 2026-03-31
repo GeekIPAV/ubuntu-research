@@ -139,6 +139,7 @@ export function PublicSidebar() {
         { title: tx("Reconhecimento", "Recognition"), url: "/academia/reconhecimento", icon: Award },
         { title: tx("Rede Global", "Global Network"), url: "/academia/rede", icon: Globe },
         { title: tx("Cooperação", "Cooperation"), url: "/academia/cooperacao", icon: Handshake },
+        { title: tx("Parceiros", "Partners"), url: "/parceiros", icon: Users },
       ],
     },
     {
