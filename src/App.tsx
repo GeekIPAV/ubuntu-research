@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { I18nProvider } from "@/hooks/use-i18n";
 import { ThemeProvider } from "@/hooks/use-theme";
+import { AuthProvider } from "@/hooks/use-auth";
 import { HelmetProvider } from "react-helmet-async";
 import { PublicLayout } from "@/components/PublicLayout";
 import { AdminLayout } from "./components/admin/AdminLayout";
@@ -12,6 +13,7 @@ import HomePage from "./pages/HomePage";
 import Index from "./pages/Index.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import LoginPageRoute from "./pages/LoginPage";
 import AdminHome from "./pages/admin/AdminHome";
 import AdminArticlesTable from "./pages/admin/AdminArticlesTable";
 import AdminIssuesTable from "./pages/admin/AdminIssuesTable";
@@ -54,6 +56,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider>
     <I18nProvider>
+      <AuthProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -93,6 +96,7 @@ const App = () => (
               <Route path="/rede/asia" element={<RegionAsia />} />
               <Route path="/rede/america-do-norte" element={<RegionNorthAmerica />} />
             </Route>
+            <Route path="/login" element={<LoginPageRoute />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminHome />} />
               <Route path="articles" element={<AdminArticlesTable />} />
@@ -105,6 +109,7 @@ const App = () => (
           </Routes>
         </BrowserRouter>
       </TooltipProvider>
+      </AuthProvider>
     </I18nProvider>
     </ThemeProvider>
   </QueryClientProvider>
