@@ -86,6 +86,7 @@ const App = () => (
               <Route path="/agenda/:id" element={<EventPage />} />
               <Route path="/elearning" element={<CoursesPage />} />
               <Route path="/elearning/:id" element={<CourseDetailPage />} />
+              <Route path="/parceiros" element={<PartnersPage />} />
               <Route path="/rede/latam" element={<RegionLatam />} />
               <Route path="/rede/africa" element={<RegionAfrica />} />
               <Route path="/rede/europa" element={<RegionEurope />} />
