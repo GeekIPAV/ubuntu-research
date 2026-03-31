@@ -1,45 +1,20 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import type { Session } from "@supabase/supabase-js";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Lock } from "lucide-react";
-
-export function useAuth() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setSession(session);
-        setLoading(false);
-      }
-    );
-
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setLoading(false);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const signOut = async () => {
-    await supabase.auth.signOut();
-  };
-
-  return { session, loading, signOut };
-}
+import { useI18n } from "@/hooks/use-i18n";
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [forgotPassword, setForgotPassword] = useState(false);
   const { toast } = useToast();
+  const { tx } = useI18n();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,18 +26,37 @@ export function LoginPage() {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast({ title: "Email enviado", description: "Verifica a tua caixa de entrada para repor a password." });
+        toast({
+          title: tx("Email enviado", "Email sent"),
+          description: tx(
+            "Verifica a tua caixa de entrada para repor a password.",
+            "Check your inbox for the reset link."
+          ),
+        });
         setForgotPassword(false);
       } else if (isSignUp) {
-        const { error } = await supabase.auth.signUp({ email, password });
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { full_name: fullName },
+            emailRedirectTo: window.location.origin,
+          },
+        });
         if (error) throw error;
-        toast({ title: "Conta criada", description: "Verifica o teu email para confirmar a conta." });
+        toast({
+          title: tx("Conta criada", "Account created"),
+          description: tx(
+            "Verifica o teu email para confirmar a conta.",
+            "Check your email to confirm your account."
+          ),
+        });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
     } catch (err: any) {
-      toast({ title: "Erro", description: err.message, variant: "destructive" });
+      toast({ title: tx("Erro", "Error"), description: err.message, variant: "destructive" });
     } finally {
       setSubmitting(false);
     }
@@ -76,18 +70,29 @@ export function LoginPage() {
             <Lock className="h-5 w-5" />
           </div>
           <h1 className="font-display text-xl font-semibold text-foreground">
-            {forgotPassword ? "Repor password" : "Backoffice"}
-          </h1>
-          <p className="text-sm text-muted-foreground mt-1">
             {forgotPassword
-              ? "Insere o teu email para receber um link de reposição."
+              ? tx("Repor password", "Reset password")
+              : tx("Academia Ubuntu", "Ubuntu Academy")}
+          </h1>
+          <p className="text-sm text-muted-foreground mt-1 text-center">
+            {forgotPassword
+              ? tx("Insere o teu email para receber um link de reposição.", "Enter your email to receive a reset link.")
               : isSignUp
-                ? "Cria uma conta para aceder ao backoffice."
-                : "Inicia sessão para aceder ao backoffice."}
+                ? tx("Cria uma conta para aceder à plataforma.", "Create an account to access the platform.")
+                : tx("Inicia sessão para continuar.", "Sign in to continue.")}
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {isSignUp && !forgotPassword && (
+            <Input
+              type="text"
+              placeholder={tx("Nome completo", "Full name")}
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              required
+            />
+          )}
           <Input
             type="email"
             placeholder="Email"
@@ -107,12 +112,12 @@ export function LoginPage() {
           )}
           <Button type="submit" className="w-full" disabled={submitting}>
             {submitting
-              ? "A processar..."
+              ? tx("A processar...", "Processing...")
               : forgotPassword
-                ? "Enviar link"
+                ? tx("Enviar link", "Send link")
                 : isSignUp
-                  ? "Criar conta"
-                  : "Entrar"}
+                  ? tx("Criar conta", "Create account")
+                  : tx("Entrar", "Sign in")}
           </Button>
         </form>
 
@@ -123,7 +128,7 @@ export function LoginPage() {
               onClick={() => setForgotPassword(true)}
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
-              Esqueci a password
+              {tx("Esqueci a password", "Forgot password")}
             </button>
           )}
           <div>
@@ -132,7 +137,9 @@ export function LoginPage() {
               onClick={() => { setIsSignUp(!isSignUp); setForgotPassword(false); }}
               className="text-xs text-primary hover:text-primary/80 transition-colors"
             >
-              {isSignUp ? "Já tenho conta — Entrar" : "Criar nova conta"}
+              {isSignUp
+                ? tx("Já tenho conta — Entrar", "Already have an account — Sign in")
+                : tx("Criar nova conta", "Create new account")}
             </button>
           </div>
           {forgotPassword && (
@@ -141,7 +148,7 @@ export function LoginPage() {
               onClick={() => setForgotPassword(false)}
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
-              Voltar ao login
+              {tx("Voltar ao login", "Back to login")}
             </button>
           )}
         </div>
