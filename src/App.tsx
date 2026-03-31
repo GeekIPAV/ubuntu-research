@@ -45,6 +45,7 @@ import AgendaPage from "./pages/AgendaPage";
 import EventPage from "./pages/EventPage";
 import CoursesPage from "./pages/elearning/CoursesPage";
 import CourseDetailPage from "./pages/elearning/CourseDetailPage";
+import PartnersPage from "./pages/PartnersPage";
 
 const queryClient = new QueryClient();
 
