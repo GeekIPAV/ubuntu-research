@@ -552,6 +552,33 @@ export type Database = {
         }
         Relationships: []
       }
+      site_content: {
+        Row: {
+          content_en: string
+          content_key: string
+          content_pt: string
+          id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          content_en?: string
+          content_key: string
+          content_pt?: string
+          id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          content_en?: string
+          content_key?: string
+          content_pt?: string
+          id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       user_lesson_progress: {
         Row: {
           completed_at: string
