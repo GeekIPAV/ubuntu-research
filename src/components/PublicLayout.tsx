@@ -92,6 +92,10 @@ export function PublicLayout() {
                       <p className="text-[10px] uppercase tracking-wider text-primary font-semibold">{roleLabel}</p>
                     </div>
                     <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => navigate("/perfil")} className="text-xs">
+                      <User className="w-3 h-3 mr-2" />
+                      {tx("O meu Perfil", "My Profile")}
+                    </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigate("/admin")} className="text-xs">
                       Backoffice
                     </DropdownMenuItem>
