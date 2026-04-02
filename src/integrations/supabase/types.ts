@@ -489,23 +489,35 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          birth_date: string | null
+          city: string
+          country: string
           created_at: string
           full_name: string
           id: string
+          organization: string
           updated_at: string
         }
         Insert: {
           avatar_url?: string | null
+          birth_date?: string | null
+          city?: string
+          country?: string
           created_at?: string
           full_name?: string
           id: string
+          organization?: string
           updated_at?: string
         }
         Update: {
           avatar_url?: string | null
+          birth_date?: string | null
+          city?: string
+          country?: string
           created_at?: string
           full_name?: string
           id?: string
+          organization?: string
           updated_at?: string
         }
         Relationships: []

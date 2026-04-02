@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { User, Save, Camera, Shield } from "lucide-react";
+import { User, Save, Camera, Shield, Building, MapPin, Calendar } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { PageHead } from "@/components/PageHead";
@@ -24,6 +24,10 @@ export default function ProfilePage() {
   const { tx } = useI18n();
   const [fullName, setFullName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [organization, setOrganization] = useState("");
+  const [birthDate, setBirthDate] = useState("");
+  const [country, setCountry] = useState("");
+  const [city, setCity] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -32,13 +36,17 @@ export default function ProfilePage() {
     if (!session?.user) return;
     supabase
       .from("profiles")
-      .select("full_name, avatar_url")
+      .select("full_name, avatar_url, organization, birth_date, country, city")
       .eq("id", session.user.id)
       .single()
       .then(({ data }) => {
         if (data) {
           setFullName(data.full_name || "");
           setAvatarUrl(data.avatar_url);
+          setOrganization((data as any).organization || "");
+          setBirthDate((data as any).birth_date || "");
+          setCountry((data as any).country || "");
+          setCity((data as any).city || "");
         }
         setLoading(false);
       });
@@ -49,7 +57,14 @@ export default function ProfilePage() {
     setSaving(true);
     const { error } = await supabase
       .from("profiles")
-      .update({ full_name: fullName, avatar_url: avatarUrl })
+      .update({
+        full_name: fullName,
+        avatar_url: avatarUrl,
+        organization,
+        birth_date: birthDate || null,
+        country,
+        city,
+      } as any)
       .eq("id", session.user.id);
     setSaving(false);
     if (error) {
@@ -149,6 +164,63 @@ export default function ProfilePage() {
                   placeholder={tx("O teu nome", "Your name")}
                   disabled={loading}
                 />
+              </div>
+
+              {/* Organization */}
+              <div className="space-y-2">
+                <Label htmlFor="organization" className="flex items-center gap-1.5">
+                  <Building className="w-3.5 h-3.5" />
+                  {tx("Organização", "Organization")}
+                </Label>
+                <Input
+                  id="organization"
+                  value={organization}
+                  onChange={(e) => setOrganization(e.target.value)}
+                  placeholder={tx("Nome da organização", "Organization name")}
+                  disabled={loading}
+                />
+              </div>
+
+              {/* Birth date */}
+              <div className="space-y-2">
+                <Label htmlFor="birthDate" className="flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5" />
+                  {tx("Data de nascimento", "Date of birth")}
+                </Label>
+                <Input
+                  id="birthDate"
+                  type="date"
+                  value={birthDate}
+                  onChange={(e) => setBirthDate(e.target.value)}
+                  disabled={loading}
+                />
+              </div>
+
+              {/* Country & City */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="country" className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    {tx("País", "Country")}
+                  </Label>
+                  <Input
+                    id="country"
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    placeholder={tx("Ex: Portugal", "E.g. Portugal")}
+                    disabled={loading}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="city">{tx("Cidade", "City")}</Label>
+                  <Input
+                    id="city"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder={tx("Ex: Lisboa", "E.g. Lisbon")}
+                    disabled={loading}
+                  />
+                </div>
               </div>
 
               {/* Email (read-only) */}
