@@ -17,6 +17,7 @@ const tables = [
   { title: "Articles", url: "/admin/articles", icon: FileText },
   { title: "Issues Meta", url: "/admin/issues", icon: Database },
   { title: "Courses", url: "/admin/courses", icon: BookOpen },
+  { title: "Users", url: "/admin/users", icon: Users },
 ];
 
 export function AdminSidebar() {

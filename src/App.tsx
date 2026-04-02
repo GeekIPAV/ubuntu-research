@@ -105,6 +105,7 @@ const App = () => (
               <Route path="articles" element={<AdminArticlesTable />} />
               <Route path="issues" element={<AdminIssuesTable />} />
               <Route path="courses" element={<AdminCoursesTable />} />
+              <Route path="users" element={<AdminUsersTable />} />
             </Route>
             <Route path="/reset-password" element={<ResetPassword />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
