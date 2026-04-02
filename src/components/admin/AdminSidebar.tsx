@@ -1,4 +1,4 @@
-import { Database, FileText, ArrowLeft, BookOpen } from "lucide-react";
+import { Database, FileText, ArrowLeft, BookOpen, Users } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -17,6 +17,7 @@ const tables = [
   { title: "Articles", url: "/admin/articles", icon: FileText },
   { title: "Issues Meta", url: "/admin/issues", icon: Database },
   { title: "Courses", url: "/admin/courses", icon: BookOpen },
+  { title: "Users", url: "/admin/users", icon: Users },
 ];
 
 export function AdminSidebar() {
