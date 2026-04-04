@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Lock } from "lucide-react";
 import { useI18n } from "@/hooks/use-i18n";
+import { Separator } from "@/components/ui/separator";
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
