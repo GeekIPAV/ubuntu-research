@@ -56,13 +56,13 @@ Deno.serve(async (req) => {
 
     // Get all roles and profiles
     const { data: roles } = await adminClient.from("user_roles").select("user_id, role");
-    const { data: profiles } = await adminClient.from("profiles").select("id, full_name, avatar_url");
+    const { data: profiles } = await adminClient.from("profiles").select("id, full_name, avatar_url, organization, city, country");
 
     const rolesMap: Record<string, string> = {};
     for (const r of roles ?? []) rolesMap[r.user_id] = r.role;
 
-    const profilesMap: Record<string, { full_name: string; avatar_url: string | null }> = {};
-    for (const p of profiles ?? []) profilesMap[p.id] = { full_name: p.full_name, avatar_url: p.avatar_url };
+    const profilesMap: Record<string, { full_name: string; avatar_url: string | null; organization: string; city: string; country: string }> = {};
+    for (const p of profiles ?? []) profilesMap[p.id] = { full_name: p.full_name, avatar_url: p.avatar_url, organization: p.organization ?? "", city: p.city ?? "", country: p.country ?? "" };
 
     const result = users.map((u) => ({
       id: u.id,
@@ -71,6 +71,9 @@ Deno.serve(async (req) => {
       role: rolesMap[u.id] ?? "participante",
       full_name: profilesMap[u.id]?.full_name ?? "",
       avatar_url: profilesMap[u.id]?.avatar_url ?? null,
+      organization: profilesMap[u.id]?.organization ?? "",
+      city: profilesMap[u.id]?.city ?? "",
+      country: profilesMap[u.id]?.country ?? "",
     }));
 
     return new Response(JSON.stringify(result), {
