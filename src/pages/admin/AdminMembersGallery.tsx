@@ -1,12 +1,16 @@
 import { useState, useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, AppRole } from "@/hooks/use-auth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Search, Users, Building, MapPin, Filter } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Search, Users, Building, MapPin, Filter, Pencil, Calendar, Mail, Save } from "lucide-react";
+import { toast } from "sonner";
 
 interface MemberRow {
   id: string;
@@ -19,6 +23,8 @@ interface MemberRow {
   city: string;
   country: string;
 }
+
+const ROLES: AppRole[] = ["admin", "gestor", "formador", "participante"];
 
 const roleBadgeColor: Record<AppRole, string> = {
   admin: "bg-red-500/20 text-red-400 border-red-500/30",
@@ -36,10 +42,23 @@ const roleLabel: Record<AppRole, string> = {
 
 export default function AdminMembersGallery() {
   const { session } = useAuth();
+  const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [filterOrg, setFilterOrg] = useState("all");
   const [filterCity, setFilterCity] = useState("all");
   const [filterRole, setFilterRole] = useState("all");
+
+  // Edit dialog state
+  const [editOpen, setEditOpen] = useState(false);
+  const [editMember, setEditMember] = useState<MemberRow | null>(null);
+  const [editForm, setEditForm] = useState({
+    full_name: "",
+    organization: "",
+    city: "",
+    country: "",
+    birth_date: "",
+    role: "participante" as AppRole,
+  });
 
   const { data: members = [], isLoading } = useQuery<MemberRow[]>({
     queryKey: ["admin-members"],
@@ -53,6 +72,46 @@ export default function AdminMembersGallery() {
     },
     enabled: !!session,
   });
+
+  const updateMutation = useMutation({
+    mutationFn: async (payload: typeof editForm & { user_id: string }) => {
+      const { data: { session: s } } = await supabase.auth.getSession();
+      const res = await supabase.functions.invoke("update-user-profile", {
+        headers: { Authorization: `Bearer ${s?.access_token}` },
+        body: payload,
+      });
+      if (res.error) throw res.error;
+      if (res.data?.error) throw new Error(res.data.error);
+      return res.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-members"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-users"] });
+      toast.success("Perfil atualizado com sucesso");
+      setEditOpen(false);
+    },
+    onError: (err: Error) => {
+      toast.error("Erro ao atualizar perfil: " + err.message);
+    },
+  });
+
+  const openEdit = (member: MemberRow) => {
+    setEditMember(member);
+    setEditForm({
+      full_name: member.full_name || "",
+      organization: member.organization || "",
+      city: member.city || "",
+      country: member.country || "",
+      birth_date: "",
+      role: member.role,
+    });
+    setEditOpen(true);
+  };
+
+  const handleSave = () => {
+    if (!editMember) return;
+    updateMutation.mutate({ user_id: editMember.id, ...editForm });
+  };
 
   const organizations = useMemo(() => {
     const set = new Set(members.map((m) => m.organization).filter(Boolean));
@@ -78,7 +137,6 @@ export default function AdminMembersGallery() {
     });
   }, [members, search, filterOrg, filterCity, filterRole]);
 
-  // Group by organization
   const grouped = useMemo(() => {
     const map = new Map<string, MemberRow[]>();
     for (const m of filtered) {
@@ -115,9 +173,7 @@ export default function AdminMembersGallery() {
             <Building className="h-3 w-3" /> Organização
           </label>
           <Select value={filterOrg} onValueChange={setFilterOrg}>
-            <SelectTrigger className="h-9 text-xs">
-              <SelectValue />
-            </SelectTrigger>
+            <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas</SelectItem>
               {organizations.map((o) => (
@@ -131,9 +187,7 @@ export default function AdminMembersGallery() {
             <MapPin className="h-3 w-3" /> Cidade
           </label>
           <Select value={filterCity} onValueChange={setFilterCity}>
-            <SelectTrigger className="h-9 text-xs">
-              <SelectValue />
-            </SelectTrigger>
+            <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas</SelectItem>
               {cities.map((c) => (
@@ -147,9 +201,7 @@ export default function AdminMembersGallery() {
             <Filter className="h-3 w-3" /> Papel
           </label>
           <Select value={filterRole} onValueChange={setFilterRole}>
-            <SelectTrigger className="h-9 text-xs">
-              <SelectValue />
-            </SelectTrigger>
+            <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos</SelectItem>
               <SelectItem value="admin">Administrador</SelectItem>
@@ -178,8 +230,12 @@ export default function AdminMembersGallery() {
                 {orgMembers.map((member) => (
                   <div
                     key={member.id}
-                    className="rounded-lg border border-border bg-card p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-shadow"
+                    onClick={() => openEdit(member)}
+                    className="rounded-lg border border-border bg-card p-4 flex flex-col items-center text-center gap-3 hover:shadow-md hover:border-primary/40 transition-all cursor-pointer group relative"
                   >
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
+                    </div>
                     <Avatar className="h-16 w-16">
                       <AvatarImage src={member.avatar_url ?? undefined} />
                       <AvatarFallback className="text-lg bg-primary/10 text-primary">
@@ -208,6 +264,112 @@ export default function AdminMembersGallery() {
           ))}
         </div>
       )}
+
+      {/* Edit Member Dialog */}
+      <Dialog open={editOpen} onOpenChange={setEditOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Pencil className="h-4 w-4" />
+              Editar Membro
+            </DialogTitle>
+          </DialogHeader>
+
+          {editMember && (
+            <div className="space-y-4">
+              {/* Header with avatar and email */}
+              <div className="flex items-center gap-3 pb-3 border-b border-border">
+                <Avatar className="h-12 w-12">
+                  <AvatarImage src={editMember.avatar_url ?? undefined} />
+                  <AvatarFallback className="bg-primary/10 text-primary">
+                    {(editMember.full_name || editMember.email || "?").charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1">
+                    <Mail className="h-3 w-3" />
+                    {editMember.email}
+                  </p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
+                    <Calendar className="h-3 w-3" />
+                    Registado em {new Date(editMember.created_at).toLocaleDateString("pt-PT")}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div>
+                  <Label className="text-xs">Nome Completo</Label>
+                  <Input
+                    value={editForm.full_name}
+                    onChange={(e) => setEditForm((f) => ({ ...f, full_name: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs">Organização</Label>
+                  <Input
+                    value={editForm.organization}
+                    onChange={(e) => setEditForm((f) => ({ ...f, organization: e.target.value }))}
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <Label className="text-xs">Cidade</Label>
+                    <Input
+                      value={editForm.city}
+                      onChange={(e) => setEditForm((f) => ({ ...f, city: e.target.value }))}
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-xs">País</Label>
+                    <Input
+                      value={editForm.country}
+                      onChange={(e) => setEditForm((f) => ({ ...f, country: e.target.value }))}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-xs">Data de Nascimento</Label>
+                  <Input
+                    type="date"
+                    value={editForm.birth_date}
+                    onChange={(e) => setEditForm((f) => ({ ...f, birth_date: e.target.value }))}
+                  />
+                </div>
+                <div>
+                  <Label className="text-xs">Papel</Label>
+                  <Select
+                    value={editForm.role}
+                    onValueChange={(v) => setEditForm((f) => ({ ...f, role: v as AppRole }))}
+                  >
+                    <SelectTrigger className="h-9">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {ROLES.map((r) => (
+                        <SelectItem key={r} value={r}>
+                          <Badge variant="outline" className={`${roleBadgeColor[r]} text-xs`}>
+                            {roleLabel[r]}
+                          </Badge>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <Button
+                onClick={handleSave}
+                disabled={updateMutation.isPending}
+                className="w-full"
+              >
+                <Save className="h-4 w-4 mr-2" />
+                {updateMutation.isPending ? "A guardar..." : "Guardar Alterações"}
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
