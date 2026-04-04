@@ -1,4 +1,4 @@
-import { Database, FileText, ArrowLeft, BookOpen, Users } from "lucide-react";
+import { Database, FileText, ArrowLeft, BookOpen, Users, LayoutGrid } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
