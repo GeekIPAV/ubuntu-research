@@ -19,6 +19,7 @@ const tables = [
   { title: "Courses", url: "/admin/courses", icon: BookOpen },
   { title: "Users", url: "/admin/users", icon: Users },
   { title: "Members", url: "/admin/members", icon: LayoutGrid },
+  { title: "Relatório Académico", url: "/admin/academic", icon: GraduationCap },
 ];
 
 export function AdminSidebar() {
