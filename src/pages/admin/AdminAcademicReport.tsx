@@ -92,7 +92,7 @@ export default function AdminAcademicReport() {
         result.push({
           userId: e.user_id,
           fullName: profile?.full_name || "—",
-          email: userEmailMap.get(e.user_id) || "—",
+          email: (userEmailMap.get(e.user_id) as string) || "—",
           organization: profile?.organization || "—",
           courseName: course.title_pt,
           courseId: e.course_id,
