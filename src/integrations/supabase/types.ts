@@ -234,8 +234,10 @@ export type Database = {
           description_en: string
           description_pt: string
           id: string
+          price_cents: number
           published: boolean
           sort_order: number
+          stripe_price_id: string | null
           thumbnail_url: string | null
           title_en: string
           title_pt: string
@@ -246,8 +248,10 @@ export type Database = {
           description_en?: string
           description_pt?: string
           id?: string
+          price_cents?: number
           published?: boolean
           sort_order?: number
+          stripe_price_id?: string | null
           thumbnail_url?: string | null
           title_en?: string
           title_pt?: string
@@ -258,8 +262,10 @@ export type Database = {
           description_en?: string
           description_pt?: string
           id?: string
+          price_cents?: number
           published?: boolean
           sort_order?: number
+          stripe_price_id?: string | null
           thumbnail_url?: string | null
           title_en?: string
           title_pt?: string
