@@ -110,7 +110,7 @@ export default function AdminAcademicReport() {
     }
   };
 
-  const organizations = useMemo(() => [...new Set(rows.map(r => r.organization).filter(Boolean))].sort(), [rows]);
+  const organizations = useMemo(() => [...new Set(rows.map(r => r.organization).filter(Boolean))].sort() as string[], [rows]);
   const courseNames = useMemo(() => [...new Set(rows.map(r => r.courseName))].sort(), [rows]);
 
   const filtered = useMemo(() => {
