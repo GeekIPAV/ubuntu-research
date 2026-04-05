@@ -1,61 +1,52 @@
 
 
-## Melhorias sugeridas para o projeto Ubuntu
+## Plano: Relatório Académico no Backoffice + Compra de Cursos
 
-Após analisar o estado atual do projeto, identifico estas áreas de melhoria organizadas por prioridade:
+### 1. Nova página de backoffice — Relatório Académico
 
-### 1. Dark mode toggle
-O projeto já tem variáveis CSS para dark mode definidas em `index.css`, mas não existe nenhum botão para alternar. Basta adicionar um toggle no header (junto ao botão de idioma) que aplica/remove a classe `dark` no `<html>`.
+**Objetivo:** Tabela admin que cruza utilizadores com inscrições em cursos e respetivo progresso.
 
-**Ficheiro:** `src/components/PublicLayout.tsx`
+**Ficheiro:** `src/pages/admin/AdminAcademicReport.tsx`
 
----
+- Carrega dados via queries paralelas: `list-users` (edge function), `course_enrollments`, `courses`, `course_modules`, `module_lessons`, `user_lesson_progress`
+- Tabela com colunas: **Nome**, **Organização**, **Curso**, **Progresso** (lições completadas / total), **Estado** (Não iniciado / Em progresso / Concluído)
+- Filtros por organização, curso e estado
+- Barra de pesquisa por nome/email
+- Um utilizador com múltiplas inscrições aparece em múltiplas linhas (ou com sub-rows)
 
-### 2. Responsividade mobile
-A sidebar ocupa espaço fixo em ecrãs pequenos. Garantir que em mobile a sidebar usa o modo `offcanvas` (já suportado pelo componente) e que o conteúdo das páginas (gráficos do dashboard, grids de cards) adapta-se a ecrãs < 768px.
+**Rota:** `/admin/academic` em `App.tsx`
+**Sidebar:** Novo item "Relatório Académico" com ícone `GraduationCap` em `AdminSidebar.tsx`
 
-**Ficheiros:** `src/components/PublicSidebar.tsx`, `src/pages/AvaliacaoDashboard.tsx`
+### 2. Compra de cursos com Stripe
 
----
+**Schema changes:**
+- Adicionar coluna `price_cents` (integer, default 0) e `stripe_price_id` (text, nullable) à tabela `courses`
+- Cursos com `price_cents = 0` continuam gratuitos (inscrição direta)
 
-### 3. Loading states e empty states
-A página de publicações mostra "A carregar artigos..." em texto simples. Substituir por skeletons animados (já existe `skeleton.tsx` no projeto) e adicionar um empty state visual quando não há resultados para os filtros aplicados.
+**Edge Function:** `supabase/functions/create-checkout/index.ts`
+- Recebe `course_id`, valida utilizador autenticado
+- Busca curso e `stripe_price_id`
+- Cria Stripe Checkout Session com `success_url` e `cancel_url`
+- Retorna URL da sessão
 
-**Ficheiro:** `src/pages/Index.tsx`
+**Edge Function:** `supabase/functions/stripe-webhook/index.ts`
+- Escuta `checkout.session.completed`
+- Insere registo em `course_enrollments` automaticamente
 
----
+**UI — CourseDetailPage.tsx:**
+- Se `price_cents > 0` e utilizador não inscrito: botão "Comprar curso — X€" que chama `create-checkout`
+- Se `price_cents = 0`: mantém botão "Inscrever-me" atual
+- Se já inscrito: mantém badge "Inscrito"
 
-### 4. Breadcrumbs nas páginas internas
-As páginas da Academia não indicam onde o utilizador está na hierarquia. Adicionar um breadcrumb simples (já existe `breadcrumb.tsx`) no topo de cada página: `Academia > Manifesto Ubuntu`.
+**Admin — AdminCoursesTable.tsx:**
+- Campos novos no form de edição: `price_cents` e `stripe_price_id`
 
-**Ficheiros:** Páginas em `src/pages/academia/`
+**Pré-requisito:** Ativar integração Stripe (requer chave secreta do utilizador).
 
----
-
-### 5. Filtros no Dashboard de Avaliação
-O dashboard mostra dados agregados sem possibilidade de filtragem. Adicionar filtros por país, produto e período temporal para permitir análise segmentada.
-
-**Ficheiro:** `src/pages/AvaliacaoDashboard.tsx`
-
----
-
-### 6. SEO e meta tags
-Não existe gestão de `<title>` ou meta descriptions por página. Adicionar `react-helmet-async` para definir títulos dinâmicos (ex: "Manifesto Ubuntu | Academia de Líderes Ubuntu").
-
-**Ficheiros:** Todas as páginas
-
----
-
-### Resumo de impacto
-
-| Melhoria | Esforço | Impacto UX |
-|---|---|---|
-| Dark mode | Baixo | Médio |
-| Responsividade | Médio | Alto |
-| Skeletons/Empty states | Baixo | Médio |
-| Breadcrumbs | Baixo | Médio |
-| Filtros avaliação | Médio | Alto |
-| SEO/meta tags | Baixo | Médio |
-
-Posso implementar qualquer combinação destas melhorias. Qual prefere?
+### Ordem de implementação
+1. Migração DB (adicionar `price_cents`, `stripe_price_id` a `courses`)
+2. Criar página `AdminAcademicReport.tsx` + rota + sidebar
+3. Ativar Stripe e criar edge functions de checkout/webhook
+4. Atualizar `CourseDetailPage` com lógica de compra
+5. Atualizar `AdminCoursesTable` com campos de preço
 
