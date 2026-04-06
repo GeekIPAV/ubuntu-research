@@ -1,5 +1,6 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { PublicSidebar } from "./PublicSidebar";
+import { GlobalSearch } from "./GlobalSearch";
 import { Outlet, useNavigate } from "react-router-dom";
 import { useI18n } from "@/hooks/use-i18n";
 import { useTheme } from "@/hooks/use-theme";
@@ -45,6 +46,9 @@ export function PublicLayout() {
                   {tx("Modo Edição", "Edit Mode")}
                 </span>
               )}
+            </div>
+            <div className="hidden sm:flex flex-1 justify-center max-w-md mx-4">
+              <GlobalSearch />
             </div>
             <div className="flex items-center gap-1.5">
               {/* Admin edit mode toggle */}
