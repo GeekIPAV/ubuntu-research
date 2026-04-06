@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BookOpen, ChevronDown, CheckCircle2, Lock, Play, ArrowLeft, FileQuestion, Video, FileDown } from "lucide-react";
+import { BookOpen, ChevronDown, CheckCircle2, Lock, Play, ArrowLeft, FileQuestion, Video, FileDown, Award } from "lucide-react";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { useI18n } from "@/hooks/use-i18n";
@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 
 function LessonContent({ lessonId, courseId }: { lessonId: string; courseId: string }) {
   const { tx, lang } = useI18n();
@@ -267,6 +268,53 @@ function ModuleSection({ moduleId, courseId, index, isEnrolled, moduleVideoUrl }
   );
 }
 
+function CertificateButton({ courseId }: { courseId: string }) {
+  const { tx } = useI18n();
+  const [loading, setLoading] = useState(false);
+  const { data: cert } = useQuery({
+    queryKey: ["certificate", courseId],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return null;
+      const { data } = await supabase.from("certificates").select("*").eq("user_id", user.id).eq("course_id", courseId).maybeSingle();
+      return data;
+    },
+  });
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-certificate", { body: { course_id: courseId } });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      if (data?.certificate?.pdf_url) {
+        window.open(data.certificate.pdf_url, "_blank");
+        toast.success(tx("Certificado gerado!", "Certificate generated!"));
+      }
+    } catch (err: any) {
+      toast.error(err.message || tx("Erro ao gerar certificado", "Error generating certificate"));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (cert?.pdf_url) {
+    return (
+      <a href={cert.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/10 text-amber-600 text-sm font-medium hover:bg-amber-500/20 transition-colors">
+        <Award className="h-4 w-4" />
+        {tx("Ver Certificado", "View Certificate")}
+      </a>
+    );
+  }
+
+  return (
+    <button onClick={handleGenerate} disabled={loading} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/10 text-amber-600 text-sm font-medium hover:bg-amber-500/20 transition-colors disabled:opacity-50">
+      <Award className="h-4 w-4" />
+      {loading ? tx("A gerar...", "Generating...") : tx("Gerar Certificado", "Generate Certificate")}
+    </button>
+  );
+}
+
 export default function CourseDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { tx, lang } = useI18n();
@@ -368,6 +416,7 @@ export default function CourseDetailPage() {
             <span className="text-xs text-muted-foreground">
               {(modules ?? []).length} {tx("módulos", "modules")}
             </span>
+            {isEnrolled && <CertificateButton courseId={id!} />}
           </div>
         </div>
 

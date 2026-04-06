@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { Search, Users, Building, MapPin, Filter, Pencil, Calendar, Mail, Save } from "lucide-react";
 import { toast } from "sonner";
 
@@ -25,6 +26,7 @@ interface MemberRow {
 }
 
 const ROLES: AppRole[] = ["admin", "gestor", "formador", "participante"];
+const PAGE_SIZE = 20;
 
 const roleBadgeColor: Record<AppRole, string> = {
   admin: "bg-red-500/20 text-red-400 border-red-500/30",
@@ -47,8 +49,8 @@ export default function AdminMembersGallery() {
   const [filterOrg, setFilterOrg] = useState("all");
   const [filterCity, setFilterCity] = useState("all");
   const [filterRole, setFilterRole] = useState("all");
+  const [page, setPage] = useState(1);
 
-  // Edit dialog state
   const [editOpen, setEditOpen] = useState(false);
   const [editMember, setEditMember] = useState<MemberRow | null>(null);
   const [editForm, setEditForm] = useState({
@@ -137,15 +139,25 @@ export default function AdminMembersGallery() {
     });
   }, [members, search, filterOrg, filterCity, filterRole]);
 
+  // Reset page on filter change
+  const resetPage = () => setPage(1);
+  const setSearchAndReset = (v: string) => { setSearch(v); resetPage(); };
+  const setFilterOrgAndReset = (v: string) => { setFilterOrg(v); resetPage(); };
+  const setFilterCityAndReset = (v: string) => { setFilterCity(v); resetPage(); };
+  const setFilterRoleAndReset = (v: string) => { setFilterRole(v); resetPage(); };
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
   const grouped = useMemo(() => {
+    const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
     const map = new Map<string, MemberRow[]>();
-    for (const m of filtered) {
+    for (const m of paginated) {
       const key = m.organization || "Sem organização";
       if (!map.has(key)) map.set(key, []);
       map.get(key)!.push(m);
     }
     return Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b));
-  }, [filtered]);
+  }, [filtered, page]);
 
   return (
     <div className="p-6 space-y-6">
@@ -157,50 +169,34 @@ export default function AdminMembersGallery() {
         </Badge>
       </div>
 
-      {/* Filters */}
       <div className="flex flex-wrap gap-3 items-end">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Pesquisar nome, email ou organização..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
-          />
+          <Input placeholder="Pesquisar nome, email ou organização..." value={search} onChange={(e) => setSearchAndReset(e.target.value)} className="pl-9" />
         </div>
         <div className="min-w-[160px]">
-          <label className="text-xs text-muted-foreground flex items-center gap-1 mb-1">
-            <Building className="h-3 w-3" /> Organização
-          </label>
-          <Select value={filterOrg} onValueChange={setFilterOrg}>
+          <label className="text-xs text-muted-foreground flex items-center gap-1 mb-1"><Building className="h-3 w-3" /> Organização</label>
+          <Select value={filterOrg} onValueChange={setFilterOrgAndReset}>
             <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas</SelectItem>
-              {organizations.map((o) => (
-                <SelectItem key={o} value={o}>{o}</SelectItem>
-              ))}
+              {organizations.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <div className="min-w-[140px]">
-          <label className="text-xs text-muted-foreground flex items-center gap-1 mb-1">
-            <MapPin className="h-3 w-3" /> Cidade
-          </label>
-          <Select value={filterCity} onValueChange={setFilterCity}>
+          <label className="text-xs text-muted-foreground flex items-center gap-1 mb-1"><MapPin className="h-3 w-3" /> Cidade</label>
+          <Select value={filterCity} onValueChange={setFilterCityAndReset}>
             <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todas</SelectItem>
-              {cities.map((c) => (
-                <SelectItem key={c} value={c}>{c}</SelectItem>
-              ))}
+              {cities.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
         <div className="min-w-[140px]">
-          <label className="text-xs text-muted-foreground flex items-center gap-1 mb-1">
-            <Filter className="h-3 w-3" /> Papel
-          </label>
-          <Select value={filterRole} onValueChange={setFilterRole}>
+          <label className="text-xs text-muted-foreground flex items-center gap-1 mb-1"><Filter className="h-3 w-3" /> Papel</label>
+          <Select value={filterRole} onValueChange={setFilterRoleAndReset}>
             <SelectTrigger className="h-9 text-xs"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Todos</SelectItem>
@@ -218,151 +214,110 @@ export default function AdminMembersGallery() {
       ) : grouped.length === 0 ? (
         <div className="text-muted-foreground text-sm py-8 text-center">Nenhum membro encontrado</div>
       ) : (
-        <div className="space-y-8">
-          {grouped.map(([org, orgMembers]) => (
-            <div key={org}>
-              <div className="flex items-center gap-2 mb-4">
-                <Building className="h-4 w-4 text-primary" />
-                <h2 className="text-lg font-semibold">{org}</h2>
-                <Badge variant="outline" className="text-xs">{orgMembers.length}</Badge>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {orgMembers.map((member) => (
-                  <div
-                    key={member.id}
-                    onClick={() => openEdit(member)}
-                    className="rounded-lg border border-border bg-card p-4 flex flex-col items-center text-center gap-3 hover:shadow-md hover:border-primary/40 transition-all cursor-pointer group relative"
-                  >
-                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
+        <>
+          <div className="space-y-8">
+            {grouped.map(([org, orgMembers]) => (
+              <div key={org}>
+                <div className="flex items-center gap-2 mb-4">
+                  <Building className="h-4 w-4 text-primary" />
+                  <h2 className="text-lg font-semibold">{org}</h2>
+                  <Badge variant="outline" className="text-xs">{orgMembers.length}</Badge>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {orgMembers.map((member) => (
+                    <div key={member.id} onClick={() => openEdit(member)} className="rounded-lg border border-border bg-card p-4 flex flex-col items-center text-center gap-3 hover:shadow-md hover:border-primary/40 transition-all cursor-pointer group relative">
+                      <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
+                      </div>
+                      <Avatar className="h-16 w-16">
+                        <AvatarImage src={member.avatar_url ?? undefined} />
+                        <AvatarFallback className="text-lg bg-primary/10 text-primary">
+                          {(member.full_name || member.email || "?").charAt(0).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="space-y-1">
+                        <p className="font-medium text-sm leading-tight">{member.full_name || "Sem nome"}</p>
+                        <p className="text-xs text-muted-foreground">{member.organization || "—"}</p>
+                        {(member.city || member.country) && (
+                          <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
+                            <MapPin className="h-3 w-3" />
+                            {[member.city, member.country].filter(Boolean).join(", ")}
+                          </p>
+                        )}
+                      </div>
+                      <Badge variant="outline" className={`text-xs ${roleBadgeColor[member.role]}`}>
+                        {roleLabel[member.role]}
+                      </Badge>
                     </div>
-                    <Avatar className="h-16 w-16">
-                      <AvatarImage src={member.avatar_url ?? undefined} />
-                      <AvatarFallback className="text-lg bg-primary/10 text-primary">
-                        {(member.full_name || member.email || "?").charAt(0).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="space-y-1">
-                      <p className="font-medium text-sm leading-tight">
-                        {member.full_name || "Sem nome"}
-                      </p>
-                      <p className="text-xs text-muted-foreground">{member.organization || "—"}</p>
-                      {(member.city || member.country) && (
-                        <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
-                          <MapPin className="h-3 w-3" />
-                          {[member.city, member.country].filter(Boolean).join(", ")}
-                        </p>
-                      )}
-                    </div>
-                    <Badge variant="outline" className={`text-xs ${roleBadgeColor[member.role]}`}>
-                      {roleLabel[member.role]}
-                    </Badge>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+
+          {totalPages > 1 && (
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); setPage(p => Math.max(1, p - 1)); }} />
+                </PaginationItem>
+                {Array.from({ length: totalPages }, (_, i) => i + 1)
+                  .filter(p => p === 1 || p === totalPages || Math.abs(p - page) <= 2)
+                  .map((p, idx, arr) => (
+                    <PaginationItem key={p}>
+                      {idx > 0 && arr[idx - 1] !== p - 1 && <span className="px-2 text-muted-foreground">…</span>}
+                      <PaginationLink href="#" isActive={p === page} onClick={(e) => { e.preventDefault(); setPage(p); }}>{p}</PaginationLink>
+                    </PaginationItem>
+                  ))}
+                <PaginationItem>
+                  <PaginationNext href="#" onClick={(e) => { e.preventDefault(); setPage(p => Math.min(totalPages, p + 1)); }} />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          )}
+        </>
       )}
 
-      {/* Edit Member Dialog */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Pencil className="h-4 w-4" />
-              Editar Membro
-            </DialogTitle>
+            <DialogTitle className="flex items-center gap-2"><Pencil className="h-4 w-4" /> Editar Membro</DialogTitle>
           </DialogHeader>
-
           {editMember && (
             <div className="space-y-4">
-              {/* Header with avatar and email */}
               <div className="flex items-center gap-3 pb-3 border-b border-border">
                 <Avatar className="h-12 w-12">
                   <AvatarImage src={editMember.avatar_url ?? undefined} />
-                  <AvatarFallback className="bg-primary/10 text-primary">
-                    {(editMember.full_name || editMember.email || "?").charAt(0).toUpperCase()}
-                  </AvatarFallback>
+                  <AvatarFallback className="bg-primary/10 text-primary">{(editMember.full_name || editMember.email || "?").charAt(0).toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div>
-                  <p className="text-xs text-muted-foreground flex items-center gap-1">
-                    <Mail className="h-3 w-3" />
-                    {editMember.email}
-                  </p>
-                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                    <Calendar className="h-3 w-3" />
-                    Registado em {new Date(editMember.created_at).toLocaleDateString("pt-PT")}
-                  </p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1"><Mail className="h-3 w-3" />{editMember.email}</p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5"><Calendar className="h-3 w-3" />Registado em {new Date(editMember.created_at).toLocaleDateString("pt-PT")}</p>
                 </div>
               </div>
-
               <div className="space-y-3">
-                <div>
-                  <Label className="text-xs">Nome Completo</Label>
-                  <Input
-                    value={editForm.full_name}
-                    onChange={(e) => setEditForm((f) => ({ ...f, full_name: e.target.value }))}
-                  />
-                </div>
-                <div>
-                  <Label className="text-xs">Organização</Label>
-                  <Input
-                    value={editForm.organization}
-                    onChange={(e) => setEditForm((f) => ({ ...f, organization: e.target.value }))}
-                  />
-                </div>
+                <div><Label className="text-xs">Nome Completo</Label><Input value={editForm.full_name} onChange={(e) => setEditForm((f) => ({ ...f, full_name: e.target.value }))} /></div>
+                <div><Label className="text-xs">Organização</Label><Input value={editForm.organization} onChange={(e) => setEditForm((f) => ({ ...f, organization: e.target.value }))} /></div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label className="text-xs">Cidade</Label>
-                    <Input
-                      value={editForm.city}
-                      onChange={(e) => setEditForm((f) => ({ ...f, city: e.target.value }))}
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">País</Label>
-                    <Input
-                      value={editForm.country}
-                      onChange={(e) => setEditForm((f) => ({ ...f, country: e.target.value }))}
-                    />
-                  </div>
+                  <div><Label className="text-xs">Cidade</Label><Input value={editForm.city} onChange={(e) => setEditForm((f) => ({ ...f, city: e.target.value }))} /></div>
+                  <div><Label className="text-xs">País</Label><Input value={editForm.country} onChange={(e) => setEditForm((f) => ({ ...f, country: e.target.value }))} /></div>
                 </div>
-                <div>
-                  <Label className="text-xs">Data de Nascimento</Label>
-                  <Input
-                    type="date"
-                    value={editForm.birth_date}
-                    onChange={(e) => setEditForm((f) => ({ ...f, birth_date: e.target.value }))}
-                  />
-                </div>
+                <div><Label className="text-xs">Data de Nascimento</Label><Input type="date" value={editForm.birth_date} onChange={(e) => setEditForm((f) => ({ ...f, birth_date: e.target.value }))} /></div>
                 <div>
                   <Label className="text-xs">Papel</Label>
-                  <Select
-                    value={editForm.role}
-                    onValueChange={(v) => setEditForm((f) => ({ ...f, role: v as AppRole }))}
-                  >
-                    <SelectTrigger className="h-9">
-                      <SelectValue />
-                    </SelectTrigger>
+                  <Select value={editForm.role} onValueChange={(v) => setEditForm((f) => ({ ...f, role: v as AppRole }))}>
+                    <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {ROLES.map((r) => (
                         <SelectItem key={r} value={r}>
-                          <Badge variant="outline" className={`${roleBadgeColor[r]} text-xs`}>
-                            {roleLabel[r]}
-                          </Badge>
+                          <Badge variant="outline" className={`${roleBadgeColor[r]} text-xs`}>{roleLabel[r]}</Badge>
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                 </div>
               </div>
-
-              <Button
-                onClick={handleSave}
-                disabled={updateMutation.isPending}
-                className="w-full"
-              >
+              <Button onClick={handleSave} disabled={updateMutation.isPending} className="w-full">
                 <Save className="h-4 w-4 mr-2" />
                 {updateMutation.isPending ? "A guardar..." : "Guardar Alterações"}
               </Button>

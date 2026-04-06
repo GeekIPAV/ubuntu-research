@@ -3,7 +3,7 @@ import {
   Home, BookOpen, GraduationCap, FlaskConical, ScrollText, Compass, Award,
   BarChart3, Newspaper, Settings, ClipboardCheck, Users, Globe, FolderOpen,
   ShieldCheck, Handshake, Heart, LayoutGrid, BookMarked, Clock, Languages,
-  ChevronDown, Calendar, MapPin,
+  ChevronDown, Calendar, MapPin, LayoutDashboard,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -160,6 +160,7 @@ export function PublicSidebar() {
         { title: tx("E-Learning", "E-Learning"), url: "/elearning", icon: BookOpen },
         { title: tx("Agenda", "Agenda"), url: "/agenda", icon: Calendar },
         { title: tx("Avaliação", "Assessment"), url: "/avaliacao", icon: ClipboardCheck },
+        { title: tx("Meu Painel", "My Dashboard"), url: "/dashboard", icon: LayoutDashboard },
       ],
     },
     {
