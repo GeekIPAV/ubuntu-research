@@ -268,6 +268,53 @@ function ModuleSection({ moduleId, courseId, index, isEnrolled, moduleVideoUrl }
   );
 }
 
+function CertificateButton({ courseId }: { courseId: string }) {
+  const { tx } = useI18n();
+  const [loading, setLoading] = useState(false);
+  const { data: cert } = useQuery({
+    queryKey: ["certificate", courseId],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return null;
+      const { data } = await supabase.from("certificates").select("*").eq("user_id", user.id).eq("course_id", courseId).maybeSingle();
+      return data;
+    },
+  });
+
+  const handleGenerate = async () => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("generate-certificate", { body: { course_id: courseId } });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      if (data?.certificate?.pdf_url) {
+        window.open(data.certificate.pdf_url, "_blank");
+        toast.success(tx("Certificado gerado!", "Certificate generated!"));
+      }
+    } catch (err: any) {
+      toast.error(err.message || tx("Erro ao gerar certificado", "Error generating certificate"));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (cert?.pdf_url) {
+    return (
+      <a href={cert.pdf_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/10 text-amber-600 text-sm font-medium hover:bg-amber-500/20 transition-colors">
+        <Award className="h-4 w-4" />
+        {tx("Ver Certificado", "View Certificate")}
+      </a>
+    );
+  }
+
+  return (
+    <button onClick={handleGenerate} disabled={loading} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/10 text-amber-600 text-sm font-medium hover:bg-amber-500/20 transition-colors disabled:opacity-50">
+      <Award className="h-4 w-4" />
+      {loading ? tx("A gerar...", "Generating...") : tx("Gerar Certificado", "Generate Certificate")}
+    </button>
+  );
+}
+
 export default function CourseDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { tx, lang } = useI18n();
