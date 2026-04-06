@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BookOpen, ChevronDown, CheckCircle2, Lock, Play, ArrowLeft, FileQuestion, Video, FileDown } from "lucide-react";
+import { BookOpen, ChevronDown, CheckCircle2, Lock, Play, ArrowLeft, FileQuestion, Video, FileDown, Award } from "lucide-react";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { useI18n } from "@/hooks/use-i18n";
@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { toast } from "sonner";
+import { useQuery } from "@tanstack/react-query";
 
 function LessonContent({ lessonId, courseId }: { lessonId: string; courseId: string }) {
   const { tx, lang } = useI18n();
@@ -368,6 +369,7 @@ export default function CourseDetailPage() {
             <span className="text-xs text-muted-foreground">
               {(modules ?? []).length} {tx("módulos", "modules")}
             </span>
+            {isEnrolled && <CertificateButton courseId={id!} />}
           </div>
         </div>
 
