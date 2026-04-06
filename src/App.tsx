@@ -52,6 +52,7 @@ import CoursesPage from "./pages/elearning/CoursesPage";
 import CourseDetailPage from "./pages/elearning/CourseDetailPage";
 import PartnersPage from "./pages/PartnersPage";
 import ProfilePage from "./pages/ProfilePage";
+import ParticipantDashboard from "./pages/ParticipantDashboard";
 
 const queryClient = new QueryClient();
 
@@ -95,6 +96,7 @@ const App = () => (
               <Route path="/elearning/:id" element={<CourseDetailPage />} />
               <Route path="/parceiros" element={<PartnersPage />} />
               <Route path="/perfil" element={<ProfilePage />} />
+              <Route path="/dashboard" element={<ParticipantDashboard />} />
               <Route path="/rede/latam" element={<RegionLatam />} />
               <Route path="/rede/africa" element={<RegionAfrica />} />
               <Route path="/rede/europa" element={<RegionEurope />} />
