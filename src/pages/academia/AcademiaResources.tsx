@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Video, ExternalLink, Library, Search } from "lucide-react";
+import { Link } from "react-router-dom";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
 import { useQuery } from "@tanstack/react-query";
@@ -127,15 +128,15 @@ export default function AcademiaResources() {
               const cfg = typeConfig[resource.type];
               const Icon = cfg.icon;
               return (
-                <motion.a
+                <motion.div
                   key={resource.id}
-                  href={resource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: i * 0.05 }}
-                  className="group rounded-xl border border-border bg-card p-5 hover:shadow-md hover:border-primary/30 transition-all"
+                >
+                <Link
+                  to={`/academia/recursos/${resource.id}`}
+                  className="group block rounded-xl border border-border bg-card p-5 hover:shadow-md hover:border-primary/30 transition-all"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${cfg.bg}`}>
@@ -157,7 +158,8 @@ export default function AcademiaResources() {
                   {resource.file_size && (
                     <span className="inline-block mt-2 text-[10px] text-muted-foreground">{resource.file_size}</span>
                   )}
-                </motion.a>
+                </Link>
+                </motion.div>
               );
             })}
           </div>

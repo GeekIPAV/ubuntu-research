@@ -29,6 +29,7 @@ import AcademiaManifesto from "./pages/academia/AcademiaManifesto";
 import AcademiaPress from "./pages/academia/AcademiaPress";
 import AcademiaRecognition from "./pages/academia/AcademiaRecognition";
 import AcademiaResources from "./pages/academia/AcademiaResources";
+import AcademiaResourceDetail from "./pages/academia/AcademiaResourceDetail";
 import AcademiaNetwork from "./pages/academia/AcademiaNetwork";
 import AcademiaImpact from "./pages/academia/AcademiaImpact";
 import AcademiaTeam from "./pages/academia/AcademiaTeam";
@@ -79,6 +80,7 @@ const App = () => (
               <Route path="/academia/press" element={<AcademiaPress />} />
               <Route path="/academia/reconhecimento" element={<AcademiaRecognition />} />
               <Route path="/academia/recursos" element={<AcademiaResources />} />
+              <Route path="/academia/recursos/:id" element={<AcademiaResourceDetail />} />
               <Route path="/academia/rede" element={<AcademiaNetwork />} />
               <Route path="/academia/impacto" element={<AcademiaImpact />} />
               <Route path="/academia/equipa" element={<AcademiaTeam />} />
