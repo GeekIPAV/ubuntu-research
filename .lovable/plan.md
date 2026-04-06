@@ -1,52 +1,86 @@
 
 
-## Plano: Relatório Académico no Backoffice + Compra de Cursos
+## Plano: 6 Melhorias ao Projeto
 
-### 1. Nova página de backoffice — Relatório Académico
-
-**Objetivo:** Tabela admin que cruza utilizadores com inscrições em cursos e respetivo progresso.
+### 1. Exportação CSV/Excel do Relatório Académico
 
 **Ficheiro:** `src/pages/admin/AdminAcademicReport.tsx`
 
-- Carrega dados via queries paralelas: `list-users` (edge function), `course_enrollments`, `courses`, `course_modules`, `module_lessons`, `user_lesson_progress`
-- Tabela com colunas: **Nome**, **Organização**, **Curso**, **Progresso** (lições completadas / total), **Estado** (Não iniciado / Em progresso / Concluído)
-- Filtros por organização, curso e estado
-- Barra de pesquisa por nome/email
-- Um utilizador com múltiplas inscrições aparece em múltiplas linhas (ou com sub-rows)
+- Adicionar botão "Exportar CSV" no cabeçalho, ao lado dos filtros
+- Gerar CSV client-side a partir do array `filtered` (Nome, Email, Organização, Curso, Progresso, Estado)
+- Trigger download via `Blob` + `URL.createObjectURL`
+- Sem dependências adicionais
 
-**Rota:** `/admin/academic` em `App.tsx`
-**Sidebar:** Novo item "Relatório Académico" com ícone `GraduationCap` em `AdminSidebar.tsx`
+---
 
-### 2. Compra de cursos com Stripe
+### 2. Notificações por Email
 
-**Schema changes:**
-- Adicionar coluna `price_cents` (integer, default 0) e `stripe_price_id` (text, nullable) à tabela `courses`
-- Cursos com `price_cents = 0` continuam gratuitos (inscrição direta)
+**Pré-requisito:** Configurar domínio de email via Lovable Cloud.
 
-**Edge Function:** `supabase/functions/create-checkout/index.ts`
+- Configurar infraestrutura de email (domínio, filas, cron)
+- Criar edge function `send-transactional-email` com templates:
+  - `enrollment-confirmation` — enviado quando utilizador se inscreve num curso
+  - `module-completed` — enviado quando todas as lições de um módulo são concluídas
+- Invocar a função no frontend após inscrição (`useEnroll`) e após marcar lição completa (verificando se módulo ficou 100%)
+
+---
+
+### 3. Certificados de Conclusão em PDF
+
+**Edge function:** `supabase/functions/generate-certificate/index.ts`
 - Recebe `course_id`, valida utilizador autenticado
-- Busca curso e `stripe_price_id`
-- Cria Stripe Checkout Session com `success_url` e `cancel_url`
-- Retorna URL da sessão
+- Verifica que todas as lições do curso estão completas
+- Gera PDF com jsPDF (nome, curso, data) e retorna como base64 ou upload para storage
+- Tabela nova `certificates` (id, user_id, course_id, pdf_url, issued_at) para guardar referência
 
-**Edge Function:** `supabase/functions/stripe-webhook/index.ts`
-- Escuta `checkout.session.completed`
-- Insere registo em `course_enrollments` automaticamente
+**Migração DB:** Criar tabela `certificates` com RLS (users podem ver os seus, admins vêem todos)
 
-**UI — CourseDetailPage.tsx:**
-- Se `price_cents > 0` e utilizador não inscrito: botão "Comprar curso — X€" que chama `create-checkout`
-- Se `price_cents = 0`: mantém botão "Inscrever-me" atual
-- Se já inscrito: mantém badge "Inscrito"
+**UI:** Botão "Descarregar Certificado" no `CourseDetailPage` quando curso 100% completo
 
-**Admin — AdminCoursesTable.tsx:**
-- Campos novos no form de edição: `price_cents` e `stripe_price_id`
+---
 
-**Pré-requisito:** Ativar integração Stripe (requer chave secreta do utilizador).
+### 4. Dashboard do Participante
+
+**Ficheiro:** `src/pages/ParticipantDashboard.tsx`
+**Rota:** `/dashboard` (protegida, requer autenticação)
+
+- Cards de resumo: cursos inscritos, cursos concluídos, certificados
+- Lista de cursos com barra de progresso e link para continuar
+- Secção de certificados com download
+- Próximos eventos (da tabela `events`)
+
+**Sidebar:** Adicionar item "Meu Painel" em `PublicSidebar.tsx`
+
+---
+
+### 5. Pesquisa Global
+
+**Componente:** `src/components/GlobalSearch.tsx`
+- Input de pesquisa no header/sidebar com dropdown de resultados
+- Pesquisa client-side em 3 fontes: artigos (`articles`), cursos (`courses`), eventos (`events`)
+- Resultados agrupados por tipo com ícones e links diretos
+- Debounce de 300ms no input
+
+---
+
+### 6. Paginação
+
+**Galeria de Membros** (`AdminMembersGallery.tsx`):
+- Paginar resultados com 20 membros por página
+- Usar componente `Pagination` existente em `src/components/ui/pagination.tsx`
+
+**Relatório Académico** (`AdminAcademicReport.tsx`):
+- Paginar tabela com 25 linhas por página
+- Manter filtros e pesquisa a funcionar sobre todos os dados, paginando o resultado filtrado
+
+---
 
 ### Ordem de implementação
-1. Migração DB (adicionar `price_cents`, `stripe_price_id` a `courses`)
-2. Criar página `AdminAcademicReport.tsx` + rota + sidebar
-3. Ativar Stripe e criar edge functions de checkout/webhook
-4. Atualizar `CourseDetailPage` com lógica de compra
-5. Atualizar `AdminCoursesTable` com campos de preço
+
+1. Exportação CSV (rápido, sem dependências)
+2. Paginação (melhoria imediata de performance)
+3. Dashboard do participante (nova página + rota)
+4. Certificados PDF (edge function + tabela + UI)
+5. Pesquisa global (componente transversal)
+6. Notificações email (requer setup de domínio)
 
