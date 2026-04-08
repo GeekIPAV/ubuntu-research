@@ -3,7 +3,7 @@ import {
   Home, BookOpen, GraduationCap, FlaskConical, ScrollText, Compass, Award,
   BarChart3, Newspaper, Settings, ClipboardCheck, Users, Globe, FolderOpen,
   ShieldCheck, Handshake, Heart, LayoutGrid, BookMarked, Clock, Languages,
-  ChevronDown, Calendar, MapPin, LayoutDashboard,
+  ChevronDown, Calendar, MapPin, LayoutDashboard, Library,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
