@@ -361,19 +361,12 @@ function LibraryCard({
           </div>
         )}
 
-        {/* External link */}
-        {item.external_url && (
-          <a
-            href={item.external_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-primary font-medium mt-auto pt-2 link-underline"
-          >
-            {tx("Ver publicação", "View publication")}
-            <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-          </a>
-        )}
+        {/* View details */}
+        <span className="inline-flex items-center gap-1 text-xs text-primary font-medium mt-auto pt-2 link-underline">
+          {tx("Ver detalhes", "View details")}
+          <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }
