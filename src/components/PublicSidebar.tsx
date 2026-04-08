@@ -136,6 +136,7 @@ export function PublicSidebar() {
         { title: tx("Educação Não-Formal", "Non-Formal Education"), url: "/academia/educacao-nao-formal", icon: BookMarked },
         { title: tx("Formatos", "Formats"), url: "/academia/formatos", icon: LayoutGrid },
         { title: tx("Recursos", "Resources"), url: "/academia/recursos", icon: FolderOpen },
+        { title: tx("Biblioteca", "Library"), url: "/biblioteca", icon: Library },
       ],
     },
     {
