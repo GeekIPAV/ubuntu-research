@@ -392,6 +392,66 @@ export type Database = {
         }
         Relationships: []
       }
+      library: {
+        Row: {
+          authors: string[]
+          category: string
+          cover_image_url: string | null
+          created_at: string
+          description_en: string
+          description_pt: string
+          external_url: string | null
+          id: string
+          isbn: string | null
+          language: string
+          publisher: string
+          sort_order: number
+          tags: string[]
+          title: string
+          type: string
+          updated_at: string
+          year: number
+        }
+        Insert: {
+          authors?: string[]
+          category?: string
+          cover_image_url?: string | null
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          external_url?: string | null
+          id?: string
+          isbn?: string | null
+          language?: string
+          publisher?: string
+          sort_order?: number
+          tags?: string[]
+          title: string
+          type?: string
+          updated_at?: string
+          year?: number
+        }
+        Update: {
+          authors?: string[]
+          category?: string
+          cover_image_url?: string | null
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          external_url?: string | null
+          id?: string
+          isbn?: string | null
+          language?: string
+          publisher?: string
+          sort_order?: number
+          tags?: string[]
+          title?: string
+          type?: string
+          updated_at?: string
+          year?: number
+        }
+        Relationships: []
+      }
       module_lessons: {
         Row: {
           content_en: string
