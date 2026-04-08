@@ -12,7 +12,7 @@ import { useI18n } from "@/hooks/use-i18n";
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
+  transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
 };
 
 const stagger = {
@@ -69,13 +69,13 @@ export default function HomePage() {
               )}
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
-              <Link to="/publicacoes" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-colors">
+              <Link to="/publicacoes" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-all duration-200 active:scale-[0.98]">
                 <BookOpen className="w-4 h-4" />
                 {tx("Explorar Publicações", "Explore Publications")}
               </Link>
-              <Link to="/academia" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-muted/60 transition-colors">
+              <Link to="/academia" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-muted/60 transition-all duration-200 active:scale-[0.98] group">
                 {tx("Sobre a Academia", "About the Academy")}
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
               </Link>
             </div>
           </motion.div>
@@ -87,8 +87,8 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto px-6">
           <motion.div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-border" variants={stagger} initial="initial" animate="animate">
             {highlights.map((stat) => (
-              <motion.div key={stat.label} variants={fadeUp} className="py-6 sm:py-8 px-4 text-center">
-                <div className="font-display text-2xl sm:text-3xl font-semibold text-foreground">{stat.value}</div>
+              <motion.div key={stat.label} variants={fadeUp} className="py-6 sm:py-8 px-4 text-center group">
+                <div className="font-display text-2xl sm:text-3xl font-semibold text-foreground group-hover:text-primary transition-colors duration-300">{stat.value}</div>
                 <div className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground font-medium mt-1">{stat.label}</div>
               </motion.div>
             ))}
@@ -106,9 +106,9 @@ export default function HomePage() {
         </motion.div>
         <LatestArticles />
         <div className="mt-6 text-center">
-          <Link to="/publicacoes" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+          <Link to="/publicacoes" className="inline-flex items-center gap-2 text-sm font-medium text-primary link-underline group">
             {tx("Ver todas as publicações", "View all publications")}
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
           </Link>
         </div>
       </section>
@@ -128,7 +128,7 @@ export default function HomePage() {
           </p>
         </motion.div>
         <motion.div {...fadeUp}>
-          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6 card-hover">
             <WorldMap />
           </div>
         </motion.div>
@@ -145,19 +145,19 @@ export default function HomePage() {
         <motion.div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" variants={stagger} initial="initial" animate="animate">
           {sections.map((section) => (
             <motion.div key={section.href} variants={fadeUp}>
-              <Link to={section.href} className="group block rounded-xl border border-border bg-card p-5 hover:border-primary/30 hover:shadow-sm transition-all duration-200">
+              <Link to={section.href} className="group block rounded-xl border border-border bg-card p-5 card-hover">
                 <div className="flex items-start gap-3.5">
-                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${section.accent}`}>
+                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg icon-container ${section.accent}`}>
                     <section.icon className="h-4.5 w-4.5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-display text-[15px] font-semibold text-foreground group-hover:text-primary transition-colors">{section.title}</h3>
+                    <h3 className="font-display text-[15px] font-semibold text-foreground group-hover:text-primary transition-colors duration-200">{section.title}</h3>
                     <p className="text-[13px] text-muted-foreground mt-1 leading-relaxed line-clamp-2">{section.desc}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 mt-3.5 text-[11px] uppercase tracking-[0.08em] font-semibold text-muted-foreground group-hover:text-primary transition-colors">
+                <div className="flex items-center gap-1 mt-3.5 text-[11px] uppercase tracking-[0.08em] font-semibold text-muted-foreground group-hover:text-primary transition-colors duration-200">
                   {tx("Explorar", "Explore")}
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
                 </div>
               </Link>
             </motion.div>
@@ -174,10 +174,10 @@ export default function HomePage() {
             </blockquote>
             <p className="text-label mt-4">{tx("Filosofia Ubuntu", "Ubuntu Philosophy")}</p>
             <div className="flex justify-center gap-3 mt-8">
-              <Link to="/academia/manifesto" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
+              <Link to="/academia/manifesto" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-all duration-200 active:scale-[0.98]">
                 {tx("Ler o Manifesto", "Read the Manifesto")}
               </Link>
-              <Link to="/academia/impacto" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-muted/60 transition-colors">
+              <Link to="/academia/impacto" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-muted/60 transition-all duration-200 active:scale-[0.98]">
                 {tx("Ver Impacto", "View Impact")}
               </Link>
             </div>
