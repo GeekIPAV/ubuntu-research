@@ -6,6 +6,7 @@ import { useI18n } from "@/hooks/use-i18n";
 import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/hooks/use-auth";
 import { Globe, Moon, Sun, Pencil, PencilOff, User, LogOut, LogIn } from "lucide-react";
+import { HelpBot } from "./HelpBot";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
