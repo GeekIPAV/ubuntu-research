@@ -3,7 +3,7 @@ import {
   Home, BookOpen, GraduationCap, FlaskConical, ScrollText, Compass, Award,
   BarChart3, Newspaper, Settings, ClipboardCheck, Users, Globe, FolderOpen,
   ShieldCheck, Handshake, Heart, LayoutGrid, BookMarked, Clock, Languages,
-  ChevronDown, Calendar, MapPin, LayoutDashboard,
+  ChevronDown, Calendar, MapPin, LayoutDashboard, Library,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -136,6 +136,7 @@ export function PublicSidebar() {
         { title: tx("Educação Não-Formal", "Non-Formal Education"), url: "/academia/educacao-nao-formal", icon: BookMarked },
         { title: tx("Formatos", "Formats"), url: "/academia/formatos", icon: LayoutGrid },
         { title: tx("Recursos", "Resources"), url: "/academia/recursos", icon: FolderOpen },
+        { title: tx("Biblioteca", "Library"), url: "/biblioteca", icon: Library },
       ],
     },
     {
