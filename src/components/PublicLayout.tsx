@@ -7,6 +7,7 @@ import { useTheme } from "@/hooks/use-theme";
 import { useAuth } from "@/hooks/use-auth";
 import { Globe, Moon, Sun, Pencil, PencilOff, User, LogOut, LogIn } from "lucide-react";
 import { HelpBot } from "./HelpBot";
+import { GuidedTour } from "./GuidedTour";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -125,6 +126,7 @@ export function PublicLayout() {
           <main className="flex-1 overflow-auto">
             <Outlet />
           </main>
+          <GuidedTour />
           <HelpBot />
         </div>
       </div>
