@@ -57,7 +57,7 @@ function CollapsibleGroup({
             {items.map((item) => (
               <SidebarMenuItem key={item.url}>
                 <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                  <NavLink to={item.url} end className="hover:bg-sidebar-accent/60 transition-colors text-[13px]" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium">
+                  <NavLink to={item.url} end className="hover:bg-sidebar-accent/60 transition-all duration-200 text-[13px]" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium">
                     <item.icon className="h-4 w-4 opacity-60" />
                   </NavLink>
                 </SidebarMenuButton>
@@ -73,19 +73,27 @@ function CollapsibleGroup({
     <Collapsible open={open} onOpenChange={setOpen}>
       <SidebarGroup className="py-1">
         <CollapsibleTrigger className="w-full">
-          <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.1em] font-bold text-muted-foreground/70 px-3 mb-0.5 cursor-pointer hover:text-muted-foreground transition-colors flex items-center justify-between">
+          <SidebarGroupLabel className="text-[10px] uppercase tracking-[0.1em] font-bold text-muted-foreground/70 px-3 mb-0.5 cursor-pointer hover:text-muted-foreground transition-colors duration-200 flex items-center justify-between">
             <span>{label}</span>
-            <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", open && "rotate-180")} />
+            <ChevronDown className={cn(
+              "h-3 w-3 transition-transform duration-300 ease-out-expo",
+              open && "rotate-180"
+            )} />
           </SidebarGroupLabel>
         </CollapsibleTrigger>
-        <CollapsibleContent>
+        <CollapsibleContent className="data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up overflow-hidden">
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                    <NavLink to={item.url} end className="hover:bg-sidebar-accent/60 transition-colors text-[13px]" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium">
-                      <item.icon className="h-4 w-4 opacity-60" />
+                    <NavLink
+                      to={item.url}
+                      end
+                      className="hover:bg-sidebar-accent/60 transition-all duration-200 text-[13px] group/item"
+                      activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium"
+                    >
+                      <item.icon className="h-4 w-4 opacity-50 group-hover/item:opacity-80 transition-opacity duration-200" />
                       <span>{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
@@ -177,7 +185,7 @@ export function PublicSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-sidebar-border pb-4 pt-1">
         <div className="flex items-center gap-2.5 px-1">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-foreground text-background font-display font-semibold text-sm tracking-tight">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-foreground text-background font-display font-semibold text-sm tracking-tight transition-transform duration-200 hover:scale-105">
             U
           </div>
           {!collapsed && (
@@ -193,15 +201,15 @@ export function PublicSidebar() {
         </div>
       </SidebarHeader>
 
-      <SidebarContent className="pt-1">
+      <SidebarContent className="pt-1 smooth-scroll">
         {/* Home — always visible, no group */}
         <SidebarGroup className="py-1">
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={isActive("/")}>
-                  <NavLink to="/" end className="hover:bg-sidebar-accent/60 transition-colors text-[13px]" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium">
-                    <Home className="h-4 w-4 opacity-60" />
+                  <NavLink to="/" end className="hover:bg-sidebar-accent/60 transition-all duration-200 text-[13px] group/home" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium">
+                    <Home className="h-4 w-4 opacity-50 group-hover/home:opacity-80 transition-opacity duration-200" />
                     {!collapsed && <span>{tx("Início", "Home")}</span>}
                   </NavLink>
                 </SidebarMenuButton>
@@ -229,9 +237,9 @@ export function PublicSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={() => setLang(lang === "pt" ? "en" : "pt")}
-              className="hover:bg-sidebar-accent/60 transition-colors text-[13px] cursor-pointer"
+              className="hover:bg-sidebar-accent/60 transition-all duration-200 text-[13px] cursor-pointer group/lang"
             >
-              <Languages className="h-4 w-4 opacity-60" />
+              <Languages className="h-4 w-4 opacity-50 group-hover/lang:opacity-80 transition-opacity duration-200" />
               {!collapsed && (
                 <span>{lang === "pt" ? "English" : "Português"}</span>
               )}
@@ -240,8 +248,8 @@ export function PublicSidebar() {
 
           <SidebarMenuItem>
             <SidebarMenuButton asChild isActive={location.pathname.startsWith("/admin")}>
-              <NavLink to="/admin" className="hover:bg-sidebar-accent/60 transition-colors text-[13px]" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium">
-                <Settings className="h-4 w-4 opacity-60" />
+              <NavLink to="/admin" className="hover:bg-sidebar-accent/60 transition-all duration-200 text-[13px] group/admin" activeClassName="bg-sidebar-accent text-sidebar-accent-foreground font-medium">
+                <Settings className="h-4 w-4 opacity-50 group-hover/admin:opacity-80 transition-opacity duration-200" />
                 {!collapsed && <span>Backoffice</span>}
               </NavLink>
             </SidebarMenuButton>
