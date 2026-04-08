@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { BookOpen, Search, Filter, ExternalLink, BookMarked, FileText, GraduationCap, ArrowUpRight } from "lucide-react";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
@@ -300,7 +301,7 @@ function LibraryCard({
   const accentClass = accent === "primary" ? "bg-primary/10 text-primary" : "bg-accent/15 text-accent-foreground";
 
   return (
-    <div className="group rounded-xl border border-border bg-card p-5 card-hover flex gap-4">
+    <Link to={`/biblioteca/${item.id}`} className="group rounded-xl border border-border bg-card p-5 card-hover flex gap-4 no-underline">
       {/* Cover or icon */}
       {item.cover_image_url ? (
         <div className="w-20 h-28 shrink-0 rounded-lg overflow-hidden bg-muted">
@@ -360,19 +361,12 @@ function LibraryCard({
           </div>
         )}
 
-        {/* External link */}
-        {item.external_url && (
-          <a
-            href={item.external_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-primary font-medium mt-auto pt-2 link-underline"
-          >
-            {tx("Ver publicação", "View publication")}
-            <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-          </a>
-        )}
+        {/* View details */}
+        <span className="inline-flex items-center gap-1 text-xs text-primary font-medium mt-auto pt-2 link-underline">
+          {tx("Ver detalhes", "View details")}
+          <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
+        </span>
       </div>
-    </div>
+    </Link>
   );
 }
