@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { Article } from "@/data/articles";
 import { useI18n } from "@/hooks/use-i18n";
 import { tx } from "@/lib/i18n-helpers";
+import { ArrowUpRight } from "lucide-react";
 
 interface ArticleCardProps {
   article: Article;
@@ -22,11 +23,11 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
 
   return (
     <motion.button
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       onClick={onClick}
-      className={`insight-card text-left w-full cursor-pointer ${
+      className={`insight-card text-left w-full cursor-pointer group ${
         isSelected ? "outline outline-2 outline-primary outline-offset-[-2px]" : ""
       }`}
     >
@@ -40,7 +41,7 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
         </span>
       </div>
 
-      <h3 className="font-display text-lg font-medium text-foreground leading-snug mt-1">
+      <h3 className="font-display text-lg font-medium text-foreground leading-snug mt-1 group-hover:text-primary transition-colors duration-200">
         {tx(article.title, lang)}
       </h3>
       <p className="text-sm text-muted-foreground mt-1 leading-relaxed line-clamp-2">
@@ -73,10 +74,11 @@ export function ArticleCard({ article, index, isSelected, onClick }: ArticleCard
         </div>
         <Link
           to={`/artigo/${article.id}`}
-          className="text-xs text-primary hover:underline font-medium"
+          className="inline-flex items-center gap-1 text-xs text-primary font-medium link-underline"
           onClick={(e) => e.stopPropagation()}
         >
           {t("detail.viewDetails")}
+          <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
         </Link>
       </div>
     </motion.button>
