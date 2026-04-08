@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { BookOpen, Search, Filter, ExternalLink, BookMarked, FileText, GraduationCap, ArrowUpRight } from "lucide-react";
 import { PageHead } from "@/components/PageHead";
 import { PageBreadcrumb } from "@/components/PageBreadcrumb";
@@ -300,7 +301,7 @@ function LibraryCard({
   const accentClass = accent === "primary" ? "bg-primary/10 text-primary" : "bg-accent/15 text-accent-foreground";
 
   return (
-    <div className="group rounded-xl border border-border bg-card p-5 card-hover flex gap-4">
+    <Link to={`/biblioteca/${item.id}`} className="group rounded-xl border border-border bg-card p-5 card-hover flex gap-4 no-underline">
       {/* Cover or icon */}
       {item.cover_image_url ? (
         <div className="w-20 h-28 shrink-0 rounded-lg overflow-hidden bg-muted">
