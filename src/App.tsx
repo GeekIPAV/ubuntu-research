@@ -21,6 +21,7 @@ import AdminCoursesTable from "./pages/admin/AdminCoursesTable";
 import AdminUsersTable from "./pages/admin/AdminUsersTable";
 import AdminMembersGallery from "./pages/admin/AdminMembersGallery";
 import AdminAcademicReport from "./pages/admin/AdminAcademicReport";
+import AdminLibraryTable from "./pages/admin/AdminLibraryTable";
 import AcademiaAbout from "./pages/academia/AcademiaAbout";
 import AcademiaMission from "./pages/academia/AcademiaMission";
 import AcademiaMethodology from "./pages/academia/AcademiaMethodology";
@@ -117,6 +118,7 @@ const App = () => (
               <Route path="users" element={<AdminUsersTable />} />
               <Route path="members" element={<AdminMembersGallery />} />
               <Route path="academic" element={<AdminAcademicReport />} />
+              <Route path="library" element={<AdminLibraryTable />} />
             </Route>
             <Route path="/reset-password" element={<ResetPassword />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
