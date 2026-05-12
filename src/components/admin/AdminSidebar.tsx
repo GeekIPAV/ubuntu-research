@@ -1,4 +1,4 @@
-import { Database, FileText, ArrowLeft, BookOpen, Users, LayoutGrid, GraduationCap, Library, Lock, SlidersHorizontal } from "lucide-react";
+import { Database, FileText, ArrowLeft, BookOpen, Users, LayoutGrid, GraduationCap, Library } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -20,8 +20,6 @@ const tables = [
   { title: "Users", url: "/admin/users", icon: Users },
   { title: "Members", url: "/admin/members", icon: LayoutGrid },
   { title: "Biblioteca", url: "/admin/library", icon: Library },
-  { title: "Central de Comando", url: "/admin/manager", icon: SlidersHorizontal },
-  { title: "Permissões", url: "/admin/permissions", icon: Lock },
   { title: "Relatório Académico", url: "/admin/academic", icon: GraduationCap },
 ];
 
@@ -42,9 +40,9 @@ export function AdminSidebar() {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <NavLink to="/dashboard" end className="hover:bg-muted/50" activeClassName="">
+                  <NavLink to="/" end className="hover:bg-muted/50" activeClassName="">
                     <ArrowLeft className="mr-2 h-4 w-4" />
-                    {!collapsed && <span>Voltar ao Portal</span>}
+                    {!collapsed && <span>Voltar ao Dashboard</span>}
                   </NavLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>

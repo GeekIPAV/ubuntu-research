@@ -8,7 +8,6 @@ interface AuthContextType {
   session: Session | null;
   loading: boolean;
   role: AppRole | null;
-  roles: AppRole[];
   isAdmin: boolean;
   isGestor: boolean;
   isFormador: boolean;
@@ -23,7 +22,6 @@ const AuthContext = createContext<AuthContextType>({
   session: null,
   loading: true,
   role: null,
-  roles: [],
   isAdmin: false,
   isGestor: false,
   isFormador: false,
@@ -37,16 +35,17 @@ const AuthContext = createContext<AuthContextType>({
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
-  const [roles, setRoles] = useState<AppRole[]>([]);
+  const [role, setRole] = useState<AppRole | null>(null);
   const [editMode, setEditMode] = useState(false);
 
   const fetchRole = useCallback(async (userId: string) => {
     const { data } = await supabase
       .from("user_roles")
       .select("role")
-      .eq("user_id", userId);
-    const list = (data ?? []).map((r) => r.role as AppRole);
-    setRoles(list.length ? list : ["participante"]);
+      .eq("user_id", userId)
+      .limit(1)
+      .single();
+    setRole((data?.role as AppRole) ?? "participante");
   }, []);
 
   useEffect(() => {
@@ -57,7 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // defer to avoid deadlock with Supabase auth
           setTimeout(() => fetchRole(sess.user.id), 0);
         } else {
-          setRoles([]);
+          setRole(null);
           setEditMode(false);
         }
         setLoading(false);
@@ -80,18 +79,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
   };
 
-  const role = roles[0] ?? null;
-  const isAdmin = roles.includes("admin");
-  const isGestor = roles.includes("gestor");
-  const isFormador = roles.includes("formador");
-  const isParticipante = roles.includes("participante");
+  const isAdmin = role === "admin";
+  const isGestor = role === "gestor";
+  const isFormador = role === "formador";
+  const isParticipante = role === "participante";
 
-  const hasRole = (r: AppRole) => roles.includes(r);
+  const hasRole = (r: AppRole) => role === r;
 
   return (
     <AuthContext.Provider
       value={{
-        session, loading, role, roles, isAdmin, isGestor, isFormador, isParticipante,
+        session, loading, role, isAdmin, isGestor, isFormador, isParticipante,
         hasRole, editMode, setEditMode, signOut,
       }}
     >

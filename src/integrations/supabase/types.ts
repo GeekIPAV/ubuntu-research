@@ -184,42 +184,6 @@ export type Database = {
           },
         ]
       }
-      component_permissions: {
-        Row: {
-          component_group: string
-          component_key: string
-          component_label_en: string
-          component_label_pt: string
-          created_at: string
-          id: string
-          is_visible: boolean
-          role: Database["public"]["Enums"]["app_role"]
-          updated_at: string
-        }
-        Insert: {
-          component_group?: string
-          component_key: string
-          component_label_en?: string
-          component_label_pt?: string
-          created_at?: string
-          id?: string
-          is_visible?: boolean
-          role: Database["public"]["Enums"]["app_role"]
-          updated_at?: string
-        }
-        Update: {
-          component_group?: string
-          component_key?: string
-          component_label_en?: string
-          component_label_pt?: string
-          created_at?: string
-          id?: string
-          is_visible?: boolean
-          role?: Database["public"]["Enums"]["app_role"]
-          updated_at?: string
-        }
-        Relationships: []
-      }
       course_enrollments: {
         Row: {
           course_id: string
@@ -338,63 +302,6 @@ export type Database = {
           title_en?: string
           title_pt?: string
           updated_at?: string
-        }
-        Relationships: []
-      }
-      dashboard_templates: {
-        Row: {
-          created_at: string
-          id: string
-          position: number
-          role: Database["public"]["Enums"]["app_role"]
-          updated_at: string
-          widget_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          position?: number
-          role: Database["public"]["Enums"]["app_role"]
-          updated_at?: string
-          widget_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          position?: number
-          role?: Database["public"]["Enums"]["app_role"]
-          updated_at?: string
-          widget_id?: string
-        }
-        Relationships: []
-      }
-      enrollments: {
-        Row: {
-          created_at: string
-          id: string
-          notion_entity_id: string | null
-          notion_program_id: string
-          status: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          notion_entity_id?: string | null
-          notion_program_id: string
-          status?: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          notion_entity_id?: string | null
-          notion_program_id?: string
-          status?: string
-          updated_at?: string
-          user_id?: string
         }
         Relationships: []
       }
@@ -677,90 +584,8 @@ export type Database = {
           },
         ]
       }
-      notion_entities: {
-        Row: {
-          country: string
-          created_at: string
-          id: string
-          logo_url: string | null
-          name: string
-          synced_at: string
-          type: string
-          updated_at: string
-        }
-        Insert: {
-          country?: string
-          created_at?: string
-          id: string
-          logo_url?: string | null
-          name?: string
-          synced_at?: string
-          type?: string
-          updated_at?: string
-        }
-        Update: {
-          country?: string
-          created_at?: string
-          id?: string
-          logo_url?: string | null
-          name?: string
-          synced_at?: string
-          type?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      notion_programs: {
-        Row: {
-          cover_url: string | null
-          created_at: string
-          description_en: string
-          description_pt: string
-          end_date: string | null
-          id: string
-          location: string
-          start_date: string | null
-          status: string
-          synced_at: string
-          title_en: string
-          title_pt: string
-          updated_at: string
-        }
-        Insert: {
-          cover_url?: string | null
-          created_at?: string
-          description_en?: string
-          description_pt?: string
-          end_date?: string | null
-          id: string
-          location?: string
-          start_date?: string | null
-          status?: string
-          synced_at?: string
-          title_en?: string
-          title_pt?: string
-          updated_at?: string
-        }
-        Update: {
-          cover_url?: string | null
-          created_at?: string
-          description_en?: string
-          description_pt?: string
-          end_date?: string | null
-          id?: string
-          location?: string
-          start_date?: string | null
-          status?: string
-          synced_at?: string
-          title_en?: string
-          title_pt?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       profiles: {
         Row: {
-          address: string
           avatar_url: string | null
           birth_date: string | null
           city: string
@@ -768,14 +593,10 @@ export type Database = {
           created_at: string
           full_name: string
           id: string
-          nif: string
           organization: string
-          phone: string
-          postal_code: string
           updated_at: string
         }
         Insert: {
-          address?: string
           avatar_url?: string | null
           birth_date?: string | null
           city?: string
@@ -783,14 +604,10 @@ export type Database = {
           created_at?: string
           full_name?: string
           id: string
-          nif?: string
           organization?: string
-          phone?: string
-          postal_code?: string
           updated_at?: string
         }
         Update: {
-          address?: string
           avatar_url?: string | null
           birth_date?: string | null
           city?: string
@@ -798,10 +615,7 @@ export type Database = {
           created_at?: string
           full_name?: string
           id?: string
-          nif?: string
           organization?: string
-          phone?: string
-          postal_code?: string
           updated_at?: string
         }
         Relationships: []
@@ -845,48 +659,6 @@ export type Database = {
           type?: string
           updated_at?: string
           url?: string
-        }
-        Relationships: []
-      }
-      route_permissions: {
-        Row: {
-          created_at: string
-          icon: string
-          id: string
-          is_granted: boolean
-          role: Database["public"]["Enums"]["app_role"]
-          route_group: string
-          route_label_en: string
-          route_label_pt: string
-          route_path: string
-          sort_order: number
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          icon?: string
-          id?: string
-          is_granted?: boolean
-          role: Database["public"]["Enums"]["app_role"]
-          route_group?: string
-          route_label_en?: string
-          route_label_pt?: string
-          route_path: string
-          sort_order?: number
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          icon?: string
-          id?: string
-          is_granted?: boolean
-          role?: Database["public"]["Enums"]["app_role"]
-          route_group?: string
-          route_label_en?: string
-          route_label_pt?: string
-          route_path?: string
-          sort_order?: number
-          updated_at?: string
         }
         Relationships: []
       }
@@ -996,30 +768,6 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
-        }
-        Relationships: []
-      }
-      user_widget_positions: {
-        Row: {
-          id: string
-          position: number
-          updated_at: string
-          user_id: string
-          widget_id: string
-        }
-        Insert: {
-          id?: string
-          position?: number
-          updated_at?: string
-          user_id: string
-          widget_id: string
-        }
-        Update: {
-          id?: string
-          position?: number
-          updated_at?: string
-          user_id?: string
-          widget_id?: string
         }
         Relationships: []
       }

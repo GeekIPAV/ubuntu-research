@@ -1,40 +1,86 @@
-## Objetivo
 
-Permitir ao admin editar os templates de dashboard de cada perfil diretamente na página `/dashboard`, com um botão **Editar**, em vez de ter um separador separado em `/admin/manager`.
 
-## Fluxo UX
+## Plano: 6 Melhorias ao Projeto
 
-1. No `/dashboard`, se o utilizador for **admin**, aparece um botão **Editar template** no canto superior direito.
-2. Ao clicar, entra-se em **modo edição**:
-   - Surge um seletor de **perfil-alvo** (Admin / Gestor / Formador / Participante).
-   - O grid de widgets passa a mostrar o template desse perfil (não os widgets do próprio admin).
-   - Cada widget ganha um botão de **remover** (X) por cima.
-   - Aparece uma sidebar/painel lateral "Widgets disponíveis" com os widgets ainda não atribuídos, com botão **Adicionar** (insere no fim).
-   - Drag-and-drop reordena (já existe).
-3. Mudanças são feitas em **estado local** (staging). Botões no topo:
-   - **Gravar** → faz upsert/delete na tabela `dashboard_templates` para o perfil escolhido e invalida queries → atualiza imediatamente o dashboard de todos os utilizadores desse perfil (que ainda não tenham overrides em `user_widget_positions`).
-   - **Cancelar** → descarta alterações e sai do modo edição.
-4. Fora do modo edição, o dashboard funciona como hoje (mostra widgets do próprio utilizador, com drag-and-drop pessoal guardado em `user_widget_positions`).
+### 1. Exportação CSV/Excel do Relatório Académico
 
-## Alterações de código
+**Ficheiro:** `src/pages/admin/AdminAcademicReport.tsx`
 
-- **`src/pages/DashboardPage.tsx`**
-  - Adicionar estado `editMode`, `editRole`, `draftOrder`.
-  - Mostrar botão **Editar template** apenas se `roles.includes("admin")`.
-  - Quando em `editMode`, carregar `dashboard_templates` para `editRole` em vez de usar `useDashboardWidgets()`.
-  - Renderizar overlay com botão **remover** em cada `SortableWidget`.
-  - Painel lateral com widgets disponíveis (`WIDGET_REGISTRY` menos os já em `draftOrder`).
-  - Botões **Gravar** / **Cancelar** no topo.
-- **Novo hook `src/hooks/use-dashboard-template-editor.tsx`** (opcional, para limpeza)
-  - Encapsula: load template por role, mutations de save (delete-all + insert-all numa transação simples via duas queries), invalidação das queries `["dashboard-widgets"]` e `["admin-dashboard-templates"]`.
-- **`src/pages/admin/AdminManager.tsx`**
-  - Remover o separador **Dashboard** (ou substituir por uma nota a apontar para `/dashboard` → "Editar template"). Manter apenas Acessos e Componentes.
-- **`src/components/admin/DashboardTemplateEditor.tsx`**
-  - Apagar (já não é usado).
+- Adicionar botão "Exportar CSV" no cabeçalho, ao lado dos filtros
+- Gerar CSV client-side a partir do array `filtered` (Nome, Email, Organização, Curso, Progresso, Estado)
+- Trigger download via `Blob` + `URL.createObjectURL`
+- Sem dependências adicionais
 
-## Notas técnicas
+---
 
-- A tabela `dashboard_templates` mantém-se inalterada — só muda o ponto de entrada da UI.
-- Ao gravar, fazemos `delete from dashboard_templates where role = X` seguido de `insert` em massa com as novas posições (mais simples que diff). RLS já permite a admin.
-- O dashboard pessoal de cada utilizador continua a respeitar `user_widget_positions` (overrides individuais).
-- Skeleton loaders mantêm-se durante o carregamento do template em modo edição.
+### 2. Notificações por Email
+
+**Pré-requisito:** Configurar domínio de email via Lovable Cloud.
+
+- Configurar infraestrutura de email (domínio, filas, cron)
+- Criar edge function `send-transactional-email` com templates:
+  - `enrollment-confirmation` — enviado quando utilizador se inscreve num curso
+  - `module-completed` — enviado quando todas as lições de um módulo são concluídas
+- Invocar a função no frontend após inscrição (`useEnroll`) e após marcar lição completa (verificando se módulo ficou 100%)
+
+---
+
+### 3. Certificados de Conclusão em PDF
+
+**Edge function:** `supabase/functions/generate-certificate/index.ts`
+- Recebe `course_id`, valida utilizador autenticado
+- Verifica que todas as lições do curso estão completas
+- Gera PDF com jsPDF (nome, curso, data) e retorna como base64 ou upload para storage
+- Tabela nova `certificates` (id, user_id, course_id, pdf_url, issued_at) para guardar referência
+
+**Migração DB:** Criar tabela `certificates` com RLS (users podem ver os seus, admins vêem todos)
+
+**UI:** Botão "Descarregar Certificado" no `CourseDetailPage` quando curso 100% completo
+
+---
+
+### 4. Dashboard do Participante
+
+**Ficheiro:** `src/pages/ParticipantDashboard.tsx`
+**Rota:** `/dashboard` (protegida, requer autenticação)
+
+- Cards de resumo: cursos inscritos, cursos concluídos, certificados
+- Lista de cursos com barra de progresso e link para continuar
+- Secção de certificados com download
+- Próximos eventos (da tabela `events`)
+
+**Sidebar:** Adicionar item "Meu Painel" em `PublicSidebar.tsx`
+
+---
+
+### 5. Pesquisa Global
+
+**Componente:** `src/components/GlobalSearch.tsx`
+- Input de pesquisa no header/sidebar com dropdown de resultados
+- Pesquisa client-side em 3 fontes: artigos (`articles`), cursos (`courses`), eventos (`events`)
+- Resultados agrupados por tipo com ícones e links diretos
+- Debounce de 300ms no input
+
+---
+
+### 6. Paginação
+
+**Galeria de Membros** (`AdminMembersGallery.tsx`):
+- Paginar resultados com 20 membros por página
+- Usar componente `Pagination` existente em `src/components/ui/pagination.tsx`
+
+**Relatório Académico** (`AdminAcademicReport.tsx`):
+- Paginar tabela com 25 linhas por página
+- Manter filtros e pesquisa a funcionar sobre todos os dados, paginando o resultado filtrado
+
+---
+
+### Ordem de implementação
+
+1. Exportação CSV (rápido, sem dependências)
+2. Paginação (melhoria imediata de performance)
+3. Dashboard do participante (nova página + rota)
+4. Certificados PDF (edge function + tabela + UI)
+5. Pesquisa global (componente transversal)
+6. Notificações email (requer setup de domínio)
+
