@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { User, Save, Camera, Shield, Building, MapPin, Calendar } from "lucide-react";
+import { User, Save, Camera, Shield, Building, MapPin, Calendar, Hash, Phone, Home } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 import { PageHead } from "@/components/PageHead";
@@ -28,6 +28,10 @@ export default function ProfilePage() {
   const [birthDate, setBirthDate] = useState("");
   const [country, setCountry] = useState("");
   const [city, setCity] = useState("");
+  const [nif, setNif] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
+  const [postalCode, setPostalCode] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -36,7 +40,7 @@ export default function ProfilePage() {
     if (!session?.user) return;
     supabase
       .from("profiles")
-      .select("full_name, avatar_url, organization, birth_date, country, city")
+      .select("full_name, avatar_url, organization, birth_date, country, city, nif, phone, address, postal_code")
       .eq("id", session.user.id)
       .single()
       .then(({ data }) => {
@@ -47,6 +51,10 @@ export default function ProfilePage() {
           setBirthDate((data as any).birth_date || "");
           setCountry((data as any).country || "");
           setCity((data as any).city || "");
+          setNif((data as any).nif || "");
+          setPhone((data as any).phone || "");
+          setAddress((data as any).address || "");
+          setPostalCode((data as any).postal_code || "");
         }
         setLoading(false);
       });
@@ -64,6 +72,10 @@ export default function ProfilePage() {
         birth_date: birthDate || null,
         country,
         city,
+        nif,
+        phone,
+        address,
+        postal_code: postalCode,
       } as any)
       .eq("id", session.user.id);
     setSaving(false);
