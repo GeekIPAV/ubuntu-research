@@ -81,9 +81,19 @@ export function ProtectedLayout() {
               </span>
             </div>
             <div className="flex items-center gap-2 mr-2">
-              <span className="text-xs text-muted-foreground hidden sm:inline">
-                {session.user.email}
-              </span>
+              <Link
+                to="/perfil"
+                className="flex items-center gap-2 rounded-full pl-2 pr-1 py-1 hover:bg-muted/60 transition-colors"
+                title={tx("O meu perfil", "My profile")}
+              >
+                <span className="text-xs text-muted-foreground hidden sm:inline max-w-[160px] truncate">
+                  {profile?.full_name || session.user.email}
+                </span>
+                <Avatar className="h-7 w-7">
+                  {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="" />}
+                  <AvatarFallback className="text-[10px]">{initials}</AvatarFallback>
+                </Avatar>
+              </Link>
               <Button
                 variant="ghost"
                 size="icon"
