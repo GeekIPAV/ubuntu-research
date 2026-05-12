@@ -13,23 +13,24 @@ export interface ComponentPermission {
 }
 
 export function useComponentAccess() {
-  const { role, session, isAdmin } = useAuth();
+  const { roles, session, isAdmin } = useAuth();
 
   const query = useQuery({
-    queryKey: ["component-permissions", role],
-    enabled: !!session && !!role,
+    queryKey: ["component-permissions", roles.join(",")],
+    enabled: !!session && roles.length > 0,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("component_permissions")
         .select("*")
-        .eq("role", role!);
+        .in("role", roles);
       if (error) throw error;
       return (data ?? []) as ComponentPermission[];
     },
   });
 
+  // Union: visible if ANY role allows it
   const visibleSet = new Set(
     (query.data ?? []).filter((p) => p.is_visible).map((p) => p.component_key),
   );
