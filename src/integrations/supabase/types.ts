@@ -368,6 +368,36 @@ export type Database = {
         }
         Relationships: []
       }
+      enrollments: {
+        Row: {
+          created_at: string
+          id: string
+          notion_entity_id: string | null
+          notion_program_id: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          notion_entity_id?: string | null
+          notion_program_id: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          notion_entity_id?: string | null
+          notion_program_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           agenda_items: Json | null
@@ -647,8 +677,90 @@ export type Database = {
           },
         ]
       }
+      notion_entities: {
+        Row: {
+          country: string
+          created_at: string
+          id: string
+          logo_url: string | null
+          name: string
+          synced_at: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          country?: string
+          created_at?: string
+          id: string
+          logo_url?: string | null
+          name?: string
+          synced_at?: string
+          type?: string
+          updated_at?: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          name?: string
+          synced_at?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notion_programs: {
+        Row: {
+          cover_url: string | null
+          created_at: string
+          description_en: string
+          description_pt: string
+          end_date: string | null
+          id: string
+          location: string
+          start_date: string | null
+          status: string
+          synced_at: string
+          title_en: string
+          title_pt: string
+          updated_at: string
+        }
+        Insert: {
+          cover_url?: string | null
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          end_date?: string | null
+          id: string
+          location?: string
+          start_date?: string | null
+          status?: string
+          synced_at?: string
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Update: {
+          cover_url?: string | null
+          created_at?: string
+          description_en?: string
+          description_pt?: string
+          end_date?: string | null
+          id?: string
+          location?: string
+          start_date?: string | null
+          status?: string
+          synced_at?: string
+          title_en?: string
+          title_pt?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
+          address: string
           avatar_url: string | null
           birth_date: string | null
           city: string
@@ -656,10 +768,14 @@ export type Database = {
           created_at: string
           full_name: string
           id: string
+          nif: string
           organization: string
+          phone: string
+          postal_code: string
           updated_at: string
         }
         Insert: {
+          address?: string
           avatar_url?: string | null
           birth_date?: string | null
           city?: string
@@ -667,10 +783,14 @@ export type Database = {
           created_at?: string
           full_name?: string
           id: string
+          nif?: string
           organization?: string
+          phone?: string
+          postal_code?: string
           updated_at?: string
         }
         Update: {
+          address?: string
           avatar_url?: string | null
           birth_date?: string | null
           city?: string
@@ -678,7 +798,10 @@ export type Database = {
           created_at?: string
           full_name?: string
           id?: string
+          nif?: string
           organization?: string
+          phone?: string
+          postal_code?: string
           updated_at?: string
         }
         Relationships: []
