@@ -65,6 +65,7 @@ const App = () => (
                     <Route path="academic" element={<AdminAcademicReport />} />
                     <Route path="library" element={<AdminLibraryTable />} />
                     <Route path="permissions" element={<AdminPermissions />} />
+                    <Route path="manager" element={<AdminManager />} />
                   </Route>
 
                   <Route path="*" element={<NotFound />} />
