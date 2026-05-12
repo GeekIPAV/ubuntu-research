@@ -21,6 +21,7 @@ import AdminMembersGallery from "./pages/admin/AdminMembersGallery";
 import AdminAcademicReport from "./pages/admin/AdminAcademicReport";
 import AdminLibraryTable from "./pages/admin/AdminLibraryTable";
 import AdminPermissions from "./pages/admin/AdminPermissions";
+import AdminManager from "./pages/admin/AdminManager";
 import CoursesPage from "./pages/elearning/CoursesPage";
 import CourseDetailPage from "./pages/elearning/CourseDetailPage";
 import ProfilePage from "./pages/ProfilePage";
