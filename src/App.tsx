@@ -24,7 +24,7 @@ import AdminPermissions from "./pages/admin/AdminPermissions";
 import CoursesPage from "./pages/elearning/CoursesPage";
 import CourseDetailPage from "./pages/elearning/CourseDetailPage";
 import ProfilePage from "./pages/ProfilePage";
-import ParticipantDashboard from "./pages/ParticipantDashboard";
+import DashboardPage from "./pages/DashboardPage";
 import LibraryPage from "./pages/LibraryPage";
 import LibraryDetailPage from "./pages/LibraryDetailPage";
 
@@ -46,7 +46,7 @@ const App = () => (
 
                   <Route element={<ProtectedLayout />}>
                     <Route path="/" element={null} />
-                    <Route path="/dashboard" element={<ParticipantDashboard />} />
+                    <Route path="/dashboard" element={<DashboardPage />} />
                     <Route path="/perfil" element={<ProfilePage />} />
                     <Route path="/elearning" element={<CoursesPage />} />
                     <Route path="/elearning/:id" element={<CourseDetailPage />} />

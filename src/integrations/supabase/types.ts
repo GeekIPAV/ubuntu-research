@@ -184,6 +184,42 @@ export type Database = {
           },
         ]
       }
+      component_permissions: {
+        Row: {
+          component_group: string
+          component_key: string
+          component_label_en: string
+          component_label_pt: string
+          created_at: string
+          id: string
+          is_visible: boolean
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at: string
+        }
+        Insert: {
+          component_group?: string
+          component_key: string
+          component_label_en?: string
+          component_label_pt?: string
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+        }
+        Update: {
+          component_group?: string
+          component_key?: string
+          component_label_en?: string
+          component_label_pt?: string
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       course_enrollments: {
         Row: {
           course_id: string

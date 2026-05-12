@@ -1,103 +1,102 @@
-## Refactor para Portal Privado com RBAC Dinâmico
+## Objetivo
 
-Transformar a aplicação num portal transacional fechado, com navegação e acesso controlados dinamicamente por permissões geríveis no backoffice.
+Tornar o Dashboard adaptativo por role e introduzir controlo de acesso granular a componentes (não apenas rotas), com gestão no backoffice.
 
-### 1. Base de dados (migração Supabase)
+## 1. Base de dados — `component_permissions`
 
-Criar tabela `route_permissions`:
-- `id` (uuid, PK)
-- `role` (app_role enum — não foreign key, dado que `user_roles` agrupa user→role; usamos o enum diretamente para mapear permissão por papel)
-- `route_path` (text)
-- `route_label_pt`, `route_label_en` (text)
-- `route_group` (text, opcional — agrupar no menu)
-- `icon` (text — nome de ícone Lucide)
-- `is_granted` (boolean, default false)
-- `sort_order` (int)
-- `created_at`, `updated_at`
-- UNIQUE (`role`, `route_path`)
+Nova tabela para controlar visibilidade de widgets/componentes (separada de `route_permissions` para clareza).
 
-RLS:
-- SELECT: público autenticado (`auth.uid() is not null`)
-- INSERT/UPDATE/DELETE: só `has_role(auth.uid(), 'admin')`
+Colunas: `id`, `role` (app_role), `component_key` (text — ex: `dashboard.admin_stats`, `dashboard.my_enrollments`, `library.export_pdf`), `component_label_pt`, `component_label_en`, `component_group` (ex: `dashboard`, `library`, `elearning`), `is_visible` (boolean), `created_at`, `updated_at`. UNIQUE em (`role`, `component_key`).
 
-Nota: usar `role` (enum) em vez de FK para `user_roles.id` é mais limpo, porque `user_roles` mapeia utilizadores a papéis, não define os papéis em si. Confirmamos isto na arquitetura existente.
+RLS: leitura para `authenticated`; CRUD apenas para `admin` (via `has_role`).
 
-Seed inicial com as rotas do portal (ver secção 2) e permissões sensatas por papel.
+Seed inicial com widgets do dashboard:
+- `dashboard.admin_global_stats` (admin)
+- `dashboard.admin_system_alerts` (admin)
+- `dashboard.gestor_team_overview` (gestor)
+- `dashboard.gestor_pending_reviews` (gestor)
+- `dashboard.formador_my_classes` (formador)
+- `dashboard.formador_pending_evaluations` (formador)
+- `dashboard.participante_enrollment_status` (participante)
+- `dashboard.participante_upcoming_events` (todos)
+- `dashboard.participante_my_certificates` (participante)
 
-### 2. Limpeza de rotas (`src/App.tsx`)
+## 2. Hook `useComponentAccess` + componente `<AccessControl>`
 
-Remover do layout público todas as rotas institucionais:
-- `/academia/*` (todas as variantes)
-- `/rede/*`
-- `/publicacoes`, `/artigo/:id`, `/agenda`, `/agenda/:id`, `/parceiros`, `/avaliacao`, `/biblioteca`, `/biblioteca/:id`
-- `HomePage` pública
+`src/hooks/use-component-access.tsx`:
+- React Query a buscar `component_permissions` para o role atual (cacheado 5min).
+- Expõe `isVisible(component_key): boolean`, `isLoading`.
+- Admin tem acesso implícito a tudo.
 
-Manter público apenas:
-- `/login`, `/reset-password`
+`src/components/AccessControl.tsx`:
+```tsx
+<AccessControl componentKey="dashboard.admin_global_stats" fallback={<Skeleton/>}>
+  <AdminStatsWidget />
+</AccessControl>
+```
+- Props: `componentKey` ou `roles` (array de AppRole), `fallback`, `children`.
+- Durante `isLoading` mostra `<Skeleton>` (não null) para evitar flicker.
+- Se não permitido: renderiza `null` ou `fallback`.
 
-Criar novo `ProtectedLayout` que envolve todas as rotas autenticadas (substitui `PublicLayout` para uso autenticado). Rotas dentro:
-- `/` → redirect para `/dashboard`
-- `/dashboard` (ParticipantDashboard)
-- `/perfil`
-- `/elearning`, `/elearning/:id`
-- `/biblioteca`, `/biblioteca/:id` (mover para protegido)
-- (outras páginas que façam sentido manter como ferramentas internas)
+## 3. Refactor `/dashboard`
 
-Manter `/admin/*` separado com `AdminLayout`, adicionar `/admin/permissions`.
+Substituir `ParticipantDashboard` por novo `DashboardPage` composto por widgets independentes. Cada widget:
+- É um componente isolado em `src/components/dashboard/`.
+- Faz a sua própria query Supabase (filtrada por `auth.uid()` via RLS — segurança server-side).
+- Mostra Skeleton enquanto carrega.
+- É envolvido em `<AccessControl componentKey="...">`.
 
-Ficheiros a apagar: todas as páginas em `src/pages/academia/`, `src/pages/regions/`, `src/pages/HomePage.tsx`, `src/pages/AgendaPage.tsx`, `src/pages/EventPage.tsx`, `src/pages/PartnersPage.tsx`, `src/pages/AvaliacaoDashboard.tsx`, `src/pages/Index.tsx`, `src/pages/ArticlePage.tsx`. E componentes só usados por elas (`PublicSidebar`, `PublicLayout`, `home/*`, `network/*`, `regional/*`, `ArticleCard`, `ArticleDetail`, `WorldMap`).
+Widgets a criar:
+- `AdminGlobalStatsWidget` — contagens (utilizadores, cursos, artigos, library).
+- `AdminSystemAlertsWidget` — placeholder informativo (sem integração externa nesta fase).
+- `GestorTeamOverviewWidget` — total de participantes inscritos (lista resumida).
+- `GestorPendingReviewsWidget` — placeholder com count de quizzes recentes.
+- `FormadorMyClassesWidget` — cursos onde o formador está marcado (por agora: lista de cursos publicados, placeholder até existir tabela de turmas).
+- `FormadorPendingEvaluationsWidget` — placeholder.
+- `ParticipanteEnrollmentStatusWidget` — extraído da página atual (cursos + progresso).
+- `ParticipanteCertificatesWidget` — extraído da página atual.
+- `UpcomingEventsWidget` — próximos eventos (visível a vários roles).
 
-### 3. Hook de permissões (`src/hooks/use-permissions.tsx`)
+Layout: grid responsivo (`grid-cols-1 md:grid-cols-2 lg:grid-cols-3`), cabeçalho com saudação e role, fallback se 0 widgets visíveis → mensagem "Bem-vindo" + link para `/perfil`.
 
-`usePermissions()` com React Query:
-- key: `["route-permissions", role]`
-- fetch: `select * from route_permissions where role = <user.role> and is_granted = true`
-- `staleTime: 5min`, `cacheTime: 10min` para evitar flicker
-- Devolve: `{ permissions, isAllowed(path), navItems }`
+## 4. Backoffice — extensão de `/admin/permissions`
 
-Admin tem acesso implícito a tudo (curto-circuito em `isAllowed`).
+Adicionar `Tabs` no topo: **Rotas** | **Componentes**.
+- Aba "Rotas": tabela existente.
+- Aba "Componentes": nova tabela com mesma matriz (linha = component_key, colunas = roles, cells = `<Switch>`), agrupada por `component_group` em separadores visuais (linha de header por grupo). Diálogo "Novo componente" com `component_key`, labels PT/EN, grupo.
 
-### 4. Sidebar dinâmico (`src/components/portal/PortalSidebar.tsx`)
+Mutations idênticas ao padrão atual, com toast e invalidação de `["component-permissions"]`.
 
-- Lê `usePermissions()` e renderiza apenas `nav items` permitidos
-- Agrupa por `route_group`
-- Ícones via mapa string→Lucide
-- Skeleton enquanto carrega (sem flicker porque cache persiste entre rotas)
+## 5. Segurança
 
-### 5. Guarda de rotas (`src/components/RouteGuard.tsx`)
+- RLS já garante que cada user só vê os seus enrollments/certificates/progress.
+- Widgets de admin usam queries que dependem de `has_role` nas tabelas (já existente).
+- Frontend nunca confia no role para esconder dados sensíveis — o componente apenas esconde UI; os dados em si são protegidos por RLS.
 
-Componente que envolve `<Outlet />` no `ProtectedLayout`:
-- Se `!session` → redirect `/login`
-- Se rota atual não permitida → `<Navigate to="/dashboard" replace />`
-- Admins bypass
+## 6. Ficheiros
 
-### 6. Backoffice `/admin/permissions` (`src/pages/admin/AdminPermissions.tsx`)
+**Criar**:
+- `supabase/migrations/<ts>_component_permissions.sql` (tabela + RLS + seed)
+- `src/hooks/use-component-access.tsx`
+- `src/components/AccessControl.tsx`
+- `src/components/dashboard/AdminGlobalStatsWidget.tsx`
+- `src/components/dashboard/AdminSystemAlertsWidget.tsx`
+- `src/components/dashboard/GestorTeamOverviewWidget.tsx`
+- `src/components/dashboard/GestorPendingReviewsWidget.tsx`
+- `src/components/dashboard/FormadorMyClassesWidget.tsx`
+- `src/components/dashboard/FormadorPendingEvaluationsWidget.tsx`
+- `src/components/dashboard/ParticipanteEnrollmentWidget.tsx`
+- `src/components/dashboard/ParticipanteCertificatesWidget.tsx`
+- `src/components/dashboard/UpcomingEventsWidget.tsx`
+- `src/components/dashboard/WidgetCard.tsx` (wrapper visual comum)
+- `src/pages/DashboardPage.tsx`
 
-- Tabela Shadcn: linhas = rotas distintas, colunas = papéis (`admin`, `gestor`, `formador`, `participante`)
-- Cada célula = `<Switch>` que faz upsert em `route_permissions` (role, route_path) com `is_granted`
-- React Query mutation com optimistic update + invalidation
-- Toast `sonner` em sucesso/erro
-- Botão "Adicionar rota" com formulário (path, label PT/EN, grupo, ícone)
+**Editar**:
+- `src/App.tsx` (substituir `ParticipantDashboard` por `DashboardPage` em `/dashboard`)
+- `src/pages/admin/AdminPermissions.tsx` (adicionar Tabs + secção Componentes)
 
-Adicionar entrada no `AdminSidebar`.
-
-### 7. Limpeza adicional
-
-- Apagar imports/refs órfãos
-- `i18n` strings das páginas removidas podem ficar (não estorvam)
-
-### Notas técnicas
-
-- Não tocar em `src/integrations/supabase/{client,types}.ts` (auto-geridos).
-- O hook `useAuth` já expõe `role`; reutilizar.
-- Manter `HelpBot`, `GuidedTour`, `GlobalSearch` no `ProtectedLayout` (já são componentes utilitários).
-- `library-covers` bucket fica como está.
-
-### Ordem de execução
-
-1. Migração SQL + seed de `route_permissions`
-2. `usePermissions` hook
-3. `ProtectedLayout` + `RouteGuard` + `PortalSidebar`
-4. Refactor `App.tsx` (remover rotas, conectar `ProtectedLayout`)
-5. `AdminPermissions` page + entrada no sidebar admin
-6. Apagar páginas/componentes obsoletos
+**Ordem de execução**:
+1. Migração + seed (aguardar aprovação)
+2. Hook + AccessControl
+3. Widgets + DashboardPage + rota
+4. AdminPermissions com Tabs
