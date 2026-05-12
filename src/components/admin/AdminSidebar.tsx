@@ -1,4 +1,4 @@
-import { Database, FileText, ArrowLeft, BookOpen, Users, LayoutGrid, GraduationCap, Library, Lock } from "lucide-react";
+import { Database, FileText, ArrowLeft, BookOpen, Users, LayoutGrid, GraduationCap, Library, Lock, SlidersHorizontal } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -20,6 +20,7 @@ const tables = [
   { title: "Users", url: "/admin/users", icon: Users },
   { title: "Members", url: "/admin/members", icon: LayoutGrid },
   { title: "Biblioteca", url: "/admin/library", icon: Library },
+  { title: "Central de Comando", url: "/admin/manager", icon: SlidersHorizontal },
   { title: "Permissões", url: "/admin/permissions", icon: Lock },
   { title: "Relatório Académico", url: "/admin/academic", icon: GraduationCap },
 ];

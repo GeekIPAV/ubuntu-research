@@ -57,7 +57,7 @@ export default function AdminPermissions() {
   );
 }
 
-function RoutesTab() {
+export function RoutesTab() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
@@ -207,7 +207,7 @@ function RoutesTab() {
   );
 }
 
-function ComponentsTab() {
+export function ComponentsTab() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({

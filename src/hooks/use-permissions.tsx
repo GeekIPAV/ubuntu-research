@@ -15,39 +15,42 @@ export interface RoutePermission {
 }
 
 export function usePermissions() {
-  const { role, session } = useAuth();
+  const { roles, session, isAdmin } = useAuth();
 
   const query = useQuery({
-    queryKey: ["route-permissions", role],
-    enabled: !!session && !!role,
+    queryKey: ["route-permissions", roles.join(",")],
+    enabled: !!session && roles.length > 0,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("route_permissions")
         .select("*")
-        .eq("role", role!)
+        .in("role", roles)
         .order("sort_order", { ascending: true });
       if (error) throw error;
       return (data ?? []) as RoutePermission[];
     },
   });
 
-  const granted = (query.data ?? []).filter((p) => p.is_granted);
-
-  const isAdmin = role === "admin";
+  // Union: a route is granted if ANY of the user's roles grants it.
+  const grantedPaths = new Set(
+    (query.data ?? []).filter((p) => p.is_granted).map((p) => p.route_path),
+  );
+  const navItems = Array.from(grantedPaths)
+    .map((path) => (query.data ?? []).find((p) => p.route_path === path && p.is_granted)!)
+    .sort((a, b) => a.sort_order - b.sort_order);
 
   const isAllowed = (path: string) => {
     if (isAdmin) return true;
-    // exact match or sub-route (e.g., /elearning/123 allowed if /elearning is granted)
-    return granted.some(
-      (p) => path === p.route_path || path.startsWith(p.route_path + "/"),
+    return Array.from(grantedPaths).some(
+      (p) => path === p || path.startsWith(p + "/"),
     );
   };
 
   return {
     permissions: query.data ?? [],
-    navItems: granted,
+    navItems,
     isAllowed,
     isLoading: query.isLoading,
   };
