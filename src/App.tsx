@@ -24,7 +24,7 @@ import AdminPermissions from "./pages/admin/AdminPermissions";
 import CoursesPage from "./pages/elearning/CoursesPage";
 import CourseDetailPage from "./pages/elearning/CourseDetailPage";
 import ProfilePage from "./pages/ProfilePage";
-import ParticipantDashboard from "./pages/ParticipantDashboard";
+import DashboardPage from "./pages/DashboardPage";
 import LibraryPage from "./pages/LibraryPage";
 import LibraryDetailPage from "./pages/LibraryDetailPage";
 
