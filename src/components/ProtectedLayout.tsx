@@ -1,0 +1,81 @@
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { PortalSidebar } from "@/components/portal/PortalSidebar";
+import { useAuth } from "@/hooks/use-auth";
+import { usePermissions } from "@/hooks/use-permissions";
+import { Button } from "@/components/ui/button";
+import { LogOut } from "lucide-react";
+import { useI18n } from "@/hooks/use-i18n";
+
+export function ProtectedLayout() {
+  const { session, loading, signOut, role } = useAuth();
+  const { isAllowed, isLoading: permsLoading } = usePermissions();
+  const location = useLocation();
+  const { tx } = useI18n();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <p className="text-sm text-muted-foreground">{tx("A carregar...", "Loading...")}</p>
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+
+  // Root → dashboard
+  if (location.pathname === "/") {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  // Wait for permissions before guarding (admin bypass handled inside isAllowed)
+  if (permsLoading && role !== "admin") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <p className="text-sm text-muted-foreground">{tx("A carregar...", "Loading...")}</p>
+      </div>
+    );
+  }
+
+  // Always allow /dashboard so we have a safe fallback
+  if (location.pathname !== "/dashboard" && !isAllowed(location.pathname)) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return (
+    <SidebarProvider>
+      <div className="min-h-screen flex w-full">
+        <PortalSidebar />
+        <div className="flex-1 flex flex-col">
+          <header className="h-12 flex items-center justify-between border-b border-border px-2">
+            <div className="flex items-center">
+              <SidebarTrigger className="ml-2" />
+              <span className="ml-3 font-display text-sm font-medium text-foreground">
+                {tx("Portal ALU", "ALU Portal")}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 mr-2">
+              <span className="text-xs text-muted-foreground hidden sm:inline">
+                {session.user.email}
+              </span>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                onClick={signOut}
+                title={tx("Sair", "Sign out")}
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </Button>
+            </div>
+          </header>
+          <main className="flex-1 overflow-auto">
+            <Outlet />
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}
