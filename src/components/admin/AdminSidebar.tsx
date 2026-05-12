@@ -20,6 +20,7 @@ const tables = [
   { title: "Users", url: "/admin/users", icon: Users },
   { title: "Members", url: "/admin/members", icon: LayoutGrid },
   { title: "Biblioteca", url: "/admin/library", icon: Library },
+  { title: "Central de Comando", url: "/admin/manager", icon: SlidersHorizontal },
   { title: "Permissões", url: "/admin/permissions", icon: Lock },
   { title: "Relatório Académico", url: "/admin/academic", icon: GraduationCap },
 ];
