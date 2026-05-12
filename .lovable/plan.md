@@ -1,86 +1,103 @@
+## Refactor para Portal Privado com RBAC Dinâmico
 
+Transformar a aplicação num portal transacional fechado, com navegação e acesso controlados dinamicamente por permissões geríveis no backoffice.
 
-## Plano: 6 Melhorias ao Projeto
+### 1. Base de dados (migração Supabase)
 
-### 1. Exportação CSV/Excel do Relatório Académico
+Criar tabela `route_permissions`:
+- `id` (uuid, PK)
+- `role` (app_role enum — não foreign key, dado que `user_roles` agrupa user→role; usamos o enum diretamente para mapear permissão por papel)
+- `route_path` (text)
+- `route_label_pt`, `route_label_en` (text)
+- `route_group` (text, opcional — agrupar no menu)
+- `icon` (text — nome de ícone Lucide)
+- `is_granted` (boolean, default false)
+- `sort_order` (int)
+- `created_at`, `updated_at`
+- UNIQUE (`role`, `route_path`)
 
-**Ficheiro:** `src/pages/admin/AdminAcademicReport.tsx`
+RLS:
+- SELECT: público autenticado (`auth.uid() is not null`)
+- INSERT/UPDATE/DELETE: só `has_role(auth.uid(), 'admin')`
 
-- Adicionar botão "Exportar CSV" no cabeçalho, ao lado dos filtros
-- Gerar CSV client-side a partir do array `filtered` (Nome, Email, Organização, Curso, Progresso, Estado)
-- Trigger download via `Blob` + `URL.createObjectURL`
-- Sem dependências adicionais
+Nota: usar `role` (enum) em vez de FK para `user_roles.id` é mais limpo, porque `user_roles` mapeia utilizadores a papéis, não define os papéis em si. Confirmamos isto na arquitetura existente.
 
----
+Seed inicial com as rotas do portal (ver secção 2) e permissões sensatas por papel.
 
-### 2. Notificações por Email
+### 2. Limpeza de rotas (`src/App.tsx`)
 
-**Pré-requisito:** Configurar domínio de email via Lovable Cloud.
+Remover do layout público todas as rotas institucionais:
+- `/academia/*` (todas as variantes)
+- `/rede/*`
+- `/publicacoes`, `/artigo/:id`, `/agenda`, `/agenda/:id`, `/parceiros`, `/avaliacao`, `/biblioteca`, `/biblioteca/:id`
+- `HomePage` pública
 
-- Configurar infraestrutura de email (domínio, filas, cron)
-- Criar edge function `send-transactional-email` com templates:
-  - `enrollment-confirmation` — enviado quando utilizador se inscreve num curso
-  - `module-completed` — enviado quando todas as lições de um módulo são concluídas
-- Invocar a função no frontend após inscrição (`useEnroll`) e após marcar lição completa (verificando se módulo ficou 100%)
+Manter público apenas:
+- `/login`, `/reset-password`
 
----
+Criar novo `ProtectedLayout` que envolve todas as rotas autenticadas (substitui `PublicLayout` para uso autenticado). Rotas dentro:
+- `/` → redirect para `/dashboard`
+- `/dashboard` (ParticipantDashboard)
+- `/perfil`
+- `/elearning`, `/elearning/:id`
+- `/biblioteca`, `/biblioteca/:id` (mover para protegido)
+- (outras páginas que façam sentido manter como ferramentas internas)
 
-### 3. Certificados de Conclusão em PDF
+Manter `/admin/*` separado com `AdminLayout`, adicionar `/admin/permissions`.
 
-**Edge function:** `supabase/functions/generate-certificate/index.ts`
-- Recebe `course_id`, valida utilizador autenticado
-- Verifica que todas as lições do curso estão completas
-- Gera PDF com jsPDF (nome, curso, data) e retorna como base64 ou upload para storage
-- Tabela nova `certificates` (id, user_id, course_id, pdf_url, issued_at) para guardar referência
+Ficheiros a apagar: todas as páginas em `src/pages/academia/`, `src/pages/regions/`, `src/pages/HomePage.tsx`, `src/pages/AgendaPage.tsx`, `src/pages/EventPage.tsx`, `src/pages/PartnersPage.tsx`, `src/pages/AvaliacaoDashboard.tsx`, `src/pages/Index.tsx`, `src/pages/ArticlePage.tsx`. E componentes só usados por elas (`PublicSidebar`, `PublicLayout`, `home/*`, `network/*`, `regional/*`, `ArticleCard`, `ArticleDetail`, `WorldMap`).
 
-**Migração DB:** Criar tabela `certificates` com RLS (users podem ver os seus, admins vêem todos)
+### 3. Hook de permissões (`src/hooks/use-permissions.tsx`)
 
-**UI:** Botão "Descarregar Certificado" no `CourseDetailPage` quando curso 100% completo
+`usePermissions()` com React Query:
+- key: `["route-permissions", role]`
+- fetch: `select * from route_permissions where role = <user.role> and is_granted = true`
+- `staleTime: 5min`, `cacheTime: 10min` para evitar flicker
+- Devolve: `{ permissions, isAllowed(path), navItems }`
 
----
+Admin tem acesso implícito a tudo (curto-circuito em `isAllowed`).
 
-### 4. Dashboard do Participante
+### 4. Sidebar dinâmico (`src/components/portal/PortalSidebar.tsx`)
 
-**Ficheiro:** `src/pages/ParticipantDashboard.tsx`
-**Rota:** `/dashboard` (protegida, requer autenticação)
+- Lê `usePermissions()` e renderiza apenas `nav items` permitidos
+- Agrupa por `route_group`
+- Ícones via mapa string→Lucide
+- Skeleton enquanto carrega (sem flicker porque cache persiste entre rotas)
 
-- Cards de resumo: cursos inscritos, cursos concluídos, certificados
-- Lista de cursos com barra de progresso e link para continuar
-- Secção de certificados com download
-- Próximos eventos (da tabela `events`)
+### 5. Guarda de rotas (`src/components/RouteGuard.tsx`)
 
-**Sidebar:** Adicionar item "Meu Painel" em `PublicSidebar.tsx`
+Componente que envolve `<Outlet />` no `ProtectedLayout`:
+- Se `!session` → redirect `/login`
+- Se rota atual não permitida → `<Navigate to="/dashboard" replace />`
+- Admins bypass
 
----
+### 6. Backoffice `/admin/permissions` (`src/pages/admin/AdminPermissions.tsx`)
 
-### 5. Pesquisa Global
+- Tabela Shadcn: linhas = rotas distintas, colunas = papéis (`admin`, `gestor`, `formador`, `participante`)
+- Cada célula = `<Switch>` que faz upsert em `route_permissions` (role, route_path) com `is_granted`
+- React Query mutation com optimistic update + invalidation
+- Toast `sonner` em sucesso/erro
+- Botão "Adicionar rota" com formulário (path, label PT/EN, grupo, ícone)
 
-**Componente:** `src/components/GlobalSearch.tsx`
-- Input de pesquisa no header/sidebar com dropdown de resultados
-- Pesquisa client-side em 3 fontes: artigos (`articles`), cursos (`courses`), eventos (`events`)
-- Resultados agrupados por tipo com ícones e links diretos
-- Debounce de 300ms no input
+Adicionar entrada no `AdminSidebar`.
 
----
+### 7. Limpeza adicional
 
-### 6. Paginação
+- Apagar imports/refs órfãos
+- `i18n` strings das páginas removidas podem ficar (não estorvam)
 
-**Galeria de Membros** (`AdminMembersGallery.tsx`):
-- Paginar resultados com 20 membros por página
-- Usar componente `Pagination` existente em `src/components/ui/pagination.tsx`
+### Notas técnicas
 
-**Relatório Académico** (`AdminAcademicReport.tsx`):
-- Paginar tabela com 25 linhas por página
-- Manter filtros e pesquisa a funcionar sobre todos os dados, paginando o resultado filtrado
+- Não tocar em `src/integrations/supabase/{client,types}.ts` (auto-geridos).
+- O hook `useAuth` já expõe `role`; reutilizar.
+- Manter `HelpBot`, `GuidedTour`, `GlobalSearch` no `ProtectedLayout` (já são componentes utilitários).
+- `library-covers` bucket fica como está.
 
----
+### Ordem de execução
 
-### Ordem de implementação
-
-1. Exportação CSV (rápido, sem dependências)
-2. Paginação (melhoria imediata de performance)
-3. Dashboard do participante (nova página + rota)
-4. Certificados PDF (edge function + tabela + UI)
-5. Pesquisa global (componente transversal)
-6. Notificações email (requer setup de domínio)
-
+1. Migração SQL + seed de `route_permissions`
+2. `usePermissions` hook
+3. `ProtectedLayout` + `RouteGuard` + `PortalSidebar`
+4. Refactor `App.tsx` (remover rotas, conectar `ProtectedLayout`)
+5. `AdminPermissions` page + entrada no sidebar admin
+6. Apagar páginas/componentes obsoletos

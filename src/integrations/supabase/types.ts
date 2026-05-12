@@ -662,6 +662,48 @@ export type Database = {
         }
         Relationships: []
       }
+      route_permissions: {
+        Row: {
+          created_at: string
+          icon: string
+          id: string
+          is_granted: boolean
+          role: Database["public"]["Enums"]["app_role"]
+          route_group: string
+          route_label_en: string
+          route_label_pt: string
+          route_path: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          icon?: string
+          id?: string
+          is_granted?: boolean
+          role: Database["public"]["Enums"]["app_role"]
+          route_group?: string
+          route_label_en?: string
+          route_label_pt?: string
+          route_path: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          icon?: string
+          id?: string
+          is_granted?: boolean
+          role?: Database["public"]["Enums"]["app_role"]
+          route_group?: string
+          route_label_en?: string
+          route_label_pt?: string
+          route_path?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_content: {
         Row: {
           content_en: string
