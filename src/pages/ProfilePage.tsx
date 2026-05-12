@@ -235,6 +235,61 @@ export default function ProfilePage() {
                 </div>
               </div>
 
+              {/* NIF & Phone */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="nif" className="flex items-center gap-1.5">
+                    <Hash className="w-3.5 h-3.5" />
+                    {tx("NIF", "Tax ID")}
+                  </Label>
+                  <Input
+                    id="nif"
+                    value={nif}
+                    onChange={(e) => setNif(e.target.value)}
+                    placeholder="123456789"
+                    disabled={loading}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone" className="flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5" />
+                    {tx("Telefone", "Phone")}
+                  </Label>
+                  <Input
+                    id="phone"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+351 ..."
+                    disabled={loading}
+                  />
+                </div>
+              </div>
+
+              {/* Address & Postal code */}
+              <div className="space-y-2">
+                <Label htmlFor="address" className="flex items-center gap-1.5">
+                  <Home className="w-3.5 h-3.5" />
+                  {tx("Morada", "Address")}
+                </Label>
+                <Input
+                  id="address"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder={tx("Rua, número, andar", "Street, number, floor")}
+                  disabled={loading}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="postal_code">{tx("Código postal", "Postal code")}</Label>
+                <Input
+                  id="postal_code"
+                  value={postalCode}
+                  onChange={(e) => setPostalCode(e.target.value)}
+                  placeholder="0000-000"
+                  disabled={loading}
+                />
+              </div>
+
               {/* Email (read-only) */}
               <div className="space-y-2">
                 <Label>{tx("Email", "Email")}</Label>
