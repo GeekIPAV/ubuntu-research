@@ -14,6 +14,50 @@ export type Database = {
   }
   public: {
     Tables: {
+      acoes_formacao: {
+        Row: {
+          categoria: string
+          created_at: string
+          data_acao: string | null
+          entidade_id: string | null
+          estado_inscricoes: string
+          id: string
+          notion_id: string | null
+          titulo: string
+          updated_at: string
+        }
+        Insert: {
+          categoria?: string
+          created_at?: string
+          data_acao?: string | null
+          entidade_id?: string | null
+          estado_inscricoes?: string
+          id?: string
+          notion_id?: string | null
+          titulo?: string
+          updated_at?: string
+        }
+        Update: {
+          categoria?: string
+          created_at?: string
+          data_acao?: string | null
+          entidade_id?: string | null
+          estado_inscricoes?: string
+          id?: string
+          notion_id?: string | null
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "acoes_formacao_entidade_id_fkey"
+            columns: ["entidade_id"]
+            isOneToOne: false
+            referencedRelation: "notion_entities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       articles: {
         Row: {
           abstract_en: string
@@ -461,6 +505,38 @@ export type Database = {
         }
         Relationships: []
       }
+      inscricoes_formacao: {
+        Row: {
+          acao_id: string
+          estado: string
+          id: string
+          inscrito_em: string
+          user_id: string
+        }
+        Insert: {
+          acao_id: string
+          estado?: string
+          id?: string
+          inscrito_em?: string
+          user_id: string
+        }
+        Update: {
+          acao_id?: string
+          estado?: string
+          id?: string
+          inscrito_em?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inscricoes_formacao_acao_id_fkey"
+            columns: ["acao_id"]
+            isOneToOne: false
+            referencedRelation: "acoes_formacao"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       issues_meta: {
         Row: {
           issn: string
@@ -681,6 +757,7 @@ export type Database = {
         Row: {
           country: string
           created_at: string
+          estado: string
           id: string
           logo_url: string | null
           name: string
@@ -691,6 +768,7 @@ export type Database = {
         Insert: {
           country?: string
           created_at?: string
+          estado?: string
           id: string
           logo_url?: string | null
           name?: string
@@ -701,6 +779,7 @@ export type Database = {
         Update: {
           country?: string
           created_at?: string
+          estado?: string
           id?: string
           logo_url?: string | null
           name?: string
@@ -764,14 +843,30 @@ export type Database = {
           avatar_url: string | null
           birth_date: string | null
           city: string
+          codigo_postal_cp3: string | null
+          codigo_postal_cp4: string | null
+          concelho_nascimento: string | null
+          concelho_residencia: string | null
+          consentimento_dados: boolean
           country: string
           created_at: string
+          doc_id_numero: string | null
+          doc_id_tipo: string | null
+          doc_id_validade: string | null
           full_name: string
+          genero: string | null
           id: string
+          instituicao_trabalho: string | null
           nif: string
+          nivel_escolaridade: string | null
           organization: string
+          pais_nacionalidade: string | null
+          pais_origem: string | null
           phone: string
           postal_code: string
+          primeiros_nomes: string | null
+          profissao: string | null
+          ultimos_nomes: string | null
           updated_at: string
         }
         Insert: {
@@ -779,14 +874,30 @@ export type Database = {
           avatar_url?: string | null
           birth_date?: string | null
           city?: string
+          codigo_postal_cp3?: string | null
+          codigo_postal_cp4?: string | null
+          concelho_nascimento?: string | null
+          concelho_residencia?: string | null
+          consentimento_dados?: boolean
           country?: string
           created_at?: string
+          doc_id_numero?: string | null
+          doc_id_tipo?: string | null
+          doc_id_validade?: string | null
           full_name?: string
+          genero?: string | null
           id: string
+          instituicao_trabalho?: string | null
           nif?: string
+          nivel_escolaridade?: string | null
           organization?: string
+          pais_nacionalidade?: string | null
+          pais_origem?: string | null
           phone?: string
           postal_code?: string
+          primeiros_nomes?: string | null
+          profissao?: string | null
+          ultimos_nomes?: string | null
           updated_at?: string
         }
         Update: {
@@ -794,14 +905,30 @@ export type Database = {
           avatar_url?: string | null
           birth_date?: string | null
           city?: string
+          codigo_postal_cp3?: string | null
+          codigo_postal_cp4?: string | null
+          concelho_nascimento?: string | null
+          concelho_residencia?: string | null
+          consentimento_dados?: boolean
           country?: string
           created_at?: string
+          doc_id_numero?: string | null
+          doc_id_tipo?: string | null
+          doc_id_validade?: string | null
           full_name?: string
+          genero?: string | null
           id?: string
+          instituicao_trabalho?: string | null
           nif?: string
+          nivel_escolaridade?: string | null
           organization?: string
+          pais_nacionalidade?: string | null
+          pais_origem?: string | null
           phone?: string
           postal_code?: string
+          primeiros_nomes?: string | null
+          profissao?: string | null
+          ultimos_nomes?: string | null
           updated_at?: string
         }
         Relationships: []
