@@ -33,7 +33,10 @@ export function PortalSidebar() {
   const { navItems, isLoading } = usePermissions();
   const { lang, tx } = useI18n();
 
-  const groups = navItems.reduce<Record<string, RoutePermission[]>>((acc, item) => {
+  // Profile is surfaced as an avatar button in the top header, not in the sidebar.
+  const filteredItems = navItems.filter((item) => item.route_path !== "/perfil");
+
+  const groups = filteredItems.reduce<Record<string, RoutePermission[]>>((acc, item) => {
     (acc[item.route_group] ||= []).push(item);
     return acc;
   }, {});
