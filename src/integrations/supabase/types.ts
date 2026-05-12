@@ -341,6 +341,33 @@ export type Database = {
         }
         Relationships: []
       }
+      dashboard_templates: {
+        Row: {
+          created_at: string
+          id: string
+          position: number
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at: string
+          widget_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          position?: number
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          widget_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          position?: number
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          widget_id?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           agenda_items: Json | null
@@ -846,6 +873,30 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      user_widget_positions: {
+        Row: {
+          id: string
+          position: number
+          updated_at: string
+          user_id: string
+          widget_id: string
+        }
+        Insert: {
+          id?: string
+          position?: number
+          updated_at?: string
+          user_id: string
+          widget_id: string
+        }
+        Update: {
+          id?: string
+          position?: number
+          updated_at?: string
+          user_id?: string
+          widget_id?: string
         }
         Relationships: []
       }
