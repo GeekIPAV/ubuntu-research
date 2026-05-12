@@ -15,6 +15,27 @@ export function ProtectedLayout() {
   const { isAllowed, isLoading: permsLoading } = usePermissions();
   const location = useLocation();
   const { tx } = useI18n();
+  const [profile, setProfile] = useState<{ full_name: string; avatar_url: string | null } | null>(null);
+
+  useEffect(() => {
+    if (!session?.user) return;
+    supabase
+      .from("profiles")
+      .select("full_name, avatar_url")
+      .eq("id", session.user.id)
+      .single()
+      .then(({ data }) => {
+        if (data) setProfile({ full_name: data.full_name ?? "", avatar_url: data.avatar_url ?? null });
+      });
+  }, [session?.user]);
+
+  const initials = (profile?.full_name || session?.user?.email || "?")
+    .split(" ")
+    .map((p) => p[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
 
   if (loading) {
     return (
