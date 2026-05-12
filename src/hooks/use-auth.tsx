@@ -8,6 +8,7 @@ interface AuthContextType {
   session: Session | null;
   loading: boolean;
   role: AppRole | null;
+  roles: AppRole[];
   isAdmin: boolean;
   isGestor: boolean;
   isFormador: boolean;
@@ -22,6 +23,7 @@ const AuthContext = createContext<AuthContextType>({
   session: null,
   loading: true,
   role: null,
+  roles: [],
   isAdmin: false,
   isGestor: false,
   isFormador: false,
@@ -35,17 +37,16 @@ const AuthContext = createContext<AuthContextType>({
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
-  const [role, setRole] = useState<AppRole | null>(null);
+  const [roles, setRoles] = useState<AppRole[]>([]);
   const [editMode, setEditMode] = useState(false);
 
   const fetchRole = useCallback(async (userId: string) => {
     const { data } = await supabase
       .from("user_roles")
       .select("role")
-      .eq("user_id", userId)
-      .limit(1)
-      .single();
-    setRole((data?.role as AppRole) ?? "participante");
+      .eq("user_id", userId);
+    const list = (data ?? []).map((r) => r.role as AppRole);
+    setRoles(list.length ? list : ["participante"]);
   }, []);
 
   useEffect(() => {
