@@ -57,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // defer to avoid deadlock with Supabase auth
           setTimeout(() => fetchRole(sess.user.id), 0);
         } else {
-          setRole(null);
+          setRoles([]);
           setEditMode(false);
         }
         setLoading(false);
@@ -80,17 +80,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
   };
 
-  const isAdmin = role === "admin";
-  const isGestor = role === "gestor";
-  const isFormador = role === "formador";
-  const isParticipante = role === "participante";
+  const role = roles[0] ?? null;
+  const isAdmin = roles.includes("admin");
+  const isGestor = roles.includes("gestor");
+  const isFormador = roles.includes("formador");
+  const isParticipante = roles.includes("participante");
 
-  const hasRole = (r: AppRole) => role === r;
+  const hasRole = (r: AppRole) => roles.includes(r);
 
   return (
     <AuthContext.Provider
       value={{
-        session, loading, role, isAdmin, isGestor, isFormador, isParticipante,
+        session, loading, role, roles, isAdmin, isGestor, isFormador, isParticipante,
         hasRole, editMode, setEditMode, signOut,
       }}
     >
