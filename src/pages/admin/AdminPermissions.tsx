@@ -332,31 +332,7 @@ function ComponentsTab() {
           <TableBody>
             {isLoading && <TableRow><TableCell colSpan={ROLES.length + 2}>A carregar...</TableCell></TableRow>}
             {Object.entries(grouped).map(([group, items]) => (
-              <>
-                <TableRow key={`g-${group}`} className="bg-muted/30 hover:bg-muted/30">
-                  <TableCell colSpan={ROLES.length + 2} className="text-xs uppercase tracking-wide font-semibold text-muted-foreground py-2">
-                    {group}
-                  </TableCell>
-                </TableRow>
-                {items.map((row) => (
-                  <TableRow key={row.component_key}>
-                    <TableCell>
-                      <div className="font-medium text-sm">{row.component_label_pt || row.component_key}</div>
-                      <div className="text-xs text-muted-foreground font-mono">{row.component_key}</div>
-                    </TableCell>
-                    {ROLES.map((role) => (
-                      <TableCell key={role} className="text-center">
-                        <Switch checked={!!row.byRole[role]?.is_visible} onCheckedChange={(value) => toggle.mutate({ row, role, value })} />
-                      </TableCell>
-                    ))}
-                    <TableCell>
-                      <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => removeComponent.mutate(row.component_key)}>
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </>
+              <FragmentGroup key={group} group={group} items={items} toggle={toggle} removeComponent={removeComponent} />
             ))}
           </TableBody>
         </Table>
