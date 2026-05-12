@@ -46,7 +46,7 @@ const App = () => (
 
                   <Route element={<ProtectedLayout />}>
                     <Route path="/" element={null} />
-                    <Route path="/dashboard" element={<ParticipantDashboard />} />
+                    <Route path="/dashboard" element={<DashboardPage />} />
                     <Route path="/perfil" element={<ProfilePage />} />
                     <Route path="/elearning" element={<CoursesPage />} />
                     <Route path="/elearning/:id" element={<CourseDetailPage />} />
