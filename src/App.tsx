@@ -42,6 +42,7 @@ import AcademiaFormats from "./pages/academia/AcademiaFormats";
 import AcademiaFoundations from "./pages/academia/AcademiaFoundations";
 import AcademiaTimeline from "./pages/academia/AcademiaTimeline";
 import AvaliacaoDashboard from "./pages/AvaliacaoDashboard";
+import TeoriaDaMudanca from "./pages/TeoriaDaMudanca";
 import ResetPassword from "./pages/ResetPassword";
 import RegionLatam from "./pages/regions/RegionLatam";
 import RegionAfrica from "./pages/regions/RegionAfrica";
@@ -94,6 +95,7 @@ const App = () => (
               <Route path="/academia/fundamentos" element={<AcademiaFoundations />} />
               <Route path="/academia/timeline" element={<AcademiaTimeline />} />
               <Route path="/avaliacao" element={<AvaliacaoDashboard />} />
+              <Route path="/teoria-da-mudanca" element={<TeoriaDaMudanca />} />
               <Route path="/agenda" element={<AgendaPage />} />
               <Route path="/agenda/:id" element={<EventPage />} />
               <Route path="/elearning" element={<CoursesPage />} />

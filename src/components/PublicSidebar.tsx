@@ -3,7 +3,7 @@ import {
   Home, BookOpen, GraduationCap, FlaskConical, ScrollText, Compass, Award,
   BarChart3, Newspaper, Settings, ClipboardCheck, Users, Globe, FolderOpen,
   ShieldCheck, Handshake, Heart, LayoutGrid, BookMarked, Clock, Languages,
-  ChevronDown, Calendar, MapPin, LayoutDashboard, Library,
+  ChevronDown, Calendar, MapPin, LayoutDashboard, Library, Waypoints,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -144,6 +144,7 @@ export function PublicSidebar() {
       collapsible: true,
       items: [
         { title: tx("Impacto", "Impact"), url: "/academia/impacto", icon: BarChart3 },
+        { title: tx("Teoria da Mudança", "Theory of Change"), url: "/teoria-da-mudanca", icon: Waypoints },
         { title: "Timeline", url: "/academia/timeline", icon: Clock },
         { title: tx("Reconhecimento", "Recognition"), url: "/academia/reconhecimento", icon: Award },
         { title: tx("Rede Global", "Global Network"), url: "/academia/rede", icon: Globe },
